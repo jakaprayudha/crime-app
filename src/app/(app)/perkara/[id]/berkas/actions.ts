@@ -33,7 +33,8 @@ export async function unggahAksi(_: HasilAksi, f: FormData): Promise<HasilAksi> 
     const r = await unggahDokumen(p, perkaraId, metadata(f), await ambilFile(f));
     if (r.perluOcr) jadwalkanOcr(r.versiId);
     revalidatePath(`/perkara/${perkaraId}/berkas`);
-    return { ok: true, pesan: r.perluOcr ? "Dokumen tersimpan. OCR berjalan di latar belakang." : "Dokumen tersimpan." };
+    const bap = String(f.get("jenisKode") ?? "").startsWith("BAP_");
+    return { ok: true, pesan: r.perluOcr ? `Dokumen tersimpan. OCR berjalan di latar belakang.${bap ? " Hasil screening BAP (unsur yang didukung & dampaknya ke goal) muncul di halaman dokumen dan dikirim sebagai notifikasi." : ""}` : "Dokumen tersimpan." };
   } catch (e) {
     return tangani(e);
   }

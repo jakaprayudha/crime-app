@@ -255,6 +255,21 @@ Satu lapisan integrasi untuk **aplikasi internal, Dukcapil, BSrE, Labfor, PPATK,
 - **Log pertukaran data** (`PesanIntegrasi`) mencatat instansi, arah, jenis, mode, status, referensi, dan ringkasan tanpa data sensitif (NIK disamarkan). Setiap kirim/terima/terapkan/abaikan juga tercatat di log audit.
 - Mode SIMULASI menyediakan tombol *Simulasikan balasan* (Labfor, PPATK, Kejaksaan, Pengadilan, Bapas) untuk pelatihan dan uji alur masuk.
 
+## Screening BAP otomatis
+
+Penyidik atau Kanit mengunggah BAP di tab **Berkas**. Setelah OCR selesai, teks BAP langsung di-screening terhadap unsur pasal yang diterapkan:
+- **Jenis BAP dan terperiksa** dideteksi dari teks, lalu dicocokkan dengan pihak perkara.
+- **Unsur yang tampak didukung** ditampilkan beserta kutipan kalimat, nomor halaman, dan kata yang disorot. Tingkatnya kuat, sedang, atau lemah. Kalimat pertanyaan penyidik dan kalimat yang dinegasikan diberi bobot kecil.
+- **Dampak ke goal** ditampilkan sebagai unsur terbukti sekarang → sesudah saran diterima, dibandingkan dengan target P-21. Ada juga daftar unsur yang masih kurang bukti, dengan pintasan "Buat tindakan RTLS".
+- Hasilnya muncul di halaman dokumen tanpa perlu memuat ulang. Daftar berkas menampilkan penanda "n saran unsur", dan pengunggah menerima notifikasi.
+
+Semua hasil berlabel **saran**:
+- **Terima** menautkan BAP ke matriks unsur (B-03) dengan kutipan sebagai keterangan.
+- **Tolak** membuat unsur itu tidak diusulkan ulang.
+- Mengunggah versi baru menjalankan screening ulang.
+
+Kamus indikator ada di `data/hukum/indikator-unsur.json`. Statusnya data sementara dan perlu ditinjau tim hukum. Kamus ini bisa diubah tanpa mengubah kode. Mesinnya ada di `src/lib/otomasi/screening.ts`.
+
 ## Tampilan & tema
 
 - Token desain di `src/app/globals.css`:

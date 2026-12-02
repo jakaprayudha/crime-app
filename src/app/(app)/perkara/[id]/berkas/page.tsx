@@ -22,7 +22,7 @@ export default async function HalamanBerkas({ params, searchParams }: { params: 
   if (!hak.perkara) notFound();
   const perkara = hak.perkara;
 
-  const [dokumen, jenis, pihak, unit, kronologis] = await Promise.all([
+  const [dokumen, jenis, pihak, unit, kronologis, saranScr] = await Promise.all([
     db.dokumen.findMany({
       where: { perkaraId: id, ...(dihapus ? {} : { status: "AKTIF" }) },
       include: { jenis: true, pihak: true, versi: { orderBy: { versi: "desc" }, take: 1 } },
@@ -32,7 +32,9 @@ export default async function HalamanBerkas({ params, searchParams }: { params: 
     db.pihak.findMany({ where: { perkaraId: id }, orderBy: { urutan: "asc" } }),
     perkara.unitId ? db.room.findUnique({ where: { id: perkara.unitId } }) : null,
     db.entriKronologis.groupBy({ by: ["jalur", "keyakinan"], where: { perkaraId: id }, _count: true }),
+    db.saranScreening.groupBy({ by: ["dokumenId"], where: { perkaraId: id, status: "SARAN", tingkat: { in: ["TINGGI", "SEDANG"] } }, _count: true }),
   ]);
+  const jumlahSaran = new Map(saranScr.map((x) => [x.dokumenId, x._count]));
   const urutJenis = new Map(jenis.map((j) => [j.kode, j.urutan]));
   const perBagian = (b: string) => dokumen.filter((d) => d.jenis.bagian === b).sort((a, b2) => (urutJenis.get(a.jenisKode) ?? 0) - (urutJenis.get(b2.jenisKode) ?? 0));
   const jml = (f: (x: (typeof kronologis)[number]) => boolean) => kronologis.filter(f).reduce((n, x) => n + x._count, 0);
@@ -140,7 +142,14 @@ export default async function HalamanBerkas({ params, searchParams }: { params: 
                           <td className="pr-3 text-xs">v{v?.versi}</td>
                           <td className="pr-3 font-mono text-xs" title={v?.sha256}>{v && hashPendek(v.sha256)}</td>
                           <td className="pr-3">{d.status === "AKTIF" && d.jenis.formil.length > 0 && (() => { const f = statusFormil(d, d.jenis.formil); return <Lencana warna={f.warna}>{f.warna === "hijau" ? "lengkap" : f.warna === "kuning" ? "cocokkan" : `kurang ${f.kurang.length}`}</Lencana>; })()}</td>
-                          <td>{d.status === "DIHAPUS" ? <Lencana warna="merah">dihapus</Lencana> : v && <Lencana warna={LABEL_OCR[v.statusOcr][1]}>{LABEL_OCR[v.statusOcr][0]}</Lencana>}</td>
+                          <td>
+                            {d.status === "DIHAPUS" ? <Lencana warna="merah">dihapus</Lencana> : v && <Lencana warna={LABEL_OCR[v.statusOcr][1]}>{LABEL_OCR[v.statusOcr][0]}</Lencana>}
+                            {d.status === "AKTIF" && hak.lihatIsi && (jumlahSaran.get(d.id) ?? 0) > 0 && (
+                              <Link href={`/perkara/${id}/dokumen/${d.id}`} className="ml-1 inline-block no-underline" title="Hasil screening BAP: unsur yang tampak didukung, menunggu konfirmasi">
+                                <Lencana warna="biru">{jumlahSaran.get(d.id)} saran unsur</Lencana>
+                              </Link>
+                            )}
+                          </td>
                         </tr>
                       );
                     })}

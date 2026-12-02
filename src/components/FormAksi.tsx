@@ -9,12 +9,13 @@ type Props = {
   tombol: string;
   children?: React.ReactNode;
   className?: string;
-  varian?: "utama" | "sekunder" | "bahaya";
+  varian?: "utama" | "utamaKecil" | "sekunder" | "bahaya";
   konfirmasi?: string;
 };
 
 const KELAS_TOMBOL = {
   utama: "tombol tombol-utama w-full px-4 py-2.5 text-sm",
+  utamaKecil: "tombol tombol-utama px-3 py-1.5 text-sm",
   sekunder: "tombol tombol-sekunder px-3 py-1.5 text-sm",
   bahaya: "tombol tombol-bahaya px-3 py-1.5 text-sm",
 };

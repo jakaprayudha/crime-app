@@ -13,6 +13,8 @@ import { statusFormil } from "@/lib/berkas/kelengkapan";
 import { Kartu, Lencana, Peringatan, Tabel } from "@/components/Ui";
 import { formilAksi, hapusAksi, metadataAksi } from "../../berkas/actions";
 import { FormVersi } from "./FormVersi";
+import { PanelScreening } from "./PanelScreening";
+import { ringkasanScreening, tampakBap } from "@/lib/otomasi/screening";
 
 const waktu = (d: Date) => d.toLocaleString("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "medium", timeStyle: "short" });
 
@@ -37,6 +39,7 @@ export default async function DetailDokumen({ params }: { params: Promise<{ id: 
   const terbaru = dok.versi[0];
   const ubah = hak.ubah && dok.status === "AKTIF";
   const formil = statusFormil(dok, dok.jenis.formil);
+  const screening = dok.status === "AKTIF" && (tampakBap(dok.jenis.bagian, terbaru.teksOcr ?? "") || (await db.screeningBap.count({ where: { dokumenId: dok.id } })) > 0) ? await ringkasanScreening(dok.id) : null;
   const entri = [...(dok.entriOtomatis ? [dok.entriOtomatis] : []), ...dok.sumberEntri.map((s) => s.entri)].filter((e, i, a) => a.findIndex((x) => x.id === e.id) === i);
 
   return (
@@ -54,6 +57,7 @@ export default async function DetailDokumen({ params }: { params: Promise<{ id: 
           {dok.tteReferensi && <Lencana warna={dok.tteSha256 === terbaru.sha256 ? "hijau" : "kuning"}>{dok.tteSha256 === terbaru.sha256 ? `TTE BSrE ${dok.tteReferensi}` : "TTE untuk versi lama — tanda tangani ulang"}</Lencana>}
         </div>
       </div>
+      {screening && <PanelScreening r={screening} ubah={ubah} statusOcr={terbaru.statusOcr} tempus={tempus} />}
       {dok.status === "DIHAPUS" && <Peringatan warna="merah">Dihapus oleh {nama(dok.dihapusOlehId)} pada {dok.dihapusPada && waktu(dok.dihapusPada)}. Alasan: {dok.alasanHapus}</Peringatan>}
 
       <Kartu judul={`Versi (${dok.versi.length})`}>

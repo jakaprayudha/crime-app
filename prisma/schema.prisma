@@ -171,6 +171,8 @@ model Perkara {
   praperadilan    Praperadilan[]
   pesanIntegrasi  PesanIntegrasi[]
 
+  saranScreening SaranScreening[]
+
   @@index([unitId])
   @@index([statusPenempatan])
 }
@@ -385,6 +387,8 @@ model UnsurPasal {
   bukti          BuktiUnsur[]
   rtls           TindakanUnsur[]
   pertanyaanAhli PertanyaanUnsur[]
+
+  saranScreening SaranScreening[]
 
   @@unique([versiId, urutan])
 }
@@ -614,6 +618,9 @@ model Dokumen {
   buktiRtls     BuktiTindakan[]
   dasarTahap    TahapTahanan[]
 
+  screening      ScreeningBap[]
+  saranScreening SaranScreening[]
+
   @@index([perkaraId, status])
 }
 
@@ -644,6 +651,8 @@ model DokumenVersi {
   catatanPerubahan String?
   diunggahOlehId   String
   diunggahPada     DateTime  @default(now())
+
+  screening ScreeningBap?
 
   @@unique([dokumenId, versi])
   @@index([statusOcr])
@@ -1586,4 +1595,57 @@ model PesanIntegrasi {
 
   @@index([instansi, status])
   @@index([perkaraId])
+}
+
+// ───────────── Screening BAP otomatis (lanjutan otomasi fase 12) ─────────────
+
+enum StatusSaranScreening {
+  SARAN
+  DITERIMA
+  DITOLAK
+}
+
+/// Hasil screening teks OCR satu versi BAP: jenis & terperiksa terdeteksi + ringkasan dampak ke goal saat screening.
+model ScreeningBap {
+  id              String       @id @default(cuid())
+  dokumenId       String
+  dokumen         Dokumen      @relation(fields: [dokumenId], references: [id], onDelete: Cascade)
+  versiId         String       @unique
+  versi           DokumenVersi @relation(fields: [versiId], references: [id], onDelete: Cascade)
+  /// Kode jenis dokumen yang terdeteksi dari teks (mis. BAP_SAKSI), null bila tidak terbaca
+  jenisTerdeteksi String?
+  /// Nama terperiksa sebagaimana tertulis di BAP & pihak perkara yang cocok
+  namaTerperiksa  String?
+  pihakId         String?
+  dibuatPada      DateTime     @default(now())
+
+  saran SaranScreening[]
+
+  @@index([dokumenId])
+}
+
+/// Saran: BAP ini tampak mendukung unsur pasal X (kutipan + halaman). Diterima → ditautkan ke matriks unsur (B-03).
+model SaranScreening {
+  id               String               @id @default(cuid())
+  screeningId      String
+  screening        ScreeningBap         @relation(fields: [screeningId], references: [id], onDelete: Cascade)
+  perkaraId        String
+  perkara          Perkara              @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  dokumenId        String
+  dokumen          Dokumen              @relation(fields: [dokumenId], references: [id], onDelete: Cascade)
+  unsurId          String
+  unsur            UnsurPasal           @relation(fields: [unsurId], references: [id], onDelete: Cascade)
+  skor             Float
+  /// TINGGI | SEDANG | RENDAH
+  tingkat          String
+  /// [{ teks, halaman, kata[] }] — kalimat BAP yang mendukung
+  kutipan          Json
+  status           StatusSaranScreening @default(SARAN)
+  diputuskanOlehId String?
+  diputuskanPada   DateTime?
+  dibuatPada       DateTime             @default(now())
+
+  @@unique([screeningId, unsurId])
+  @@index([perkaraId, status])
+  @@index([dokumenId])
 }
