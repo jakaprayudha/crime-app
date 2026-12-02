@@ -5,7 +5,7 @@ const path = require("node:path");
 // Rahasia 2FA akun uji disimpan agar login berikutnya (berkas uji lain) memakai verifikasi biasa
 const FILE_RAHASIA = path.join(process.env.PENYIMPANAN_DIR || "/tmp", ".rahasia-2fa-uji.json");
 const bacaRahasia = () => { try { return JSON.parse(fs.readFileSync(FILE_RAHASIA, "utf8")); } catch { return {}; } };
-const BASE = process.env.BASE_UJI ?? "http://localhost:3100";
+const BASE = process.env.BASE_UJI ?? "http://127.0.0.1:3100";
 const SANDI = "Rahasia#2026Dev";
 const dec = (s) => s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const attr = (a, n) => (a.match(new RegExp(`\\s${n}="([^"]*)"`)) || [])[1];

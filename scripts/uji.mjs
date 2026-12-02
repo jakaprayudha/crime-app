@@ -4,7 +4,7 @@
  *   npm run uji:http     → + build produksi & uji HTTP (tests/http/*.cjs) di port 3100
  */
 import { execFileSync, spawn } from "node:child_process";
-import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const akar = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -41,13 +41,17 @@ if (process.argv.includes("--http")) {
   // Build produksi menonaktifkan integrasi secara bawaan; uji memakai mode SIMULASI untuk semua instansi
   const simulasi = Object.fromEntries(["INTERNAL", "DUKCAPIL", "BSRE", "LABFOR", "PPATK", "KEJAKSAAN", "PENGADILAN", "LPSK", "BAPAS"].map((i) => [`INTEGRASI_${i}_MODE`, "SIMULASI"]));
   // Screening BAP: lapis AI dalam mode SIMULASI (tidak ada pemanggilan Claude API sungguhan saat uji)
-  const envHttp = { ...envUji, ...simulasi, AI_SCREENING_MODE: "SIMULASI", NODE_ENV: "production", NEXT_DIST_DIR: ".next-uji" };
-  console.log("\n▶ Build produksi uji (.next-uji)");
+  const envHttp = { ...envUji, ...simulasi, AI_SCREENING_MODE: "SIMULASI", CRON_SECRET: "uji-cron-rahasia-0123456789abcdef", NODE_ENV: "production", NEXT_DIST_DIR: ".next-uji", OCR_DATA_DIR: path.join(akar, "data/ocr") };
+  console.log("\n▶ Build produksi uji (.next-uji, standalone — sama seperti di hosting)");
   execFileSync("npx", ["next", "build"], { cwd: akar, env: envHttp, stdio: "ignore" });
-  const server = spawn("npx", ["next", "start", "-p", "3100"], { cwd: akar, env: envHttp, stdio: "ignore", detached: true });
+  // Server mandiri: salin aset statis & public seperti yang dilakukan platform hosting
+  const mandiri = path.join(akar, ".next-uji/standalone");
+  cpSync(path.join(akar, ".next-uji/static"), path.join(mandiri, ".next-uji/static"), { recursive: true });
+  cpSync(path.join(akar, "public"), path.join(mandiri, "public"), { recursive: true });
+  const server = spawn("node", [path.join(mandiri, "server.js")], { cwd: mandiri, env: { ...envHttp, PORT: "3100", HOSTNAME: "127.0.0.1" }, stdio: "ignore", detached: true });
   try {
     for (let i = 0; i < 100; i++) {
-      try { if ((await fetch("http://localhost:3100/login")).ok) break; } catch {}
+      try { if ((await fetch("http://127.0.0.1:3100/login")).ok) break; } catch {}
       await new Promise((r) => setTimeout(r, 300));
     }
     for (const f of readdirSync(path.join(akar, "tests/http")).filter((f) => f.endsWith(".cjs") && !f.startsWith("_")).sort(urutAlami)) {

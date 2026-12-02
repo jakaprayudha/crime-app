@@ -3,6 +3,7 @@
  * lalu di-OCR; gambar di-OCR. Berjalan di server tanpa dependensi sistem (tesseract.js + pdfjs + @napi-rs/canvas).
  */
 import { existsSync } from "node:fs";
+import { mkdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Worker } from "tesseract.js";
 import type { JenisFile } from "./deteksi";
@@ -12,8 +13,26 @@ const MIN_KARAKTER_TEKS = 20; // di bawah ini halaman dianggap hasil pindaian
 const dirData = () => process.env.OCR_DATA_DIR ?? path.join(process.cwd(), "data/ocr");
 
 let pekerja: Promise<Worker> | null = null;
+/** Unduh data bahasa OCR (tessdata_fast ind+eng, ±6 MB) bila belum ada — penting di hosting tanpa akses skrip manual. */
+let unduhan: Promise<void> | null = null;
+export function pastikanDataBahasa(dir = dirData()) {
+  unduhan ??= (async () => {
+    await mkdir(dir, { recursive: true });
+    for (const bahasa of ["ind", "eng"]) {
+      const tujuan = path.join(dir, `${bahasa}.traineddata`);
+      if (existsSync(tujuan)) continue;
+      const r = await fetch(`https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/${bahasa}.traineddata`);
+      if (!r.ok) throw new Error(`Gagal mengunduh data bahasa OCR ${bahasa}: HTTP ${r.status}`);
+      const sementara = `${tujuan}.${process.pid}.tmp`;
+      await writeFile(sementara, Buffer.from(await r.arrayBuffer()));
+      await rename(sementara, tujuan);
+    }
+  })().catch((e) => { unduhan = null; throw e; });
+  return unduhan;
+}
+
 async function ambilPekerja(): Promise<Worker> {
-  if (!existsSync(path.join(dirData(), "ind.traineddata"))) throw new Error("Data bahasa OCR belum diunduh (jalankan: npm run ocr:unduh-bahasa)");
+  if (!existsSync(path.join(dirData(), "ind.traineddata")) || !existsSync(path.join(dirData(), "eng.traineddata"))) await pastikanDataBahasa();
   if (!pekerja) {
     const { createWorker } = await import("tesseract.js");
     pekerja = createWorker(["ind", "eng"], 1, { langPath: dirData(), cachePath: dirData(), gzip: false, logger: () => {} });
