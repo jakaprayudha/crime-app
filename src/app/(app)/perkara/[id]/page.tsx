@@ -76,7 +76,7 @@ export default async function DetailPerkara({ params }: { params: Promise<{ id: 
             {usulan && <Lencana warna="biru">usulan pelimpahan</Lencana>}
           </div>
         </div>
-        {ubah && <Link href={`/perkara/${id}/ubah`} className="rounded-md bg-slate-900 px-3 py-1.5 text-sm text-white">Ubah data</Link>}
+        {ubah && <Link href={`/perkara/${id}/ubah`} className="tombol tombol-utama px-3 py-1.5 text-sm">Ubah data</Link>}
       </div>
 
       {perkara.pasalPerluDitinjau && (

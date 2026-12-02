@@ -38,6 +38,12 @@ aplikasi dengan pasal KUHP umum) sengaja masuk **antrean triase**. Untuk mencoba
 
 Untuk pengembangan lokal tanpa 2FA, set `WAJIB_2FA="false"` di `.env`.
 
+**Mode demo (MVP).** Di halaman login ada panel *Masuk cepat* berisi akun contoh. Satu klik langsung masuk tanpa sandi dan 2FA, dan login itu tetap tercatat di log audit sebagai `LOGIN_DEMO`.
+- Saat `next dev`, mode ini aktif otomatis.
+- Di build produksi, mode ini mati, kecuali `MODE_DEMO="true"` diset. Set ini hanya untuk server demo yang berisi data contoh.
+- `MODE_DEMO="false"` mematikannya di semua lingkungan.
+- Daftar akunnya ada di `src/lib/demo.ts`.
+
 ## Room & personel (fase 1)
 
 Room **tidak pernah dibuat lewat menu**. Room dan anggotanya dibentuk dari data organisasi:
@@ -248,6 +254,20 @@ Satu lapisan integrasi untuk **aplikasi internal, Dukcapil, BSrE, Labfor, PPATK,
 - **Masuk** (`POST /api/integrasi/masuk/<instansi>`): wajib `X-Waktu` (jendela 5 menit) dan `X-Tanda-Tangan` HMAC; jenis yang dikenal saja (mis. Kejaksaan P-19/P-21, hasil Labfor/PPATK/Litmas, penetapan & putusan pengadilan). Pesan sah **ditahan** dan petugas diberi notifikasi; perkara baru berubah saat petugas menekan **Terapkan** (lampiran masuk berkas dengan jenis yang sesuai; P-19/P-21 dicatat lewat alur yang sama dengan input manual, P-19 → RTLS per petunjuk) atau **Abaikan** (beralasan).
 - **Log pertukaran data** (`PesanIntegrasi`) mencatat instansi, arah, jenis, mode, status, referensi, dan ringkasan tanpa data sensitif (NIK disamarkan). Setiap kirim/terima/terapkan/abaikan juga tercatat di log audit.
 - Mode SIMULASI menyediakan tombol *Simulasikan balasan* (Labfor, PPATK, Kejaksaan, Pengadilan, Bapas) untuk pelatihan dan uji alur masuk.
+
+## Tampilan & tema
+
+- Token desain di `src/app/globals.css`:
+  - warna utama `brand-*`;
+  - permukaan kartu/isian `permukaan`;
+  - kelas komponen `.tombol`, `.tombol-utama`, `.tombol-sekunder`, `.tombol-bahaya`, `.kartu`.
+- Komponen bersama ada di `src/components/Ui.tsx` dan `FormAksi.tsx`. Menu samping ada di `Navigasi.tsx`.
+- **Mode gelap:**
+  - Mengikuti pengaturan sistem secara bawaan. Tombol di header (dan di halaman login) mengganti tema: Sistem → Terang → Gelap. Pilihan disimpan di browser.
+  - Bekerja dengan memetakan ulang variabel palet Tailwind di `src/app/tema-gelap.css`. Halaman tidak perlu kelas `dark:`.
+  - Berkas itu **dihasilkan** oleh `node scripts/buat-tema-gelap.mjs`. Jalankan ulang setelah mengubah warna `brand-*` atau memperbarui Tailwind.
+- Elemen yang harus tetap memakai palet terang, misalnya label cetak atau panel bergradasi, diberi kelas `skema-asli`.
+- Gunakan `bg-permukaan` untuk latar kartu, bukan `bg-white`. `bg-white` tetap putih di mode gelap.
 
 ## Pengujian
 

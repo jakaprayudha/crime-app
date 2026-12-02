@@ -40,7 +40,7 @@ export default async function UbahPerkara({ params }: { params: Promise<{ id: st
     <div className="max-w-4xl space-y-4">
       <h1 className="text-2xl font-semibold">Ubah perkara {perkara.nomorLp}</h1>
       <p className="text-sm text-slate-600">Setiap perubahan dianalisis ulang. Bila hasil analisis menunjuk room lain, sistem mengusulkan pelimpahan untuk dikonfirmasi atasan.</p>
-      {perkara.pasalPerluDitinjau && <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-800">{perkara.catatanTinjau}</p>}
+      {perkara.pasalPerluDitinjau && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{perkara.catatanTinjau}</p>}
       <FormPerkara
         perkaraId={id}
         tempusTerkunci={perkara.tempusDariKronologis}

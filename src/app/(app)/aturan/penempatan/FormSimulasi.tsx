@@ -20,10 +20,10 @@ export function FormSimulasi({ setId }: { setId: string }) {
         <Centang label="Tersangka korporasi" name="korporasi" />
       </div>
       <Isian label="Nilai kerugian (Rp)" name="kerugian" inputMode="numeric" />
-      <button disabled={proses} className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">{proses ? "Menghitung…" : "Jalankan simulasi"}</button>
+      <button disabled={proses} className="tombol tombol-sekunder px-3 py-1.5 text-sm">{proses ? "Menghitung…" : "Jalankan simulasi"}</button>
       {r?.galat && <p role="alert" className="text-sm text-red-700">{r.galat}</p>}
       {r?.hasil && (
-        <div className="space-y-2 rounded-md bg-slate-50 p-3 text-sm">
+        <div className="space-y-2 rounded-lg bg-slate-50 p-3 text-sm">
           <p>
             <b>{r.hasil.perluTriase ? "→ Antrean triase" : `→ ${r.hasil.jenisUtama}`}</b> · keyakinan {Math.round(r.hasil.keyakinan * 100)}%
             {r.hasil.pendukung.length > 0 && ` · pendukung: ${r.hasil.pendukung.join(", ")}`}

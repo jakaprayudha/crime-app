@@ -81,12 +81,12 @@ export default async function HalamanRtls({ params, searchParams }: { params: Pr
         </Kartu>
         <Kartu judul="Goal per unsur">
           <p className="text-sm"><b>{matriks.terbukti}</b> dari {matriks.total} unsur terbukti (≥ 2 alat bukti)</p>
-          <div className="mt-2 h-2 rounded bg-slate-100"><div className="h-2 rounded bg-green-600" style={{ width: `${matriks.total ? (matriks.terbukti / matriks.total) * 100 : 0}%` }} /></div>
+          <div className="mt-2 h-2 rounded bg-slate-100"><div className="h-2 rounded bg-emerald-500" style={{ width: `${matriks.total ? (matriks.terbukti / matriks.total) * 100 : 0}%` }} /></div>
           <Link className="mt-2 inline-block text-sm underline" href={`/perkara/${id}/kelengkapan#matriks`}>Buka matriks unsur</Link>
         </Kartu>
         <Kartu judul="Progres tindakan">
           <p className="text-sm"><b>{r.persen}%</b> selesai ({r.selesai}/{r.total} tindakan aktif)</p>
-          <div className="mt-2 h-2 rounded bg-slate-100"><div className="h-2 rounded bg-blue-600" style={{ width: `${r.persen}%` }} /></div>
+          <div className="mt-2 h-2 rounded bg-slate-100"><div className="h-2 rounded bg-brand-500" style={{ width: `${r.persen}%` }} /></div>
           <p className="mt-2 flex flex-wrap gap-1">
             {r.lewat > 0 && <Lencana warna="merah">{r.lewat} lewat tenggat</Lencana>}
             {r.dekat > 0 && <Lencana warna="kuning">{r.dekat} ≤ H-3</Lencana>}
@@ -106,7 +106,7 @@ export default async function HalamanRtls({ params, searchParams }: { params: Pr
         <Kartu judul={<>Saran tindakan dari sistem <Lencana warna="kuning">saran</Lencana></>} aksi={<Link className="text-sm underline" href={`/perkara/${id}/rtls/gelar`}>RTLS massal dari notulen gelar</Link>}>
           <ul className="space-y-2 text-sm">
             {(await saranRtls(id)).map((s) => (
-              <li key={s.kode} className="flex flex-wrap items-start justify-between gap-2 rounded-md p-2 ring-1 ring-slate-200">
+              <li key={s.kode} className="flex flex-wrap items-start justify-between gap-2 rounded-lg p-2 ring-1 ring-slate-200">
                 <span className="min-w-0 flex-1">{s.tindakan}<span className="block text-xs text-slate-500">{s.alasan}</span></span>
                 <FormAksi aksi={ajukanSaranAksi} tombol="Ajukan" varian="sekunder" className=""><input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="kode" value={s.kode} /></FormAksi>
               </li>
@@ -169,7 +169,7 @@ export default async function HalamanRtls({ params, searchParams }: { params: Pr
           const [tks, wks] = teksSisa(sisa);
           const aktif = t.persetujuan === "DISETUJUI";
           return (
-            <article key={t.id} className="space-y-2 rounded-xl bg-white p-4 text-sm ring-1 ring-slate-200">
+            <article key={t.id} className="kartu space-y-2 p-4 text-sm">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <p className="font-medium">#{t.nomor} — {t.tindakan}</p>
                 <div className="flex flex-wrap gap-1">
@@ -199,13 +199,13 @@ export default async function HalamanRtls({ params, searchParams }: { params: Pr
                   <ul className="mt-1 list-disc pl-5">{t.riwayatTenggat.map((h) => <li key={h.id}>{fmtTanggal(h.dari)} → {fmtTanggal(h.ke)}: {h.alasan}</li>)}</ul>
                 </details>
               )}
-              {!aktif && ubah && t.sumber !== "P19" && <Link href={`/perkara/${id}/rtls?ubah=${t.id}`} className="inline-block rounded-md border border-slate-300 px-2 py-1 text-xs">Ubah{t.persetujuan === "DITOLAK" ? " & ajukan ulang" : ""}</Link>}
+              {!aktif && ubah && t.sumber !== "P19" && <Link href={`/perkara/${id}/rtls?ubah=${t.id}`} className="tombol tombol-sekunder inline-block px-2 py-1 text-xs">Ubah{t.persetujuan === "DITOLAK" ? " & ajukan ulang" : ""}</Link>}
               {!aktif && <Peringatan warna="kuning">RTLS belum aktif sebelum disetujui atasan.</Peringatan>}
               {aktif && t.status !== "SELESAI" && (ubah || setujui) && (
                 <div className="flex flex-wrap items-start gap-3 border-t border-slate-100 pt-2">
                   {ubah && (
                     <details className="text-xs">
-                      <summary className="cursor-pointer rounded-md border border-slate-300 px-2 py-1">Ubah status</summary>
+                      <summary className="tombol tombol-sekunder px-2 py-1 text-sm">Ubah status</summary>
                       <FormAksi aksi={statusAksi} tombol="Simpan status" varian="sekunder" className="mt-2 w-72 space-y-2">
                         <input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="tindakanId" value={t.id} />
                         <Pilihan label="Status" name="status" defaultValue={t.status} opsi={Object.entries(LABEL_STATUS)} />
@@ -215,7 +215,7 @@ export default async function HalamanRtls({ params, searchParams }: { params: Pr
                   )}
                   {ubah && (
                     <details className="text-xs">
-                      <summary className="cursor-pointer rounded-md border border-slate-300 px-2 py-1">Bukti</summary>
+                      <summary className="tombol tombol-sekunder px-2 py-1 text-sm">Bukti</summary>
                       <FormAksi aksi={buktiAksi} tombol="Tautkan bukti" varian="sekunder" className="mt-2 w-72 space-y-2">
                         <input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="tindakanId" value={t.id} />
                         <Pilihan label="Dokumen di berkas" name="dokumenId" opsi={opsiDok} />
@@ -224,7 +224,7 @@ export default async function HalamanRtls({ params, searchParams }: { params: Pr
                     </details>
                   )}
                   <details className="text-xs">
-                    <summary className="cursor-pointer rounded-md border border-slate-300 px-2 py-1">Ubah tenggat</summary>
+                    <summary className="tombol tombol-sekunder px-2 py-1 text-sm">Ubah tenggat</summary>
                     <FormAksi aksi={tenggatAksi} tombol="Ubah tenggat" varian="sekunder" className="mt-2 w-72 space-y-2">
                       <input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="tindakanId" value={t.id} />
                       <Isian label="Tenggat baru" name="tenggat" type="date" min={hariIni} defaultValue={isoTanggal(t.tenggat)} required />

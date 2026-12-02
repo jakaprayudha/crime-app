@@ -5,7 +5,7 @@ import { uraiNotulen } from "@/lib/otomasi/teks";
 import { gelarAksi } from "../../otomasi-actions";
 
 type Props = { perkaraId: string; anggota: [string, string][]; notulen: [string, string][]; tenggatAwal: string; maks: string | null };
-const kelas = "rounded-md border border-slate-300 px-2 py-1 text-sm";
+const kelas = "rounded-lg border border-slate-300 px-2 py-1 text-sm";
 
 /** R-06: tempel notulen gelar → pratinjau arahan → pilih, atur PJ & tenggat → buat tindakan RTLS massal. */
 export function FormGelar({ perkaraId, anggota, notulen, tenggatAwal, maks }: Props) {
@@ -30,7 +30,7 @@ export function FormGelar({ perkaraId, anggota, notulen, tenggatAwal, maks }: Pr
       <input type="hidden" name="perkaraId" value={perkaraId} />
       <input type="hidden" name="payload" value={payload} />
       <label className="block"><span className="mb-1 block text-sm font-medium text-slate-700">Notulen gelar (tempel teks; arahan bernomor/berpoin, opsional {"\"PJ: nama\", \"tenggat 2026-12-20\", \"(7 hari)\""})</span>
-        <textarea rows={8} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value={teks} onChange={(e) => { setTeks(e.target.value); setUbahan({}); }} />
+        <textarea rows={8} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" value={teks} onChange={(e) => { setTeks(e.target.value); setUbahan({}); }} />
       </label>
       <label className="block text-sm">Dokumen notulen di berkas (opsional){" "}
         <select className={kelas} value={dokumenId} onChange={(e) => setDok(e.target.value)}><option value="">—</option>{notulen.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
@@ -50,9 +50,9 @@ export function FormGelar({ perkaraId, anggota, notulen, tenggatAwal, maks }: Pr
           </tbody>
         </table>
       )}
-      {hasil?.galat && <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{hasil.galat}</p>}
-      {hasil?.ok && <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">{hasil.pesan}</p>}
-      <button disabled={proses || !baris.some((b) => b.pilih)} className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60">{proses ? "Memproses…" : `Buat ${baris.filter((b) => b.pilih).length} tindakan RTLS`}</button>
+      {hasil?.galat && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{hasil.galat}</p>}
+      {hasil?.ok && <p className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700">{hasil.pesan}</p>}
+      <button disabled={proses || !baris.some((b) => b.pilih)} className="tombol tombol-utama px-4 py-2 text-sm">{proses ? "Memproses…" : `Buat ${baris.filter((b) => b.pilih).length} tindakan RTLS`}</button>
     </form>
   );
 }

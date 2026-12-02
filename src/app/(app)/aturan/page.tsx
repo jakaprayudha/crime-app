@@ -36,7 +36,7 @@ export default async function RingkasanAturan() {
           ["Pemetaan lama → baru aktif", pemetaan],
           ["Aturan penempatan berlaku", aturan ? `versi ${aturan.versi}` : "—"],
         ].map(([k, v]) => (
-          <div key={k as string} className="rounded-xl bg-white p-4 ring-1 ring-slate-200">
+          <div key={k as string} className="kartu p-4">
             <p className="text-xs text-slate-500">{k}</p>
             <p className="text-xl font-semibold">{v}</p>
           </div>

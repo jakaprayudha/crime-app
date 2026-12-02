@@ -18,7 +18,7 @@ export default async function LabelBb({ params }: { params: Promise<{ id: string
   await catatAudit({ aksi: "BB_LABEL_DICETAK", penggunaId: p.id, objekJenis: "BarangBukti", objekId: bb.id });
   return (
     <div className="space-y-4">
-      <div className="inline-block w-80 rounded-lg border-2 border-black bg-white p-4 text-black" data-label={bb.label}>
+      <div className="skema-asli inline-block w-80 rounded-lg border-2 border-black bg-white p-4 text-black" data-label={bb.label}>
         <p className="text-xs font-bold uppercase">Barang bukti</p>
         <div className="mx-auto my-2 w-48" dangerouslySetInnerHTML={{ __html: qr.svg }} />
         <p className="text-center font-mono text-lg font-bold">{bb.label}</p>

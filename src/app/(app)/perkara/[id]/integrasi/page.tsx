@@ -45,7 +45,7 @@ export default async function HalamanIntegrasi({ params }: { params: Promise<{ i
         <Kartu judul={`Data masuk menunggu diterapkan (${masuk.length})`}>
           <ul className="space-y-2 text-sm">
             {masuk.map((m) => (
-              <li key={m.id} className="rounded-md p-2 ring-1 ring-amber-200">
+              <li key={m.id} className="rounded-lg p-2 ring-1 ring-amber-200">
                 <p><b>{INSTANSI[m.instansi as Instansi]}</b> · {m.jenis.replace(/_/g, " ").toLowerCase()} · {waktu(m.dibuatPada)} {m.mode === "SIMULASI" && <Lencana warna="kuning">simulasi</Lencana>}</p>
                 <pre className="mt-1 max-h-24 overflow-auto whitespace-pre-wrap text-xs text-slate-600">{JSON.stringify(m.ringkasan, null, 1)}</pre>
                 {ubah && (

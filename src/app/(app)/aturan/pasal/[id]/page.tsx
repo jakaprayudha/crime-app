@@ -53,7 +53,7 @@ export default async function DetailPasal({ params, searchParams }: { params: Pr
 
       <div className="flex flex-wrap gap-2 text-sm">
         {pasal.versi.map((x) => (
-          <Link key={x.id} href={`/aturan/pasal/${id}?versi=${x.id}`} className={`rounded-md px-2.5 py-1 ring-1 ${x.id === v.id ? "bg-slate-900 text-white ring-slate-900" : "ring-slate-300"}`}>
+          <Link key={x.id} href={`/aturan/pasal/${id}?versi=${x.id}`} className={`rounded-lg px-2.5 py-1 ring-1 ${x.id === v.id ? "bg-brand-600 text-white ring-brand-600" : "ring-slate-300"}`}>
             v{x.versi} · {x.status === "DRAF" ? "draf" : x.berlakuMulai > sekarang ? `terjadwal ${fmtTanggal(x.berlakuMulai)}` : x.id === berlaku?.id ? "berlaku" : "lama"}
           </Link>
         ))}

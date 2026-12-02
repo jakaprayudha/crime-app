@@ -1,10 +1,10 @@
 /** Uji HTTP fase 6–7: kelengkapan (matriks, formil, kirim terkunci, PDF) dan RTLS (persetujuan, bukti, tenggat) + notifikasi. */
 const { PrismaClient } = require(process.env.WEB + "/node_modules/@prisma/client");
-const { klien, pencatat, galat } = require("./_klien.cjs");
+const { klien, pencatat, galat, sukses } = require("./_klien.cjs");
 const db = new PrismaClient();
 const { cek, selesai } = pencatat();
 const hari = (n) => new Date(Date.now() + 7 * 3600_000 + n * 86_400_000).toISOString().slice(0, 10);
-const ok = (r) => (r.html.match(/bg-green-50[^>]*>([^<]+)/) || [])[1];
+const ok = (r) => sukses(r.html);
 
 (async () => {
   const k = {};
@@ -71,7 +71,7 @@ const ok = (r) => (r.html.match(/bg-green-50[^>]*>([^<]+)/) || [])[1];
 
   r = await k.kanit.req("/beranda");
   const notif = await db.notifikasi.findFirst({ where: { pengguna: { nrp: "kanit" }, jenis: "RTLS_PERSETUJUAN", tautan: rtls } });
-  cek(notif && /Notifikasi<span[^>]*>\d+/.test(r.mentah.replace(/<!-- -->/g, "")), "kanit: notifikasi persetujuan + lencana jumlah di header");
+  cek(notif && /Notifikasi(?:<\/span>)?<span[^>]*>\d+/.test(r.mentah.replace(/<!-- -->/g, "")), "kanit: notifikasi persetujuan + lencana jumlah di header");
   r = await k.kanit.req("/notifikasi");
   cek(r.status === 200 && r.html.includes("RTLS menunggu persetujuan") && !r.html.includes("Wahyu") && !r.html.includes("Hana"), "halaman notifikasi tanpa nama pihak");
   r = await k.penyidik.req(`/notifikasi/${notif.id}`);

@@ -28,11 +28,11 @@ export default async function DirektoriAhli({ searchParams }: { searchParams: Pr
         <p className="text-sm text-slate-600">Dipakai bersama lintas room. Favorit berlaku untuk room Anda.</p>
       </div>
       <form className="flex flex-wrap gap-2 text-sm">
-        <select name="bidang" defaultValue={q.bidang ?? ""} className="rounded-md border border-slate-300 px-2 py-1.5">
+        <select name="bidang" defaultValue={q.bidang ?? ""} className="rounded-lg border border-slate-300 px-2 py-1.5">
           <option value="">Semua bidang</option>
           {bidang.map((b) => <option key={b.kode} value={b.kode}>{b.nama}</option>)}
         </select>
-        <button className="rounded-md bg-slate-900 px-3 py-1.5 text-white">Saring</button>
+        <button className="tombol tombol-utama px-3 py-1.5 text-sm">Saring</button>
       </form>
       <Tabel kepala={["Ahli", "Bidang", "Sertifikasi", "Riwayat", "Portal", ""]}>
         {urut.map((a) => {

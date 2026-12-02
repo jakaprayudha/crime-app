@@ -15,7 +15,7 @@ export default async function HalamanNotifikasi() {
         {belum > 0 && <FormAksi aksi={tandaiSemuaAksi} tombol="Tandai semua dibaca" varian="sekunder" className="" />}
       </div>
       {daftar.length === 0 && <p className="text-sm text-slate-500">Belum ada notifikasi.</p>}
-      <ul className="divide-y divide-slate-100 rounded-xl bg-white ring-1 ring-slate-200">
+      <ul className="kartu divide-y divide-slate-100">
         {daftar.map((n) => (
           <li key={n.id}>
             <a href={`/notifikasi/${n.id}`} className={`block px-4 py-3 hover:bg-slate-50 ${n.dibaca ? "text-slate-600" : ""}`}>

@@ -34,7 +34,7 @@ export default async function HalamanRoom() {
       <div>
         <h1 className="text-2xl font-semibold">Room</h1>
         <p className="text-sm text-slate-600">{jalur}</p>
-        <p className="mt-2 rounded-md bg-slate-100 px-3 py-2 text-xs text-slate-600">
+        <p className="mt-2 rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-600">
           Room dan anggotanya dibentuk otomatis dari data struktur organisasi dan data personel; perkara masuk ke room
           berdasarkan analisis data perkara. Tidak ada input room manual.
           {sinkronTerakhir && ` Sinkronisasi terakhir: ${sinkronTerakhir.waktu.toLocaleString("id-ID")}.`}
@@ -42,7 +42,7 @@ export default async function HalamanRoom() {
       </div>
 
       {konfig && (
-        <section className="rounded-xl bg-white p-5 ring-1 ring-slate-200">
+        <section className="kartu p-5">
           <h2 className="font-medium">
             Konfigurasi {konfig.konfig.nama}{" "}
             <span className="text-xs font-normal text-slate-500">
@@ -61,7 +61,7 @@ export default async function HalamanRoom() {
         </section>
       )}
 
-      <section className="rounded-xl bg-white ring-1 ring-slate-200">
+      <section className="kartu">
         <ul className="divide-y divide-slate-100">
           {rooms.map((r) => {
             const indent = c.jenis === "SEMUA" ? r.kode.split(".").length - 1 : r.kode.split(".").length - kedalamanAkar;

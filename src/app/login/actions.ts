@@ -8,6 +8,7 @@ import { db } from "@/lib/db";
 import { catatAudit } from "@/lib/audit";
 import { ambilSesi, buatSesi, hapusSesi, naikkanSesi, wajib2fa } from "@/lib/sesi";
 import { cekKode } from "@/lib/totp";
+import { AKUN_DEMO, modeDemo } from "@/lib/demo";
 
 export type HasilForm = HasilAksi;
 
@@ -102,6 +103,18 @@ export async function aktifkan2fa(_: HasilForm, form: FormData): Promise<HasilFo
   await catatAudit({ aksi: "2FA_DIAKTIFKAN", penggunaId: p.id, objekJenis: "Pengguna", objekId: p.id });
   await naikkanSesi(p.id);
   await catatAudit({ aksi: "LOGIN_BERHASIL", penggunaId: p.id });
+  redirect("/beranda");
+}
+
+/** Masuk cepat dengan akun contoh (mode demo saja): tanpa sandi & 2FA, tetap tercatat di log audit. */
+export async function masukDemo(_: HasilForm, form: FormData): Promise<HasilForm> {
+  if (!modeDemo()) return { galat: "Mode demo tidak aktif." };
+  const nrp = String(form.get("nrp") ?? "");
+  if (!AKUN_DEMO.some((a) => a.nrp === nrp)) return { galat: "Akun demo tidak dikenal." };
+  const p = await db.pengguna.findUnique({ where: { nrp } });
+  if (!p || !p.aktif) return { galat: "Akun demo belum ada. Jalankan `npx prisma db seed`." };
+  await naikkanSesi(p.id);
+  await catatAudit({ aksi: "LOGIN_DEMO", penggunaId: p.id, detail: { tanpa2fa: true, tanpaSandi: true } });
   redirect("/beranda");
 }
 

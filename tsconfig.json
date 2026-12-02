@@ -31,10 +31,11 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
+    ".next-dbg/types/**/*.ts",
     ".next-uji/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    ".next-dbg/types/**/*.ts"
+    ".next-cekdev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

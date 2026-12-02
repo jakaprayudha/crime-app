@@ -84,22 +84,22 @@ export default async function HalamanKronologis({ params, searchParams }: { para
       )}
 
       <form className="flex flex-wrap items-end gap-2 text-sm">
-        <select name="jalur" defaultValue={f.jalur ?? ""} className="rounded-md border border-slate-300 px-2 py-1.5">
+        <select name="jalur" defaultValue={f.jalur ?? ""} className="rounded-lg border border-slate-300 px-2 py-1.5">
           <option value="">Semua jalur</option><option value="PERISTIWA">Peristiwa</option><option value="PENANGANAN">Penanganan</option>
         </select>
-        <select name="pihakId" defaultValue={f.pihakId ?? ""} className="rounded-md border border-slate-300 px-2 py-1.5">
+        <select name="pihakId" defaultValue={f.pihakId ?? ""} className="rounded-lg border border-slate-300 px-2 py-1.5">
           <option value="">Semua pihak</option>
           {pihakOpsi.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
-        <select name="unsurId" defaultValue={f.unsurId ?? ""} className="max-w-xs rounded-md border border-slate-300 px-2 py-1.5">
+        <select name="unsurId" defaultValue={f.unsurId ?? ""} className="max-w-xs rounded-lg border border-slate-300 px-2 py-1.5">
           <option value="">Semua unsur</option>
           {unsurOpsi.map((g) => <optgroup key={g.label} label={g.label}>{g.unsur.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</optgroup>)}
         </select>
-        <select name="keyakinan" defaultValue={f.keyakinan ?? ""} className="rounded-md border border-slate-300 px-2 py-1.5">
+        <select name="keyakinan" defaultValue={f.keyakinan ?? ""} className="rounded-lg border border-slate-300 px-2 py-1.5">
           <option value="">Semua tingkat keyakinan</option>
           {Object.entries(KEYAKINAN).map(([k, [, l]]) => <option key={k} value={k}>{l}</option>)}
         </select>
-        <button className="rounded-md bg-slate-900 px-3 py-1.5 text-white">Saring</button>
+        <button className="tombol tombol-utama px-3 py-1.5 text-sm">Saring</button>
         <Link href={`/perkara/${id}/kronologis`} className="underline">Atur ulang</Link>
       </form>
 
@@ -113,7 +113,7 @@ export default async function HalamanKronologis({ params, searchParams }: { para
             const [warna, ket] = KEYAKINAN[e.keyakinan];
             const unsurLuar = e.unsur.filter((u) => !unsurSah.has(u.unsurId));
             const kartu = (
-              <div className={`space-y-1.5 rounded-lg p-3 text-sm ring-1 ${e.jalur === "PERISTIWA" ? "bg-white ring-slate-200" : "bg-slate-50 ring-slate-200"}`}>
+              <div className={`space-y-1.5 rounded-lg p-3 text-sm ring-1 ${e.jalur === "PERISTIWA" ? "bg-permukaan ring-slate-200" : "bg-slate-50 ring-slate-200"}`}>
                 <div className="flex flex-wrap gap-1">
                   <Lencana warna={warna}>{ket}</Lencana>
                   {e.asal === "OTOMATIS" && <Lencana warna="biru">otomatis dari dokumen</Lencana>}
@@ -144,7 +144,7 @@ export default async function HalamanKronologis({ params, searchParams }: { para
                 {e.keyakinan === "BERTENTANGAN" && <p className="text-xs text-red-800">Pertentangan: {e.catatanBertentangan}</p>}
                 {ubah && e.asal === "MANUAL" && (
                   <div className="flex flex-wrap items-start gap-2 pt-1">
-                    <Link href={`/perkara/${id}/kronologis?ubah=${e.id}`} className="rounded-md border border-slate-300 px-2 py-1 text-xs">Ubah</Link>
+                    <Link href={`/perkara/${id}/kronologis?ubah=${e.id}`} className="tombol tombol-sekunder px-2 py-1 text-xs">Ubah</Link>
                     <FormAksi aksi={hapusEntriAksi} tombol="Hapus" varian="bahaya" className="" konfirmasi="Hapus entri ini?">
                       <input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="entriId" value={e.id} />
                     </FormAksi>
@@ -154,7 +154,7 @@ export default async function HalamanKronologis({ params, searchParams }: { para
                       </FormAksi>
                     ) : (
                       <details className="text-xs">
-                        <summary className="cursor-pointer rounded-md border border-slate-300 px-2 py-1">Tandai bertentangan</summary>
+                        <summary className="tombol tombol-sekunder px-2 py-1 text-sm">Tandai bertentangan</summary>
                         <FormAksi aksi={tandaiAksi} tombol="Simpan" varian="sekunder" className="mt-2 space-y-2">
                           <input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="entriId" value={e.id} /><input type="hidden" name="ditandai" value="true" />
                           <Isian label="Apa yang bertentangan?" name="catatan" required minLength={10} />
@@ -194,7 +194,7 @@ async function KontradiksiPanel({ id, ubah }: { id: string; ubah: boolean }) {
       {daftar.length === 0 ? <p className="text-sm text-slate-500">Tidak ada kontradiksi waktu/tempat antar-sumber.</p> : (
         <ul className="space-y-2 text-sm">
           {daftar.map((k) => (
-            <li key={k.id} className={`rounded-md p-2 ring-1 ${k.status === "TERBUKA" ? "ring-red-200" : "text-slate-500 ring-slate-200"}`}>
+            <li key={k.id} className={`rounded-lg p-2 ring-1 ${k.status === "TERBUKA" ? "ring-red-200" : "text-slate-500 ring-slate-200"}`}>
               <p><Lencana warna={k.status === "TERBUKA" ? "merah" : "abu"}>{k.jenis === "WAKTU" ? "waktu" : "tempat"}</Lencana> {k.detail}</p>
               <p className="text-xs">“{teks(k.entriAId)}” ↔ “{teks(k.entriBId)}”</p>
               {k.tindakanRtlsId && <p className="text-xs">Tindakan RTLS klarifikasi diajukan.</p>}

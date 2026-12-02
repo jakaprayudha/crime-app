@@ -32,7 +32,7 @@ export default async function HalamanBarangBukti({ params }: { params: Promise<{
           <p className="font-mono text-xs text-slate-500">{h.perkara.nomorLp}</p>
           <h1 className="text-2xl font-semibold">Barang bukti</h1>
         </div>
-        <Link href="/bb" className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">Pindai / cari label</Link>
+        <Link href="/bb" className="tombol tombol-sekunder px-3 py-1.5 text-sm">Pindai / cari label</Link>
       </div>
 
       <Tabel kepala={["Label", "Barang", "Status", "Pemegang", "Rantai", ""]}>

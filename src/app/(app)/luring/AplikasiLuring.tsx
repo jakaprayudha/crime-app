@@ -17,7 +17,7 @@ async function idb<T>(store: string, mode: IDBTransactionMode, fn: (s: IDBObject
   return new Promise((ok, gagal) => { const q = fn(db.transaction(store, mode).objectStore(store)); q.onsuccess = () => ok(q.result as T); q.onerror = () => gagal(q.error); });
 }
 const kunciBaru = () => (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`).replace(/[^A-Za-z0-9-]/g, "");
-const kelas = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm";
+const kelas = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm";
 
 export function AplikasiLuring() {
   const [online, setOnline] = useState(true);
@@ -88,7 +88,7 @@ export function AplikasiLuring() {
       </div>
       {!data && <p className="text-sm text-amber-800">Buka halaman ini sekali saat online untuk mengunduh daftar perkara.</p>}
       {data && (
-        <form onSubmit={simpanDraf} className="space-y-3 rounded-xl bg-white p-5 ring-1 ring-slate-200">
+        <form onSubmit={simpanDraf} className="kartu space-y-3 p-5">
           <div className="grid gap-3 sm:grid-cols-2">
             <select className={kelas} value={perkaraId} onChange={(e) => setPerkaraId(e.target.value)} required><option value="">— pilih perkara —</option>{data.perkara.map((x) => <option key={x.id} value={x.id}>{x.nomorLp} · {x.judul}</option>)}</select>
             <select className={kelas} value={jenis} onChange={(e) => setJenis(e.target.value as "KRONOLOGIS" | "BAP")}><option value="KRONOLOGIS">Entri kronologis peristiwa</option><option value="BAP">BAP (file)</option></select>
@@ -109,15 +109,15 @@ export function AplikasiLuring() {
               <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             </div>
           )}
-          <button className="rounded-md bg-slate-900 px-4 py-2 text-sm text-white">Simpan draf di perangkat</button>
+          <button className="tombol tombol-utama px-4 py-2 text-sm">Simpan draf di perangkat</button>
         </form>
       )}
       <section className="space-y-2">
-        <div className="flex items-center justify-between"><h2 className="font-medium">Draf ({draf.length})</h2><button onClick={() => sinkron()} disabled={!online || !draf.length} className="rounded-md border border-slate-300 px-3 py-1.5 text-sm disabled:opacity-50">Sinkronkan</button></div>
+        <div className="flex items-center justify-between"><h2 className="font-medium">Draf ({draf.length})</h2><button onClick={() => sinkron()} disabled={!online || !draf.length} className="tombol tombol-sekunder px-3 py-1.5 text-sm">Sinkronkan</button></div>
         {pesan && <p className="text-sm text-slate-700">{pesan}</p>}
         <ul className="space-y-2 text-sm">
           {draf.map((d) => (
-            <li key={d.kunci} className={`rounded-md p-2 ring-1 ${d.status === "KONFLIK" ? "ring-amber-300" : d.status === "DITOLAK" ? "ring-red-300" : "ring-slate-200"}`}>
+            <li key={d.kunci} className={`rounded-lg p-2 ring-1 ${d.status === "KONFLIK" ? "ring-amber-300" : d.status === "DITOLAK" ? "ring-red-300" : "ring-slate-200"}`}>
               {d.jenis === "KRONOLOGIS" ? String(d.entri?.perbuatan ?? "") : `BAP: ${d.bap?.judul}`} <span className="text-xs text-slate-500">· {data?.perkara.find((x) => x.id === d.perkaraId)?.nomorLp} · {new Date(d.dibuat).toLocaleString("id-ID")}</span>
               {d.status && <p className="text-xs">{d.status === "KONFLIK" ? "Konflik" : "Ditolak"}: {d.alasan}</p>}
               <div className="mt-1 flex gap-3 text-xs">{d.status === "KONFLIK" && online && <button className="underline" onClick={() => sinkron(d.kunci)}>Kirim tetap</button>}<button className="text-red-700 underline" onClick={() => hapus(d.kunci)}>Hapus draf</button></div>

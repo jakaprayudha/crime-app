@@ -17,8 +17,8 @@ export default async function LaporanAhli({ searchParams }: { searchParams: Prom
     <div className="max-w-5xl space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-2xl font-semibold">Kinerja Ahli</h1>
-        <div className="flex gap-2 text-sm"><form className="flex gap-2"><input type="month" name="dari" defaultValue={dari} className="rounded-md border border-slate-300 px-2 py-1.5" /><input type="month" name="sampai" defaultValue={sampai} className="rounded-md border border-slate-300 px-2 py-1.5" /><button className="rounded-md bg-slate-900 px-3 py-1.5 text-white">Tampilkan</button></form>
-          <a className="rounded-md border border-slate-300 px-3 py-1.5" href={`/laporan/unduh?jenis=ahli&dari=${dari}&sampai=${sampai}`}>Unduh Excel</a></div>
+        <div className="flex gap-2 text-sm"><form className="flex gap-2"><input type="month" name="dari" defaultValue={dari} className="rounded-lg border border-slate-300 px-2 py-1.5" /><input type="month" name="sampai" defaultValue={sampai} className="rounded-lg border border-slate-300 px-2 py-1.5" /><button className="tombol tombol-utama px-3 py-1.5 text-sm">Tampilkan</button></form>
+          <a className="tombol tombol-sekunder px-3 py-1.5 text-sm" href={`/laporan/unduh?jenis=ahli&dari=${dari}&sampai=${sampai}`}>Unduh Excel</a></div>
       </div>
       <h2 className="font-medium">Per bidang</h2>
       <Tabel kepala={["Bidang", ...kepala.slice(1)]}>{l.perBidang.map(baris)}</Tabel>

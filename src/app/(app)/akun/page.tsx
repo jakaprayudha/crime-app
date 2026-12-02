@@ -19,7 +19,7 @@ export default async function HalamanAkun() {
   return (
     <div className="max-w-xl space-y-6">
       <h1 className="text-2xl font-semibold">Akun & keamanan</h1>
-      <section className="rounded-xl bg-white p-5 ring-1 ring-slate-200">
+      <section className="kartu p-5">
         <dl className="grid grid-cols-[10rem_1fr] gap-y-2 text-sm">
           {baris.map(([k, v]) => (
             <div key={k} className="contents">
@@ -30,7 +30,7 @@ export default async function HalamanAkun() {
         </dl>
         <p className="mt-4 text-xs text-slate-500">Profil, room, dan peran diambil otomatis dari data personel; perubahan dilakukan di data personel, bukan di aplikasi ini.</p>
       </section>
-      <section className="rounded-xl bg-white p-5 ring-1 ring-slate-200">
+      <section className="kartu p-5">
         <h2 className="mb-4 font-medium">Ganti kata sandi</h2>
         <FormSandi />
       </section>

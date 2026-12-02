@@ -5,7 +5,7 @@ import { EKSTENSI_DITERIMA } from "@/lib/dokumen/deteksi";
 import { unggahAksi } from "./actions";
 
 type Jenis = { kode: string; nama: string; bagian: string; perluPihak: boolean };
-const kelas = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm";
+const kelas = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm";
 
 export function FormUnggah({ perkaraId, jenis, bagian, pihak, ukuranMaksMb }: { perkaraId: string; jenis: Jenis[]; bagian: [string, string][]; pihak: [string, string][]; ukuranMaksMb: number }) {
   const [hasil, kirim, proses] = useActionState(unggahAksi, undefined);
@@ -53,13 +53,13 @@ export function FormUnggah({ perkaraId, jenis, bagian, pihak, ukuranMaksMb }: { 
         <input type="file" name="berkas" required accept={EKSTENSI_DITERIMA} className="block w-full text-sm" />
       </label>
       <div className="flex items-end sm:col-span-2">
-        <button disabled={proses} className="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60">{proses ? "Mengunggah…" : "Unggah"}</button>
+        <button disabled={proses} className="tombol tombol-utama w-full px-4 py-2 text-sm">{proses ? "Mengunggah…" : "Unggah"}</button>
       </div>
       <p className="text-xs text-slate-500 sm:col-span-6">
         File disimpan terenkripsi dengan sidik SHA-256. Bila tanggal/nomor dikosongkan, sistem mencoba membacanya dari hasil OCR (ditandai agar diperiksa).
       </p>
-      {hasil?.galat && <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 sm:col-span-6">{hasil.galat}</p>}
-      {hasil?.ok && <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700 sm:col-span-6">{hasil.pesan}</p>}
+      {hasil?.galat && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 sm:col-span-6">{hasil.galat}</p>}
+      {hasil?.ok && <p className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700 sm:col-span-6">{hasil.pesan}</p>}
     </form>
   );
 }

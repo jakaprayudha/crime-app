@@ -43,19 +43,19 @@ export default async function HalamanAudit({ searchParams }: { searchParams: Pro
       <form className="flex flex-wrap items-end gap-3 text-sm">
         <label>
           <span className="mb-1 block text-slate-600">Aksi</span>
-          <select name="aksi" defaultValue={aksi ?? ""} className="rounded-md border border-slate-300 px-2 py-1.5">
+          <select name="aksi" defaultValue={aksi ?? ""} className="rounded-lg border border-slate-300 px-2 py-1.5">
             <option value="">Semua</option>
             {daftarAksi.map((a) => <option key={a.aksi}>{a.aksi}</option>)}
           </select>
         </label>
         <label>
           <span className="mb-1 block text-slate-600">NRP / ID</span>
-          <input name="nrp" defaultValue={nrp ?? ""} className="rounded-md border border-slate-300 px-2 py-1.5" />
+          <input name="nrp" defaultValue={nrp ?? ""} className="rounded-lg border border-slate-300 px-2 py-1.5" />
         </label>
-        <button className="rounded-md bg-slate-900 px-3 py-1.5 text-white">Saring</button>
+        <button className="tombol tombol-utama px-3 py-1.5 text-sm">Saring</button>
       </form>
 
-      <div className="overflow-x-auto rounded-xl bg-white ring-1 ring-slate-200">
+      <div className="kartu overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-slate-50 text-xs uppercase text-slate-500">
             <tr>

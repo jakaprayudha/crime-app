@@ -11,10 +11,10 @@ const teksSisa = (s: number) => (s < 0 ? `lewat ${-s} hari` : s === 0 ? "hari in
 
 function Angka({ label, nilai, href, kunci, ket }: { label: string; nilai: React.ReactNode; href?: string; kunci?: string; ket?: string }) {
   const isi = (
-    <div className="h-full rounded-xl bg-white p-4 ring-1 ring-slate-200 hover:ring-slate-400">
-      <p className="text-xs font-medium uppercase text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold" data-kartu={kunci} data-jumlah={typeof nilai === "number" ? nilai : undefined}>{nilai}</p>
-      {ket && <p className="mt-1 text-xs text-slate-500">{ket}</p>}
+    <div className={`kartu h-full p-4 transition-all ${href ? "hover:-translate-y-0.5 hover:shadow-[var(--shadow-angkat)]" : ""}`}>
+      <p className="text-xs font-medium text-slate-500">{label}</p>
+      <p className="mt-1.5 text-2xl font-semibold tracking-tight tabular-nums" data-kartu={kunci} data-jumlah={typeof nilai === "number" ? nilai : undefined}>{nilai}</p>
+      {ket && <p className="mt-1 text-xs leading-relaxed text-slate-500">{ket}</p>}
     </div>
   );
   return href ? <Link href={href}>{isi}</Link> : isi;
@@ -34,7 +34,7 @@ export default async function Dasbor() {
           <h1 className="text-2xl font-semibold">Dasbor</h1>
           <p className="text-sm text-slate-600">{lingkup}</p>
         </div>
-        <Link href="/dasbor/laporan" className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">Laporan bulanan</Link>
+        <Link href="/dasbor/laporan" className="tombol tombol-sekunder px-3 py-1.5 text-sm">Laporan bulanan</Link>
       </div>
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -111,10 +111,10 @@ export default async function Dasbor() {
               <td className="px-4 py-2"><Link className="underline" href={`/perkara/${x.id}/rtls`}><span className="font-mono text-xs">{x.nomorLp}</span></Link><span className="block text-xs text-slate-600">{x.judul}</span></td>
               <td className="px-4 py-2 text-xs">{LABEL_KATEGORI[x.kategori]}</td>
               <td className="px-4 py-2 text-xs">
-                {x.unsurTotal ? <>{x.unsurTerbukti}/{x.unsurTotal} ({x.persenUnsur}%)<div className="mt-1 h-1.5 w-24 rounded bg-slate-100"><div className="h-1.5 rounded bg-green-600" style={{ width: `${x.persenUnsur}%` }} /></div></> : "—"}
+                {x.unsurTotal ? <>{x.unsurTerbukti}/{x.unsurTotal} ({x.persenUnsur}%)<div className="mt-1 h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div className="h-1.5 rounded-full bg-emerald-500" style={{ width: `${x.persenUnsur}%` }} /></div></> : "—"}
               </td>
               <td className="px-4 py-2 text-xs">
-                {x.persenRtls === null ? "—" : <>{x.rtlsSelesai}/{x.rtlsAktif} ({x.persenRtls}%)<div className="mt-1 h-1.5 w-24 rounded bg-slate-100"><div className="h-1.5 rounded bg-blue-600" style={{ width: `${x.persenRtls}%` }} /></div></>}
+                {x.persenRtls === null ? "—" : <>{x.rtlsSelesai}/{x.rtlsAktif} ({x.persenRtls}%)<div className="mt-1 h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div className="h-1.5 rounded-full bg-brand-500" style={{ width: `${x.persenRtls}%` }} /></div></>}
                 {x.menunggu > 0 && <span className="block text-amber-700">{x.menunggu} menunggu persetujuan</span>}
               </td>
               <td className="px-4 py-2 text-xs">{x.targetP21 ? fmtTanggal(x.targetP21) : "—"}</td>

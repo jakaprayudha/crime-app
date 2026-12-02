@@ -12,7 +12,7 @@ import { FormAksi, Isian, Pilihan, Area } from "@/components/FormAksi";
 import { Kartu, Lencana, Peringatan } from "@/components/Ui";
 import { checklistAksi, kirimBerkasAksi, lepasBuktiAksi, p19Aksi, p21Aksi, tautkanBuktiAksi } from "./actions";
 
-const TITIK = { merah: "bg-red-600", kuning: "bg-amber-500", hijau: "bg-green-600" } as const;
+const TITIK = { merah: "bg-red-600", kuning: "bg-amber-500", hijau: "bg-emerald-500" } as const;
 const LENCANA = { merah: "merah", kuning: "kuning", hijau: "hijau" } as const;
 const PERAN_LIHAT = peranDenganHak("BERKAS", "L").filter((x) => x !== "MINDIK");
 
@@ -44,7 +44,7 @@ export default async function HalamanKelengkapan({ params }: { params: Promise<{
           <h1 className="text-2xl font-semibold">Kelengkapan berkas</h1>
           <p className="text-sm text-slate-600">Status: <b>{LABEL_STATUS_PERKARA[perkara.status] ?? perkara.status}</b></p>
         </div>
-        <a href={`/perkara/${id}/kelengkapan/pdf`} className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">Unduh PDF berkas</a>
+        <a href={`/perkara/${id}/kelengkapan/pdf`} className="tombol tombol-sekunder px-3 py-1.5 text-sm">Unduh PDF berkas</a>
       </div>
 
       <Kartu judul="Kirim berkas ke Penuntut Umum (Tahap I)">
@@ -64,7 +64,7 @@ export default async function HalamanKelengkapan({ params }: { params: Promise<{
           )
         ) : (
           <div className="space-y-2">
-            <button type="button" disabled aria-disabled="true" className="cursor-not-allowed rounded-md bg-slate-300 px-4 py-2 text-sm font-medium text-white" title="Lengkapi berkas terlebih dahulu">Kirim berkas</button>
+            <button type="button" disabled aria-disabled="true" className="cursor-not-allowed rounded-lg bg-slate-300 px-4 py-2 text-sm font-medium text-white" title="Lengkapi berkas terlebih dahulu">Kirim berkas</button>
             <ul className="list-disc pl-5 text-sm text-red-800">{k.penghalang.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
         )}

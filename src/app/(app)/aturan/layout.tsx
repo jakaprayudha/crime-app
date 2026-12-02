@@ -15,7 +15,7 @@ export default async function LayoutAturan({ children }: { children: React.React
     <div className="space-y-5">
       <nav className="flex flex-wrap gap-1 border-b border-slate-200 pb-2 text-sm">
         {tab.map(([href, label]) => (
-          <Link key={href} href={href} className="rounded-md px-3 py-1.5 text-slate-700 hover:bg-slate-100">{label}</Link>
+          <Link key={href} href={href} className="rounded-lg px-3 py-1.5 text-slate-700 hover:bg-slate-100">{label}</Link>
         ))}
       </nav>
       {children}

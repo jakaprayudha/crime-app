@@ -26,10 +26,10 @@ export default async function LaporanBulanan({ searchParams }: { searchParams: P
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <form className="flex gap-2">
-            <input type="month" name="bulan" defaultValue={bulan} className="rounded-md border border-slate-300 px-2 py-1.5" />
-            <button className="rounded-md bg-slate-900 px-3 py-1.5 text-white">Tampilkan</button>
+            <input type="month" name="bulan" defaultValue={bulan} className="rounded-lg border border-slate-300 px-2 py-1.5" />
+            <button className="tombol tombol-utama px-3 py-1.5 text-sm">Tampilkan</button>
           </form>
-          <a href={`/dasbor/laporan/csv?bulan=${bulan}`} className="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">Unduh CSV</a>
+          <a href={`/dasbor/laporan/csv?bulan=${bulan}`} className="tombol tombol-sekunder px-3 py-1.5 text-sm">Unduh CSV</a>
         </div>
       </div>
       <Tabel kepala={["Room", "Masuk", "Selesai P-21", "SP3", "RJ", "Tunggakan akhir bulan", "Rata-rata penyelesaian"]}>

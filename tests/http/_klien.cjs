@@ -77,6 +77,9 @@ function pencatat() {
     selesai: () => { console.log(gagal ? `\n${gagal} uji HTTP GAGAL` : "\nSemua uji HTTP lulus"); process.exitCode = gagal ? 1 : 0; },
   };
 }
-const galat = (html) => (html.match(/role="alert"[^>]*>([^<]+)/) || [])[1];
+// Pesan galat/sukses FormAksi: <p role="alert"><svg…/><span>teks</span></p>
+const isiPesan = (html, pola) => (html.match(new RegExp(pola + '[^>]*>(?:<svg[\\s\\S]*?</svg>)?(?:<span>)?([^<]+)')) || [])[1];
+const galat = (html) => isiPesan(html, 'role="alert"');
+const sukses = (html) => isiPesan(html, "bg-emerald-50");
 
-module.exports = { klien, pencatat, galat, BASE };
+module.exports = { klien, pencatat, galat, sukses, BASE };

@@ -1,9 +1,9 @@
 /** Uji HTTP fase 9: tab Tahanan — catat penangkapan, tetapkan penahanan, pengajuan perpanjangan + surat templat, hak akses. */
 const { PrismaClient } = require(process.env.WEB + "/node_modules/@prisma/client");
-const { klien, pencatat, galat } = require("./_klien.cjs");
+const { klien, pencatat, galat, sukses } = require("./_klien.cjs");
 const db = new PrismaClient();
 const { cek, selesai } = pencatat();
-const ok = (r) => (r.html.match(/bg-green-50[^>]*>([^<]+)/) || [])[1];
+const ok = (r) => sukses(r.html);
 const lokal = (d) => d.toLocaleString("sv-SE", { timeZone: "Asia/Jakarta" }).slice(0, 16).replace(" ", "T");
 const hariIni = () => lokal(new Date()).slice(0, 10);
 

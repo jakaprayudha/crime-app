@@ -11,7 +11,7 @@ type Props = {
   tindakan: [string, string][];
 };
 type Q = { teks: string; unsurIds: string[] };
-const kelas = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm";
+const kelas = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm";
 
 /** US-04: setiap pertanyaan wajib tertaut minimal satu unsur pasal; templat per bidang (A-02). */
 export function FormPermintaan({ perkaraId, ahli, bidang, unsur, tindakan }: Props) {
@@ -87,11 +87,11 @@ export function FormPermintaan({ perkaraId, ahli, bidang, unsur, tindakan }: Pro
             </div>
           </div>
         ))}
-        <button type="button" className="rounded-md border border-slate-300 px-3 py-1.5 text-sm" onClick={() => setQs((x) => [...x, { teks: "", unsurIds: [] }])}>+ Pertanyaan</button>
+        <button type="button" className="tombol tombol-sekunder px-3 py-1.5 text-sm" onClick={() => setQs((x) => [...x, { teks: "", unsurIds: [] }])}>+ Pertanyaan</button>
       </fieldset>
-      {hasil?.galat && <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{hasil.galat}</p>}
-      {hasil?.ok && <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">{hasil.pesan}</p>}
-      <button disabled={proses} className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60">{proses ? "Memproses…" : "Ajukan permintaan Ahli"}</button>
+      {hasil?.galat && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{hasil.galat}</p>}
+      {hasil?.ok && <p className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700">{hasil.pesan}</p>}
+      <button disabled={proses} className="tombol tombol-utama px-4 py-2 text-sm">{proses ? "Memproses…" : "Ajukan permintaan Ahli"}</button>
     </form>
   );
 }

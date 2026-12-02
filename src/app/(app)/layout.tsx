@@ -12,6 +12,9 @@ import { pindaiBarangBukti } from "@/lib/barang-bukti/layanan";
 import { pindaiAhli } from "@/lib/ahli/layanan";
 import { prosesKiriman } from "@/lib/kanal/kirim";
 import { DaftarSw } from "@/components/DaftarSw";
+import { Navigasi, type ItemMenu } from "@/components/Navigasi";
+import { TombolTema } from "@/components/TombolTema";
+import { Bell, LogOut, MapPin } from "lucide-react";
 
 export default async function LayoutAplikasi({ children }: { children: React.ReactNode }) {
   const p = (await sesiAktifAtauArahkan()).pengguna;
@@ -22,61 +25,64 @@ export default async function LayoutAplikasi({ children }: { children: React.Rea
   const room = p.roomId ? await db.room.findUnique({ where: { id: p.roomId } }) : null;
   const lokasi = room ? teksJalur(await jalurRoom(room)) : p.peran === "WASSIDIK" ? "Lintas room" : null;
 
-  const menu = [
-    { href: "/beranda", label: "Beranda", boleh: true },
-    { href: "/dasbor", label: "Dasbor", boleh: PERAN_DASBOR.includes(p.peran) },
-    { href: "/perkara", label: "Perkara", boleh: PERAN_LIHAT_PERKARA.includes(p.peran) },
-    { href: "/portal-ahli", label: "Portal Ahli", boleh: p.peran === "AHLI" },
-    { href: "/ahli", label: "Direktori Ahli", boleh: ["PENYIDIK", "KANIT", "KASUBDIT", "DIREKTUR", "WASSIDIK", "MINDIK", "PENGELOLA_ATURAN"].includes(p.peran) },
-    { href: "/bb", label: "Pindai barang bukti", boleh: ["PENYIDIK", "KANIT", "KASUBDIT", "DIREKTUR", "WASSIDIK", "MINDIK"].includes(p.peran) },
-    { href: "/triase", label: "Triase & pelimpahan", boleh: [...PERAN_TRIASE, "WASSIDIK"].includes(p.peran) },
-    { href: "/room", label: "Room", boleh: PERAN_LIHAT_ROOM.includes(p.peran) },
-    { href: "/aturan", label: "Basis data hukum", boleh: PERAN_LIHAT_HUKUM.includes(p.peran) },
-    { href: "/penomoran", label: "Penomoran surat", boleh: PERAN_PENOMORAN.includes(p.peran) },
-    { href: "/laporan/kepatuhan", label: "Kepatuhan hak", boleh: ["WASSIDIK", "KASUBDIT", "DIREKTUR"].includes(p.peran) },
-    { href: "/pendukung", label: "Perkara pendukung", boleh: ["PENYIDIK", "KANIT", "KASUBDIT", "DIREKTUR"].includes(p.peran) },
-    { href: "/luring", label: "Mode luring", boleh: ["PENYIDIK", "KANIT"].includes(p.peran) },
-    { href: "/laporan/wassidik", label: "Laporan Wassidik", boleh: ["WASSIDIK", "KASUBDIT", "DIREKTUR"].includes(p.peran) },
-    { href: "/laporan/ahli", label: "Kinerja Ahli", boleh: ["WASSIDIK", "KASUBDIT", "DIREKTUR"].includes(p.peran) },
-    { href: "/integrasi", label: "Integrasi instansi", boleh: ["WASSIDIK", "DIREKTUR", "PENGELOLA_ATURAN"].includes(p.peran) },
-    { href: "/audit", label: "Log audit", boleh: PERAN_LIHAT_AUDIT.includes(p.peran) },
-    { href: "/akun", label: "Akun & keamanan", boleh: true },
-  ].filter((m) => m.boleh);
+  const menu: (ItemMenu & { boleh: boolean })[] = [
+    { href: "/beranda", label: "Beranda", ikon: "beranda", grup: "Utama", boleh: true },
+    { href: "/dasbor", label: "Dasbor", ikon: "dasbor", grup: "Utama", boleh: PERAN_DASBOR.includes(p.peran) },
+    { href: "/perkara", label: "Perkara", ikon: "perkara", grup: "Utama", boleh: PERAN_LIHAT_PERKARA.includes(p.peran) },
+    { href: "/portal-ahli", label: "Portal Ahli", ikon: "portalAhli", grup: "Utama", boleh: p.peran === "AHLI" },
+    { href: "/triase", label: "Triase & pelimpahan", ikon: "triase", grup: "Penyidikan", boleh: [...PERAN_TRIASE, "WASSIDIK"].includes(p.peran) },
+    { href: "/ahli", label: "Direktori Ahli", ikon: "ahli", grup: "Penyidikan", boleh: ["PENYIDIK", "KANIT", "KASUBDIT", "DIREKTUR", "WASSIDIK", "MINDIK", "PENGELOLA_ATURAN"].includes(p.peran) },
+    { href: "/bb", label: "Pindai barang bukti", ikon: "bb", grup: "Penyidikan", boleh: ["PENYIDIK", "KANIT", "KASUBDIT", "DIREKTUR", "WASSIDIK", "MINDIK"].includes(p.peran) },
+    { href: "/pendukung", label: "Perkara pendukung", ikon: "pendukung", grup: "Penyidikan", boleh: ["PENYIDIK", "KANIT", "KASUBDIT", "DIREKTUR"].includes(p.peran) },
+    { href: "/luring", label: "Mode luring", ikon: "luring", grup: "Penyidikan", boleh: ["PENYIDIK", "KANIT"].includes(p.peran) },
+    { href: "/laporan/kepatuhan", label: "Kepatuhan hak", ikon: "kepatuhan", grup: "Pengawasan", boleh: ["WASSIDIK", "KASUBDIT", "DIREKTUR"].includes(p.peran) },
+    { href: "/laporan/wassidik", label: "Laporan Wassidik", ikon: "wassidik", grup: "Pengawasan", boleh: ["WASSIDIK", "KASUBDIT", "DIREKTUR"].includes(p.peran) },
+    { href: "/laporan/ahli", label: "Kinerja Ahli", ikon: "kinerja", grup: "Pengawasan", boleh: ["WASSIDIK", "KASUBDIT", "DIREKTUR"].includes(p.peran) },
+    { href: "/audit", label: "Log audit", ikon: "audit", grup: "Pengawasan", boleh: PERAN_LIHAT_AUDIT.includes(p.peran) },
+    { href: "/room", label: "Room", ikon: "room", grup: "Administrasi", boleh: PERAN_LIHAT_ROOM.includes(p.peran) },
+    { href: "/aturan", label: "Basis data hukum", ikon: "aturan", grup: "Administrasi", boleh: PERAN_LIHAT_HUKUM.includes(p.peran) },
+    { href: "/penomoran", label: "Penomoran surat", ikon: "penomoran", grup: "Administrasi", boleh: PERAN_PENOMORAN.includes(p.peran) },
+    { href: "/integrasi", label: "Integrasi instansi", ikon: "integrasi", grup: "Administrasi", boleh: ["WASSIDIK", "DIREKTUR", "PENGELOLA_ATURAN"].includes(p.peran) },
+    { href: "/akun", label: "Akun & keamanan", ikon: "akun", grup: "Akun", boleh: true },
+  ];
+  const inisial = p.nama.split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0]!.toUpperCase()).join("");
+
+  const kartuPengguna = (
+    <Link href="/akun" className="flex items-center gap-3 rounded-lg p-2 hover:bg-slate-50">
+      <span className="skema-asli grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-slate-700 to-slate-900 text-xs font-semibold text-white">{inisial}</span>
+      <span className="min-w-0 leading-tight">
+        <span className="block truncate text-sm font-medium text-slate-900">{p.nama}</span>
+        <span className="block truncate text-xs text-slate-500">{LABEL_PERAN[p.peran]}</span>
+      </span>
+    </Link>
+  );
 
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="border-b border-slate-200 bg-white md:w-60 md:border-b-0 md:border-r">
-        <div className="px-5 py-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Sistem Berkas Perkara</p>
-        </div>
-        <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col">
-          {menu.map((m) => (
-            <Link key={m.href} href={m.href} className="whitespace-nowrap rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">
-              {m.label}
-            </Link>
-          ))}
-        </nav>
-      </aside>
-      <div className="flex flex-1 flex-col">
-        <header className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-3">
+    <div className="min-h-screen">
+      <Navigasi menu={menu.filter((m) => m.boleh).map(({ boleh: _b, ...m }) => m)} kaki={kartuPengguna} />
+      <div className="flex min-h-screen flex-col lg:pl-64">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-slate-200/80 bg-permukaan/80 pl-16 pr-4 backdrop-blur-md sm:pr-6 lg:px-8">
           <div className="min-w-0">
-            <p className="truncate text-sm font-medium">{p.nama}</p>
-            <p className="truncate text-xs text-slate-500">
-              {LABEL_PERAN[p.peran]}
-              {lokasi ? ` · ${lokasi}` : ""}
-            </p>
+            <p className="truncate text-sm font-medium text-slate-900">{LABEL_PERAN[p.peran]}</p>
+            {lokasi && <p className="flex items-center gap-1 truncate text-xs text-slate-500"><MapPin aria-hidden className="h-3 w-3 shrink-0" />{lokasi}</p>}
           </div>
-          <div className="flex items-center gap-3">
-          <Link href="/notifikasi" className="relative rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100" aria-label={`Notifikasi, ${belumDibaca} belum dibaca`}>
-            Notifikasi
-            {belumDibaca > 0 && <span className="ml-1.5 rounded-full bg-red-600 px-1.5 py-0.5 text-xs font-semibold text-white">{belumDibaca}</span>}
-          </Link>
-          <form action={keluar}>
-            <button className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100">Keluar</button>
-          </form>
+          <div className="flex items-center gap-1.5">
+            <TombolTema />
+            <Link href="/notifikasi" className="relative grid h-10 w-10 place-items-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900" aria-label={`Notifikasi, ${belumDibaca} belum dibaca`} title="Notifikasi">
+              <Bell aria-hidden className="h-5 w-5" strokeWidth={1.9} />
+              <span className="sr-only">Notifikasi</span>
+              {belumDibaca > 0 && <span className="absolute right-1 top-1 grid min-w-[1.15rem] place-items-center rounded-full bg-red-600 px-1 text-[0.65rem] font-semibold leading-[1.15rem] text-white ring-2 ring-permukaan">{belumDibaca > 99 ? "99+" : belumDibaca}</span>}
+            </Link>
+            <span className="mx-1 hidden h-6 w-px bg-slate-200 sm:block" />
+            <form action={keluar}>
+              <button className="flex h-10 items-center gap-2 rounded-lg px-3 text-sm text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900" title="Keluar">
+                <LogOut aria-hidden className="h-4 w-4" strokeWidth={1.9} />
+                <span className="hidden sm:inline">Keluar</span>
+              </button>
+            </form>
           </div>
         </header>
-        <main className="flex-1 p-6">{children}</main>
+        <main className="mx-auto w-full max-w-[90rem] flex-1 animate-muncul px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
         <DaftarSw />
       </div>
     </div>

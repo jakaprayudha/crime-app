@@ -24,7 +24,7 @@ export default async function HalamanPenomoran() {
           {dit.nama} · nomor dimulai dari 1 setiap tahun. Token: <code className="text-xs">{TOKEN_FORMAT.join(" ")}</code>
         </p>
       </div>
-      <div className="overflow-x-auto rounded-xl bg-white ring-1 ring-slate-200">
+      <div className="kartu overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-slate-50 text-xs uppercase text-slate-500">
             <tr>

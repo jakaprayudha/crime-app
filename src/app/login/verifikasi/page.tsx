@@ -9,8 +9,8 @@ export default async function HalamanVerifikasi() {
 
   return (
     <>
-      <h1 className="mb-2 mt-1 text-xl font-semibold text-slate-900">Verifikasi dua langkah</h1>
-      <p className="mb-6 text-sm text-slate-600">Masukkan 6 digit kode dari aplikasi autentikator Anda.</p>
+      <h1 className="mb-2 text-2xl font-semibold text-slate-900">Verifikasi dua langkah</h1>
+      <p className="mb-8 text-sm text-slate-500">Masukkan 6 digit kode dari aplikasi autentikator Anda.</p>
       <FormAksi aksi={verifikasi2fa} tombol="Verifikasi">
         <Isian label="Kode" name="kode" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength={7} required autoFocus />
       </FormAksi>

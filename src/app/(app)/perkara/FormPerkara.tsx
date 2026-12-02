@@ -10,7 +10,7 @@ import { cariPasalAksi, muatUlangPasal, simpanPerkaraAksi } from "./actions";
 
 const TANGGAL_KUHP_BARU = "2026-01-02";
 
-const kelasInput = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900";
+const kelasInput = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-brand-500";
 
 function Label({ teks, children, className = "" }: { teks: string; children: React.ReactNode; className?: string }) {
   return (
@@ -23,7 +23,7 @@ function Label({ teks, children, className = "" }: { teks: string; children: Rea
 
 function Bagian({ judul, ket, children }: { judul: string; ket?: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-3 rounded-xl bg-white p-5 ring-1 ring-slate-200">
+    <section className="kartu space-y-3 p-5">
       <div>
         <h2 className="font-medium">{judul}</h2>
         {ket && <p className="text-xs text-slate-500">{ket}</p>}
@@ -99,7 +99,7 @@ export function FormPerkara({ awal, perkaraId, tempusTerkunci = false }: { awal:
     <form action={kirim} className="space-y-5">
       <input type="hidden" name="payload" value={payload} />
       {perkaraId && <input type="hidden" name="perkaraId" value={perkaraId} />}
-      <p className="rounded-md bg-slate-100 px-3 py-2 text-xs text-slate-600">
+      <p className="rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-600">
         Room tidak dipilih di sini. Setelah disimpan, sistem menganalisis pasal, uraian, pihak, bukti, dan kerugian untuk menempatkan perkara ke
         room yang sesuai, lalu menampilkan alasannya.
       </p>
@@ -126,9 +126,9 @@ export function FormPerkara({ awal, perkaraId, tempusTerkunci = false }: { awal:
           <Label teks="Kota/kabupaten"><input className={kelasInput} value={d.locusKota} onChange={(e) => set("locusKota", e.target.value)} required /></Label>
           <Label teks="Provinsi"><input className={kelasInput} value={d.locusProvinsi} onChange={(e) => set("locusProvinsi", e.target.value)} required /></Label>
         </div>
-        {tempusTerkunci && <p className="rounded-md bg-blue-50 px-3 py-2 text-sm text-blue-900">Tempus delicti diturunkan otomatis dari kronologis (entri peristiwa yang tertaut unsur). Ubah melalui tab Kronologis.</p>}
+        {tempusTerkunci && <p className="rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-900">Tempus delicti diturunkan otomatis dari kronologis (entri peristiwa yang tertaut unsur). Ubah melalui tab Kronologis.</p>}
         {d.tempusMulai && (
-          <p className={`rounded-md px-3 py-2 text-sm ${peralihan ? "bg-amber-50 text-amber-900" : "bg-slate-50 text-slate-700"}`}>
+          <p className={`rounded-lg px-3 py-2 text-sm ${peralihan ? "bg-amber-50 text-amber-900" : "bg-slate-50 text-slate-700"}`}>
             Rezim: <b>{peralihan ? "PERALIHAN" : "KUHP baru"}</b>
             {peralihan && " — pasal KUHP lama dan baru akan ditampilkan berdampingan; pilih yang diterapkan dan catat alasannya (asas paling menguntungkan, Pasal 3 KUHP baru)."}
           </p>
@@ -140,7 +140,7 @@ export function FormPerkara({ awal, perkaraId, tempusTerkunci = false }: { awal:
           <input className={kelasInput} placeholder="Ketik nomor pasal, nama tindak pidana, atau UU (mis. 492, penipuan, ITE)…" value={q} onChange={(e) => setQ(e.target.value)} disabled={!d.tempusMulai} />
           {!d.tempusMulai && <p className="mt-1 text-xs text-slate-500">Isi tempus delicti dulu agar versi pasal yang tepat dapat ditentukan.</p>}
           {(hasilCari.length > 0 || mencari) && (
-            <ul className="absolute z-10 mt-1 max-h-72 w-full overflow-auto rounded-md bg-white text-sm shadow-lg ring-1 ring-slate-200">
+            <ul className="absolute z-10 mt-1 max-h-72 w-full overflow-auto rounded-lg bg-permukaan text-sm shadow-lg ring-1 ring-slate-200">
               {mencari && <li className="px-3 py-2 text-slate-500">Mencari…</li>}
               {hasilCari.map((p) => (
                 <li key={p.pasalId}>
@@ -163,11 +163,11 @@ export function FormPerkara({ awal, perkaraId, tempusTerkunci = false }: { awal:
                 </div>
                 <button type="button" onClick={() => set("pasal", d.pasal.filter((_, j) => j !== i))} className="text-xs text-red-700 underline">Hapus</button>
               </div>
-              {p.dto.peringatan && <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-900">{p.dto.peringatan}</p>}
+              {p.dto.peringatan && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">{p.dto.peringatan}</p>}
               {p.dto.peralihan ? (
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   {[{ v: p.dto.peralihan.lama, kode: "LAMA" as const, label: "KUHP lama" }, { v: p.dto, kode: "BARU" as const, label: "KUHP baru" }].map(({ v, kode, label }) => (
-                    <div key={kode} className={`rounded-md p-3 text-sm ring-1 ${p.diterapkan === kode ? "bg-slate-50 ring-slate-900" : "ring-slate-200"}`}>
+                    <div key={kode} className={`rounded-lg p-3 text-sm ring-1 ${p.diterapkan === kode ? "bg-slate-50 ring-brand-500" : "ring-slate-200"}`}>
                       <p className="text-xs font-semibold uppercase text-slate-500">{label}</p>
                       {v ? (
                         <>
@@ -239,7 +239,7 @@ export function FormPerkara({ awal, perkaraId, tempusTerkunci = false }: { awal:
                     {korporasi.length > 0 && (
                       <label className="flex items-center gap-2">
                         Pengurus/pengendali dari
-                        <select className="rounded border border-slate-300 px-2 py-1" value={p.pengurusDariKunci} onChange={(e) => ubahPihak(i, { pengurusDariKunci: e.target.value })}>
+                        <select className="rounded-lg border border-slate-300 px-2 py-1" value={p.pengurusDariKunci} onChange={(e) => ubahPihak(i, { pengurusDariKunci: e.target.value })}>
                           <option value="">—</option>
                           {korporasi.map((k) => <option key={k.kunci} value={k.kunci}>{k.nama}</option>)}
                         </select>
@@ -261,8 +261,8 @@ export function FormPerkara({ awal, perkaraId, tempusTerkunci = false }: { awal:
           ))}
         </div>
         <div className="flex flex-wrap gap-2 text-sm">
-          <button type="button" className="rounded-md border border-slate-300 px-3 py-1.5" onClick={() => set("pihak", [...d.pihak, pihakKosong("KORBAN")])}>+ Orang</button>
-          <button type="button" className="rounded-md border border-slate-300 px-3 py-1.5" onClick={() => set("pihak", [...d.pihak, pihakKosong("TERSANGKA", "KORPORASI")])}>+ Korporasi</button>
+          <button type="button" className="tombol tombol-sekunder px-3 py-1.5 text-sm" onClick={() => set("pihak", [...d.pihak, pihakKosong("KORBAN")])}>+ Orang</button>
+          <button type="button" className="tombol tombol-sekunder px-3 py-1.5 text-sm" onClick={() => set("pihak", [...d.pihak, pihakKosong("TERSANGKA", "KORPORASI")])}>+ Korporasi</button>
         </div>
       </Bagian>
 
@@ -274,8 +274,8 @@ export function FormPerkara({ awal, perkaraId, tempusTerkunci = false }: { awal:
         </div>
       </Bagian>
 
-      {hasil && "galat" in hasil && <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{hasil.galat}</p>}
-      <button disabled={menyimpan} className="rounded-md bg-slate-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-60">
+      {hasil && "galat" in hasil && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{hasil.galat}</p>}
+      <button disabled={menyimpan} className="tombol tombol-utama px-5 py-2.5 text-sm">
         {menyimpan ? "Menyimpan & menganalisis…" : perkaraId ? "Simpan perubahan" : "Simpan & tempatkan otomatis"}
       </button>
     </form>

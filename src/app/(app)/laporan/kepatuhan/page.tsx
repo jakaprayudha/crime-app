@@ -17,8 +17,8 @@ export default async function LaporanKepatuhan({ searchParams }: { searchParams:
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-2xl font-semibold">Kepatuhan hak para pihak</h1>
         <div className="flex gap-2 text-sm">
-          <form className="flex gap-2"><input type="month" name="bulan" defaultValue={bulan} className="rounded-md border border-slate-300 px-2 py-1.5" /><button className="rounded-md bg-slate-900 px-3 py-1.5 text-white">Tampilkan</button></form>
-          <a className="rounded-md border border-slate-300 px-3 py-1.5" href={`/laporan/kepatuhan/csv?bulan=${bulan}`}>Unduh CSV</a>
+          <form className="flex gap-2"><input type="month" name="bulan" defaultValue={bulan} className="rounded-lg border border-slate-300 px-2 py-1.5" /><button className="tombol tombol-utama px-3 py-1.5 text-sm">Tampilkan</button></form>
+          <a className="tombol tombol-sekunder px-3 py-1.5 text-sm" href={`/laporan/kepatuhan/csv?bulan=${bulan}`}>Unduh CSV</a>
         </div>
       </div>
       <Tabel kepala={["Room", "Pemeriksaan selesai", "Tanpa advokat", "Tanpa rekaman", "Pendamping/juru bahasa kurang", "Pemberitahuan keluarga"]}>

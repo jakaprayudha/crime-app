@@ -35,7 +35,7 @@ export default async function KategoriDenda() {
                 <div className="flex flex-col gap-2">
                   <FormAksi aksi={terbitkanDenda} tombol="Terbitkan" varian="sekunder" className="flex flex-col gap-1">
                     <input type="hidden" name="id" value={s.id} />
-                    <input type="date" name="berlakuMulai" defaultValue={isoTanggal(s.berlakuMulai)} className="rounded border border-slate-300 px-1 text-xs" />
+                    <input type="date" name="berlakuMulai" defaultValue={isoTanggal(s.berlakuMulai)} className="rounded-lg border border-slate-300 px-1 text-xs" />
                   </FormAksi>
                   <FormAksi aksi={hapusDrafDenda} tombol="Hapus" varian="bahaya" className="">
                     <input type="hidden" name="id" value={s.id} />

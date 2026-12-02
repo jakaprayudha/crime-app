@@ -34,16 +34,16 @@ export default async function DaftarPerkara({ searchParams }: { searchParams: Pr
             </p>
           )}
         </div>
-        {PERAN_BUAT_PERKARA.includes(p.peran) && <Link href="/perkara/baru" className="rounded-md bg-slate-900 px-3 py-1.5 text-sm text-white">Perkara baru</Link>}
+        {PERAN_BUAT_PERKARA.includes(p.peran) && <Link href="/perkara/baru" className="tombol tombol-utama px-3 py-1.5 text-sm">Perkara baru</Link>}
       </div>
       {!terbatas && (
         <form className="flex flex-wrap items-center gap-2 text-sm">
           {f.unitId && <input type="hidden" name="unitId" value={f.unitId} />}
-          <select name="status" defaultValue={f.status ?? ""} className="rounded-md border border-slate-300 px-2 py-1.5">
+          <select name="status" defaultValue={f.status ?? ""} className="rounded-lg border border-slate-300 px-2 py-1.5">
             <option value="">Semua status</option>
             {(["AKTIF", "TRIASE", "PENYIDIKAN", "BERKAS_DIKIRIM", "P19", "P21", "SELESAI_RJ", "SP3"] as const).map((k) => <option key={k} value={k}>{LABEL_KATEGORI[k]}</option>)}
           </select>
-          <button className="rounded-md bg-slate-900 px-3 py-1.5 text-white">Saring</button>
+          <button className="tombol tombol-utama px-3 py-1.5 text-sm">Saring</button>
         </form>
       )}
       <Tabel kepala={["Nomor LP", "Perkara", "Room", ...(terbatas ? [] : ["Status"])]}>

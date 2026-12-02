@@ -80,7 +80,7 @@ export default async function DetailDokumen({ params }: { params: Promise<{ id: 
         {terbaru.statusOcr === "SELESAI" ? (
           <>
             {terbaru.catatanOcr && <p className="mb-2 text-xs text-slate-500">{terbaru.catatanOcr}</p>}
-            <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-md bg-slate-50 p-3 text-xs">{terbaru.teksOcr}</pre>
+            <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-xs">{terbaru.teksOcr}</pre>
           </>
         ) : terbaru.statusOcr === "GAGAL" ? (
           <Peringatan warna="merah">OCR gagal: {terbaru.catatanOcr}</Peringatan>

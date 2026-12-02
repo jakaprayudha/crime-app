@@ -102,7 +102,7 @@ export default async function HalamanTahanan({ params }: { params: Promise<{ id:
                   <h3 className="mb-1 font-medium">Pengajuan perpanjangan</h3>
                   <ul className="space-y-2">
                     {t.pengajuan.map((a) => (
-                      <li key={a.id} className="rounded-md p-2 ring-1 ring-slate-200">
+                      <li key={a.id} className="rounded-lg p-2 ring-1 ring-slate-200">
                         <p className="flex flex-wrap items-center gap-2">
                           {batas.find((b) => b.kode === a.kode)?.nama} · ke {LABEL_PEMBERI[a.ditujukan as keyof typeof LABEL_PEMBERI]} · {a.nomorSurat} · {fmtTanggal(a.tanggal)}
                           <Lencana warna={a.status === "DIKABULKAN" ? "hijau" : a.status === "DITOLAK" ? "merah" : "kuning"}>{a.status.toLowerCase()}</Lencana>
@@ -132,7 +132,7 @@ export default async function HalamanTahanan({ params }: { params: Promise<{ id:
                 <div className="flex flex-wrap items-start gap-3 border-t border-slate-100 pt-3">
                   {lanjutPenyidik.length > 0 && (
                     <details className="w-full sm:w-auto">
-                      <summary className="cursor-pointer rounded-md border border-slate-300 px-3 py-1.5">Tetapkan penahanan</summary>
+                      <summary className="tombol tombol-sekunder px-3 py-1.5 text-sm">Tetapkan penahanan</summary>
                       <FormAksi aksi={tahapAksi} tombol="Catat penahanan" varian="sekunder" className="mt-2 grid w-full gap-2 sm:w-[32rem] sm:grid-cols-2">
                         <input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="tahananId" value={t.id} />
                         <Pilihan label="Tahap" name="kode" opsi={lanjutPenyidik.map((b) => [b.kode, `${b.nama} (${b.hari} hari)`])} />
@@ -145,7 +145,7 @@ export default async function HalamanTahanan({ params }: { params: Promise<{ id:
                   )}
                   {perpanjangan.length > 0 && (
                     <details className="w-full sm:w-auto">
-                      <summary className="cursor-pointer rounded-md border border-slate-300 px-3 py-1.5">Ajukan perpanjangan</summary>
+                      <summary className="tombol tombol-sekunder px-3 py-1.5 text-sm">Ajukan perpanjangan</summary>
                       <FormAksi aksi={ajukanAksi} tombol="Buat pengajuan" varian="sekunder" className="mt-2 grid w-full gap-2 sm:w-[32rem] sm:grid-cols-2">
                         <input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="tahananId" value={t.id} />
                         <Pilihan label="Perpanjangan" name="kode" opsi={perpanjangan.map((b) => [b.kode, `${b.nama} (${b.hari} hari)`])} />
@@ -157,7 +157,7 @@ export default async function HalamanTahanan({ params }: { params: Promise<{ id:
                   )}
                   {perpanjangan.length > 0 && (
                     <details className="w-full sm:w-auto">
-                      <summary className="cursor-pointer rounded-md border border-slate-300 px-3 py-1.5">Catat perpanjangan langsung</summary>
+                      <summary className="tombol tombol-sekunder px-3 py-1.5 text-sm">Catat perpanjangan langsung</summary>
                       <FormAksi aksi={tahapAksi} tombol="Catat perpanjangan" varian="sekunder" className="mt-2 grid w-full gap-2 sm:w-[32rem] sm:grid-cols-2">
                         <input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="tahananId" value={t.id} />
                         <Pilihan label="Perpanjangan" name="kode" opsi={perpanjangan.map((b) => [b.kode, `${b.nama} (${b.hari} hari)`])} />
@@ -172,7 +172,7 @@ export default async function HalamanTahanan({ params }: { params: Promise<{ id:
               {h.ubah && (aktif || t.status === "HARUS_DIBEBASKAN") && (
                 <div className="flex flex-wrap items-start gap-3">
                   <details className="w-full sm:w-auto">
-                    <summary className={`cursor-pointer rounded-md border px-3 py-1.5 ${t.status === "HARUS_DIBEBASKAN" ? "border-red-400 bg-red-50 text-red-800" : "border-slate-300"}`}>Catat pembebasan / Tahap II</summary>
+                    <summary className={`cursor-pointer rounded-lg border px-3 py-1.5 ${t.status === "HARUS_DIBEBASKAN" ? "border-red-400 bg-red-50 text-red-800" : "border-slate-300"}`}>Catat pembebasan / Tahap II</summary>
                     <FormAksi aksi={bebasAksi} tombol="Catat pembebasan" varian="sekunder" className="mt-2 grid w-full gap-2 sm:w-[32rem] sm:grid-cols-2">
                       <input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="tahananId" value={t.id} />
                       <Pilihan label="Alasan" name="alasan" defaultValue={t.status === "HARUS_DIBEBASKAN" ? "DEMI_HUKUM" : "PENANGGUHAN"} opsi={Object.entries(ALASAN_BEBAS)} />
@@ -183,7 +183,7 @@ export default async function HalamanTahanan({ params }: { params: Promise<{ id:
                   </details>
                   {t.status === "HARUS_DIBEBASKAN" && !abaikan && perpanjangan.length > 0 && (
                     <details className="w-full sm:w-auto">
-                      <summary className="cursor-pointer rounded-md border border-slate-300 px-3 py-1.5">Ajukan koreksi (perpanjangan terlambat dicatat)</summary>
+                      <summary className="tombol tombol-sekunder px-3 py-1.5 text-sm">Ajukan koreksi (perpanjangan terlambat dicatat)</summary>
                       <FormAksi aksi={abaikanAksi} tombol="Ajukan ke atasan" varian="sekunder" className="mt-2 grid w-full gap-2 sm:w-[32rem] sm:grid-cols-2">
                         <input type="hidden" name="perkaraId" value={id} /><input type="hidden" name="tahananId" value={t.id} />
                         <Pilihan label="Perpanjangan" name="kode" opsi={perpanjangan.map((b) => [b.kode, b.nama])} />
@@ -197,7 +197,7 @@ export default async function HalamanTahanan({ params }: { params: Promise<{ id:
                 </div>
               )}
               {abaikan && t.status === "HARUS_DIBEBASKAN" && (
-                <div className="rounded-md bg-amber-50 p-3 ring-1 ring-amber-200">
+                <div className="rounded-lg bg-amber-50 p-3 ring-1 ring-amber-200">
                   <p>Koreksi diajukan {abaikan.olehNama}: {batas.find((b) => b.kode === abaikan.kode)?.nama}, surat {abaikan.nomorKeputusan} tanggal {fmtTanggal(new Date(abaikan.tanggalKeputusan + "T00:00:00+07:00"))}. Alasan: {abaikan.alasan}</p>
                   {h.setujui && abaikan.olehId !== p.id ? (
                     <FormAksi aksi={putuskanAbaikanAksi} tombol="Simpan keputusan" varian="sekunder" className="mt-2 grid gap-2 sm:grid-cols-[12rem_1fr]">

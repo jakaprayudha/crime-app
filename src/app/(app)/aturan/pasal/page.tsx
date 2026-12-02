@@ -26,16 +26,16 @@ export default async function DaftarPasal({ searchParams }: { searchParams: Prom
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-2xl font-semibold">Pasal</h1>
         {PERAN_KELOLA_HUKUM.includes(p.peran) && (
-          <Link href="/aturan/pasal/baru" className="rounded-md bg-slate-900 px-3 py-1.5 text-sm text-white">Tambah pasal</Link>
+          <Link href="/aturan/pasal/baru" className="tombol tombol-utama px-3 py-1.5 text-sm">Tambah pasal</Link>
         )}
       </div>
       <form className="flex flex-wrap items-end gap-2 text-sm">
-        <select name="uu" defaultValue={uu ?? ""} className="rounded-md border border-slate-300 px-2 py-1.5">
+        <select name="uu" defaultValue={uu ?? ""} className="rounded-lg border border-slate-300 px-2 py-1.5">
           <option value="">Semua UU</option>
           {daftarUU.map((u) => <option key={u.kode} value={u.kode}>{u.singkatan}</option>)}
         </select>
-        <input name="q" defaultValue={q ?? ""} placeholder="Nomor atau nama tindak pidana" className="rounded-md border border-slate-300 px-2 py-1.5" />
-        <button className="rounded-md bg-slate-900 px-3 py-1.5 text-white">Cari</button>
+        <input name="q" defaultValue={q ?? ""} placeholder="Nomor atau nama tindak pidana" className="rounded-lg border border-slate-300 px-2 py-1.5" />
+        <button className="tombol tombol-utama px-3 py-1.5 text-sm">Cari</button>
       </form>
       <Tabel kepala={["UU", "Pasal", "Tindak pidana", "Versi berlaku", "Status"]}>
         {pasal.map((x) => {

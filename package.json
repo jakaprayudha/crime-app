@@ -27,6 +27,8 @@
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
     "exceljs": "^4.4.0",
+    "geist": "^1.9.2",
+    "lucide-react": "^1.86.0",
     "next": "15.5.29",
     "nodemailer": "^6.9.16",
     "otplib": "^12.0.1",

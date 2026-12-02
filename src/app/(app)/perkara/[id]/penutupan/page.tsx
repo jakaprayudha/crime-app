@@ -60,7 +60,7 @@ export default async function HalamanPenutupan({ params }: { params: Promise<{ i
             <div className="mt-3 space-y-2 text-sm">
               <p className="font-medium">Pemberitahuan</p>
               {x.pemberitahuan.map((b) => (
-                <div key={b.id} className="rounded-md p-2 ring-1 ring-slate-200">
+                <div key={b.id} className="rounded-lg p-2 ring-1 ring-slate-200">
                   <p>{b.penerima.replace("_", " ").toLowerCase()}: {b.namaTujuan} · <a className="underline" href={`/perkara/${id}/penutupan/surat/${b.id}`}>Surat (PDF)</a> · {b.dikirimPada ? <Lencana warna="hijau">dikirim {fmtTanggal(b.dikirimPada)}{b.diterimaPada && `, diterima ${fmtTanggal(b.diterimaPada)}`}</Lencana> : <Lencana warna="kuning">belum dikirim</Lencana>}</p>
                   {ubah && !b.diterimaPada && (
                     <FormAksi aksi={kirimAksi} tombol="Catat" varian="sekunder" className="mt-2 grid gap-2 sm:grid-cols-4">

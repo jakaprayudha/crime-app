@@ -13,7 +13,7 @@ type Props = {
   unsur: { label: string; unsur: [string, string][] }[];
   dokumen: [string, string][];
 };
-const kelas = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm";
+const kelas = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm";
 
 export function FormEntri({ perkaraId, entriId, awal, pihak, unsur, dokumen }: Props) {
   const [d, setD] = useState<IsianEntri>(awal);
@@ -97,16 +97,16 @@ export function FormEntri({ perkaraId, entriId, awal, pihak, unsur, dokumen }: P
             <button type="button" className="text-xs text-red-700 underline" onClick={() => set("sumber", d.sumber.filter((_, j) => j !== i))}>hapus</button>
           </div>
         ))}
-        <button type="button" disabled={!dokumen.length} className="rounded-md border border-slate-300 px-3 py-1 text-sm disabled:opacity-50" onClick={() => set("sumber", [...d.sumber, { dokumenId: "", halaman: "", kutipan: "" }])}>
+        <button type="button" disabled={!dokumen.length} className="tombol tombol-sekunder px-3 py-1 text-sm" onClick={() => set("sumber", [...d.sumber, { dokumenId: "", halaman: "", kutipan: "" }])}>
           + Sumber
         </button>
         {!dokumen.length && <p className="text-xs text-slate-500">Belum ada dokumen di berkas. Unggah BAP/dokumen di tab Berkas agar dapat dijadikan sumber.</p>}
       </fieldset>
 
-      {hasil?.galat && <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{hasil.galat}</p>}
-      {hasil?.ok && <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">{hasil.pesan}</p>}
+      {hasil?.galat && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{hasil.galat}</p>}
+      {hasil?.ok && <p className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700">{hasil.pesan}</p>}
       <div className="flex items-center gap-3">
-        <button disabled={proses} className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60">{proses ? "Menyimpan…" : entriId ? "Simpan perubahan" : "Tambah entri"}</button>
+        <button disabled={proses} className="tombol tombol-utama px-4 py-2 text-sm">{proses ? "Menyimpan…" : entriId ? "Simpan perubahan" : "Tambah entri"}</button>
         {entriId && <Link href={`/perkara/${perkaraId}/kronologis`} className="text-sm underline">Batal</Link>}
       </div>
     </form>
