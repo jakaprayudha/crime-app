@@ -1,0 +1,8 @@
+{
+  "catatan": "Syarat sementara keadilan restoratif tingkat penyidikan (mengacu Perpol 8/2021 & KUHP baru) — wajib dikonfirmasi tim hukum.",
+  "ancamanMaksBulan": 60,
+  "kecualiUu": ["UU_TIPIKOR", "UU_TPPU", "UU_TPKS", "UU_PTPPO", "UU_NARKOTIKA"],
+  "kecualiPidanaMatiAtauSeumurHidup": true,
+  "residivisDilarang": true,
+  "wajibAdaKorban": true
+}

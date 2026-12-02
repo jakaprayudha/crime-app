@@ -1,0 +1,12 @@
+[
+  { "kode": "KUHP_BARU", "nama": "Kitab Undang-Undang Hukum Pidana", "singkatan": "KUHP baru", "nomor": "UU 1/2023", "jenis": "KUHP", "berlakuMulai": "2026-01-02" },
+  { "kode": "KUHP_LAMA", "nama": "Kitab Undang-Undang Hukum Pidana (Wetboek van Strafrecht)", "singkatan": "KUHP lama", "nomor": "UU 1/1946", "jenis": "KUHP", "berlakuMulai": "1946-02-26", "berlakuSampai": "2026-01-02" },
+  { "kode": "UU_ITE", "nama": "Informasi dan Transaksi Elektronik", "singkatan": "UU ITE", "nomor": "UU 11/2008 jo. UU 1/2024", "jenis": "KHUSUS", "berlakuMulai": "2008-04-21" },
+  { "kode": "UU_TIPIKOR", "nama": "Pemberantasan Tindak Pidana Korupsi", "singkatan": "UU Tipikor", "nomor": "UU 31/1999 jo. UU 20/2001", "jenis": "KHUSUS", "berlakuMulai": "1999-08-16" },
+  { "kode": "UU_TPPU", "nama": "Pencegahan dan Pemberantasan Tindak Pidana Pencucian Uang", "singkatan": "UU TPPU", "nomor": "UU 8/2010", "jenis": "KHUSUS", "berlakuMulai": "2010-10-22" },
+  { "kode": "UU_NARKOTIKA", "nama": "Narkotika", "singkatan": "UU Narkotika", "nomor": "UU 35/2009", "jenis": "KHUSUS", "berlakuMulai": "2009-10-12" },
+  { "kode": "UU_TPKS", "nama": "Tindak Pidana Kekerasan Seksual", "singkatan": "UU TPKS", "nomor": "UU 12/2022", "jenis": "KHUSUS", "berlakuMulai": "2022-05-09" },
+  { "kode": "UU_PA", "nama": "Perlindungan Anak", "singkatan": "UU Perlindungan Anak", "nomor": "UU 23/2002 jo. UU 35/2014 jo. UU 17/2016", "jenis": "KHUSUS", "berlakuMulai": "2002-10-22" },
+  { "kode": "UU_PTPPO", "nama": "Pemberantasan Tindak Pidana Perdagangan Orang", "singkatan": "UU PTPPO", "nomor": "UU 21/2007", "jenis": "KHUSUS", "berlakuMulai": "2007-04-19" },
+  { "kode": "UU_PPLH", "nama": "Perlindungan dan Pengelolaan Lingkungan Hidup", "singkatan": "UU PPLH", "nomor": "UU 32/2009", "jenis": "KHUSUS", "berlakuMulai": "2009-10-03" }
+]

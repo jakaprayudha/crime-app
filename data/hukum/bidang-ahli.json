@@ -1,0 +1,16 @@
+[
+  { "kode": "FORENSIK_DIGITAL", "nama": "Forensik digital / ITE", "dipakai": "Keaslian bukti elektronik, jejak digital", "uuTerkait": ["UU_ITE"],
+    "templat": ["Apakah bukti elektronik yang diperiksa asli dan tidak mengalami perubahan sejak diakuisisi (berdasarkan nilai hash)?", "Siapa pemilik/pengguna akun atau perangkat yang digunakan berdasarkan artefak digital?", "Kapan dan dari perangkat mana konten/transaksi tersebut dibuat atau dikirim?", "Apakah terdapat akses tanpa hak terhadap sistem elektronik, dan bagaimana caranya?"] },
+  { "kode": "BAHASA", "nama": "Bahasa", "dipakai": "Makna ujaran atau tulisan", "uuTerkait": ["UU_ITE"],
+    "templat": ["Apa makna kalimat/unggahan tersebut menurut kaidah bahasa Indonesia?", "Apakah kalimat tersebut mengandung tuduhan, penghinaan, atau ajakan?", "Kepada siapa kalimat tersebut ditujukan berdasarkan konteksnya?"] },
+  { "kode": "HUKUM_PIDANA", "nama": "Hukum pidana", "dipakai": "Penafsiran unsur pasal, peralihan KUHP lama–baru", "uuTerkait": ["KUHP_BARU", "KUHP_LAMA"],
+    "templat": ["Bagaimana penafsiran unsur pasal ini terhadap perbuatan yang terjadi?", "Ketentuan mana yang lebih menguntungkan bagi tersangka menurut Pasal 3 KUHP baru?", "Apakah perbuatan memenuhi unsur penyertaan/percobaan?"] },
+  { "kode": "AKUNTAN_FORENSIK", "nama": "Keuangan / akuntan forensik", "dipakai": "Aliran dana, kerugian", "uuTerkait": ["UU_TPPU", "UU_TIPIKOR"],
+    "templat": ["Berapa nilai kerugian yang timbul dan bagaimana metode perhitungannya?", "Bagaimana aliran dana dari rekening korban sampai penerima akhir?", "Apakah terdapat pola transaksi yang menunjukkan upaya menyamarkan asal-usul dana?"] },
+  { "kode": "KEDOKTERAN_FORENSIK", "nama": "Kedokteran forensik", "dipakai": "Sebab kematian, luka, visum", "uuTerkait": [],
+    "templat": ["Apa sebab luka/kematian korban?", "Benda apa yang kemungkinan menyebabkan luka tersebut?", "Kapan perkiraan waktu luka/kematian terjadi?"] },
+  { "kode": "PSIKOLOGI", "nama": "Psikologi / psikiatri", "dipakai": "Kondisi kejiwaan, kemampuan bertanggung jawab", "uuTerkait": ["UU_TPKS", "UU_PA"],
+    "templat": ["Bagaimana kondisi kejiwaan terperiksa saat peristiwa terjadi?", "Apakah terperiksa mampu mempertanggungjawabkan perbuatannya?", "Apakah terdapat dampak psikologis pada korban akibat peristiwa tersebut?"] },
+  { "kode": "LABFOR", "nama": "Laboratorium forensik (kimia, balistik, DNA)", "dipakai": "Identifikasi zat, senjata, identitas", "uuTerkait": ["UU_NARKOTIKA"],
+    "templat": ["Apa kandungan zat pada barang bukti yang diperiksa?", "Apakah zat tersebut termasuk golongan narkotika/psikotropika tertentu?", "Apakah barang bukti identik dengan pembanding?"] }
+]

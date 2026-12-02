@@ -1,0 +1,129 @@
+[
+  {
+    "nrp": "penyidik",
+    "nama": "Budi Santoso",
+    "pangkat": "IPDA",
+    "jabatan": "Penyidik",
+    "satuan": "BARESKRIM.SIBER.S1.U1"
+  },
+  {
+    "nrp": "penyidik2",
+    "nama": "Yoga Pratama",
+    "pangkat": "IPTU",
+    "jabatan": "Penyidik Pembantu",
+    "satuan": "BARESKRIM.SIBER.S1.U2"
+  },
+  {
+    "nrp": "kanit",
+    "nama": "Rina Wulandari",
+    "pangkat": "AKP",
+    "jabatan": "Kanit 1 Subdit I",
+    "satuan": "BARESKRIM.SIBER.S1.U1"
+  },
+  {
+    "nrp": "kasubdit",
+    "nama": "Hendra Gunawan",
+    "pangkat": "AKBP",
+    "jabatan": "Kasubdit I",
+    "satuan": "BARESKRIM.SIBER.S1"
+  },
+  {
+    "nrp": "direktur",
+    "nama": "Agus Prasetyo",
+    "pangkat": "Brigjen Pol",
+    "jabatan": "Direktur Tindak Pidana Siber",
+    "satuan": "BARESKRIM.SIBER"
+  },
+  {
+    "nrp": "mindik",
+    "nama": "Dewi Anggraini",
+    "pangkat": "BRIPKA",
+    "jabatan": "Baur Mindik",
+    "satuan": "BARESKRIM.SIBER"
+  },
+  {
+    "nrp": "penyidik-um",
+    "nama": "Joko Susilo",
+    "pangkat": "IPDA",
+    "jabatan": "Penyidik",
+    "satuan": "BARESKRIM.UM.S1.U1"
+  },
+  {
+    "nrp": "direktur-um",
+    "nama": "Bambang Hartono",
+    "pangkat": "Brigjen Pol",
+    "jabatan": "Direktur Tindak Pidana Umum",
+    "satuan": "BARESKRIM.UM"
+  },
+  {
+    "nrp": "penyidik-pmj",
+    "nama": "Lina Marlina",
+    "pangkat": "IPDA",
+    "jabatan": "Penyidik",
+    "satuan": "PMJ.KRIMSUS.SIBER.U1"
+  },
+  {
+    "nrp": "wassidik",
+    "nama": "Sri Lestari",
+    "pangkat": "KBP",
+    "jabatan": "Pengawas Penyidikan",
+    "satuan": null,
+    "peran": "WASSIDIK"
+  },
+  {
+    "nrp": "kasubdit-um",
+    "nama": "Teguh Wibowo",
+    "pangkat": "AKBP",
+    "jabatan": "Kasubdit I Tipidum",
+    "satuan": "BARESKRIM.UM.S1"
+  },
+  {
+    "nrp": "penyidik-kor",
+    "nama": "Nur Aisyah",
+    "pangkat": "IPTU",
+    "jabatan": "Penyidik",
+    "satuan": "BARESKRIM.KOR.S1.U1"
+  },
+  {
+    "nrp": "penyidik-ppa",
+    "nama": "Maria Ulfa",
+    "pangkat": "IPDA",
+    "jabatan": "Penyidik",
+    "satuan": "BARESKRIM.PPA.S1.U1"
+  },
+  {
+    "nrp": "penyidik-eksus",
+    "nama": "Rudi Hartanto",
+    "pangkat": "IPTU",
+    "jabatan": "Penyidik",
+    "satuan": "BARESKRIM.EKSUS.S1.U1"
+  },
+  {
+    "nrp": "penyidik-narkoba",
+    "nama": "Arif Rahman",
+    "pangkat": "IPDA",
+    "jabatan": "Penyidik",
+    "satuan": "BARESKRIM.NARKOBA.S1.U1"
+  },
+  {
+    "nrp": "kasubdit-pmj-siber",
+    "nama": "Andika Saputra",
+    "pangkat": "AKBP",
+    "jabatan": "Kasubdit Siber",
+    "satuan": "PMJ.KRIMSUS.SIBER"
+  },
+  {
+    "nrp": "penyidik-pmj-um",
+    "nama": "Siti Rahma",
+    "pangkat": "IPDA",
+    "jabatan": "Penyidik",
+    "satuan": "PMJ.KRIMUM.JATANRAS.U1"
+  },
+  {
+    "nrp": "penyidik-pmj-ppa",
+    "nama": "Dina Puspita",
+    "pangkat": "IPDA",
+    "jabatan": "Penyidik",
+    "satuan": "PMJ.KRIMUM.RENAKTA.U1"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "versi": 1,
+  "berlakuMulai": "2026-01-02",
+  "terverifikasi": false,
+  "catatan": "Angka sementara mengikuti KUHAP lama (UU 8/1981 Pasal 19, 24, 29) dan UU SPPA (Pasal 33) — WAJIB dikonfirmasi tim hukum terhadap KUHAP baru sebelum dipakai di produksi.",
+  "tahap": [
+    { "kode": "PENANGKAPAN", "nama": "Penangkapan", "jenis": "PENANGKAPAN", "hari": 1, "pemberi": "PENYIDIK", "setelah": ["AWAL"], "kelompok": "SEMUA", "dasarJenis": ["SP_KAP"] },
+    { "kode": "PENAHANAN_PENYIDIK", "nama": "Penahanan oleh penyidik", "jenis": "PENAHANAN", "hari": 20, "pemberi": "PENYIDIK", "setelah": ["AWAL", "PENANGKAPAN"], "kelompok": "DEWASA", "dasarJenis": ["SP_HAN"] },
+    { "kode": "PERPANJANGAN_PU", "nama": "Perpanjangan oleh Penuntut Umum", "jenis": "PENAHANAN", "hari": 40, "pemberi": "PENUNTUT_UMUM", "setelah": ["PENAHANAN_PENYIDIK"], "kelompok": "DEWASA", "dasarJenis": ["PERPANJANGAN_HAN"] },
+    { "kode": "PERPANJANGAN_PN_1", "nama": "Perpanjangan I oleh Ketua Pengadilan Negeri (pengecualian)", "jenis": "PENAHANAN", "hari": 30, "pemberi": "PENGADILAN", "setelah": ["PERPANJANGAN_PU"], "kelompok": "DEWASA", "syaratKhusus": "Ancaman pidana penjara 9 tahun atau lebih, atau tersangka menderita gangguan fisik/mental berat", "dasarJenis": ["PENETAPAN_PN", "PERPANJANGAN_HAN"] },
+    { "kode": "PERPANJANGAN_PN_2", "nama": "Perpanjangan II oleh Ketua Pengadilan Negeri (pengecualian)", "jenis": "PENAHANAN", "hari": 30, "pemberi": "PENGADILAN", "setelah": ["PERPANJANGAN_PN_1"], "kelompok": "DEWASA", "syaratKhusus": "Ancaman pidana penjara 9 tahun atau lebih, atau tersangka menderita gangguan fisik/mental berat", "dasarJenis": ["PENETAPAN_PN", "PERPANJANGAN_HAN"] },
+    { "kode": "PENAHANAN_PENYIDIK_ANAK", "nama": "Penahanan anak oleh penyidik", "jenis": "PENAHANAN", "hari": 7, "pemberi": "PENYIDIK", "setelah": ["AWAL", "PENANGKAPAN"], "kelompok": "ANAK", "dasarJenis": ["SP_HAN"] },
+    { "kode": "PERPANJANGAN_PU_ANAK", "nama": "Perpanjangan penahanan anak oleh Penuntut Umum", "jenis": "PENAHANAN", "hari": 8, "pemberi": "PENUNTUT_UMUM", "setelah": ["PENAHANAN_PENYIDIK_ANAK"], "kelompok": "ANAK", "dasarJenis": ["PERPANJANGAN_HAN"] }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+ "skorCukup": 60,
+ "ambangKeyakinan": 0.5,
+ "skorPendukungMin": 30,
+ "berlakuMulai": "2026-01-02",
+ "catatan": "Versi awal dari PRD — evaluasi akurasi per triwulan",
+ "aturan": [
+  {
+   "jenisSinyal": "UU",
+   "nilai": "UU_ITE",
+   "jenisRoom": "TIPIDSIBER",
+   "peranRoom": "UTAMA",
+   "bobot": 60,
+   "keterangan": "Pasal UU ITE"
+  },
+  {
+   "jenisSinyal": "UU",
+   "nilai": "UU_TIPIKOR",
+   "jenisRoom": "TIPIDKOR",
+   "peranRoom": "UTAMA",
+   "bobot": 60,
+   "keterangan": "Pasal UU Tipikor"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:603",
+   "jenisRoom": "TIPIDKOR",
+   "peranRoom": "UTAMA",
+   "bobot": 60,
+   "keterangan": "Korupsi KUHP baru"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:604",
+   "jenisRoom": "TIPIDKOR",
+   "peranRoom": "UTAMA",
+   "bobot": 60,
+   "keterangan": "Korupsi KUHP baru"
+  },
+  {
+   "jenisSinyal": "UU",
+   "nilai": "UU_TPPU",
+   "jenisRoom": "TIPIDEKSUS",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Pasal TPPU"
+  },
+  {
+   "jenisSinyal": "UU",
+   "nilai": "UU_TPPU",
+   "jenisRoom": "TIPIDEKSUS",
+   "peranRoom": "PENDUKUNG",
+   "bobot": 50,
+   "keterangan": "Pasal TPPU → room pendukung"
+  },
+  {
+   "jenisSinyal": "UU",
+   "nilai": "UU_NARKOTIKA",
+   "jenisRoom": "TIPIDNARKOBA",
+   "peranRoom": "UTAMA",
+   "bobot": 60,
+   "keterangan": "Pasal UU Narkotika"
+  },
+  {
+   "jenisSinyal": "UU",
+   "nilai": "UU_TPKS",
+   "jenisRoom": "PPA_PPO",
+   "peranRoom": "UTAMA",
+   "bobot": 60,
+   "keterangan": "Pasal UU TPKS"
+  },
+  {
+   "jenisSinyal": "UU",
+   "nilai": "UU_PA",
+   "jenisRoom": "PPA_PPO",
+   "peranRoom": "UTAMA",
+   "bobot": 60,
+   "keterangan": "Pasal UU PA"
+  },
+  {
+   "jenisSinyal": "UU",
+   "nilai": "UU_PTPPO",
+   "jenisRoom": "PPA_PPO",
+   "peranRoom": "UTAMA",
+   "bobot": 60,
+   "keterangan": "Pasal UU PTPPO"
+  },
+  {
+   "jenisSinyal": "UU",
+   "nilai": "UU_PPLH",
+   "jenisRoom": "TIPIDTER",
+   "peranRoom": "UTAMA",
+   "bobot": 60,
+   "keterangan": "Pasal UU PPLH"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:458 ayat (1)",
+   "jenisRoom": "TIPIDUM",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Tindak pidana umum KUHP baru"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:459",
+   "jenisRoom": "TIPIDUM",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Tindak pidana umum KUHP baru"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:466 ayat (1)",
+   "jenisRoom": "TIPIDUM",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Tindak pidana umum KUHP baru"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:476",
+   "jenisRoom": "TIPIDUM",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Tindak pidana umum KUHP baru"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:477 ayat (1)",
+   "jenisRoom": "TIPIDUM",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Tindak pidana umum KUHP baru"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:482 ayat (1)",
+   "jenisRoom": "TIPIDUM",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Tindak pidana umum KUHP baru"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:486",
+   "jenisRoom": "TIPIDUM",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Tindak pidana umum KUHP baru"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:591",
+   "jenisRoom": "TIPIDUM",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Tindak pidana umum KUHP baru"
+  },
+  {
+   "jenisSinyal": "PASAL",
+   "nilai": "KUHP_BARU:492",
+   "jenisRoom": "TIPIDUM",
+   "peranRoom": "UTAMA",
+   "bobot": 30,
+   "keterangan": "Penipuan (konvensional atau daring)"
+  },
+  {
+   "jenisSinyal": "KATA_KUNCI",
+   "nilai": "daring|online|aplikasi|akun|media sosial|website|situs|phishing|peretasan|diretas|e-commerce|marketplace|kripto|mobile banking|whatsapp|instagram|facebook|tiktok|telegram|email",
+   "jenisRoom": "TIPIDSIBER",
+   "peranRoom": "UTAMA",
+   "bobot": 15,
+   "keterangan": "Modus daring di uraian"
+  },
+  {
+   "jenisSinyal": "BUKTI_ELEKTRONIK",
+   "nilai": "",
+   "jenisRoom": "TIPIDSIBER",
+   "peranRoom": "UTAMA",
+   "bobot": 25,
+   "keterangan": "Bukti elektronik sebagai sarana utama"
+  },
+  {
+   "jenisSinyal": "KATA_KUNCI",
+   "nilai": "narkotika|sabu|ganja|ekstasi|psikotropika|kokain|heroin",
+   "jenisRoom": "TIPIDNARKOBA",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Modus narkotika"
+  },
+  {
+   "jenisSinyal": "KATA_KUNCI",
+   "nilai": "anggaran|pengadaan|apbn|apbd|suap|gratifikasi|kerugian negara",
+   "jenisRoom": "TIPIDKOR",
+   "peranRoom": "UTAMA",
+   "bobot": 20,
+   "keterangan": "Modus korupsi"
+  },
+  {
+   "jenisSinyal": "PENYELENGGARA_NEGARA",
+   "nilai": "",
+   "jenisRoom": "TIPIDKOR",
+   "peranRoom": "UTAMA",
+   "bobot": 30,
+   "keterangan": "Tersangka penyelenggara negara"
+  },
+  {
+   "jenisSinyal": "KATA_KUNCI",
+   "nilai": "pencucian uang|tppu|rekening penampung|layering|investasi bodong|pasar modal|perbankan",
+   "jenisRoom": "TIPIDEKSUS",
+   "peranRoom": "PENDUKUNG",
+   "bobot": 30,
+   "keterangan": "Indikasi kejahatan keuangan"
+  },
+  {
+   "jenisSinyal": "ALIRAN_DANA",
+   "nilai": "",
+   "jenisRoom": "TIPIDEKSUS",
+   "peranRoom": "PENDUKUNG",
+   "bobot": 40,
+   "keterangan": "Indikasi aliran dana / pencucian uang"
+  },
+  {
+   "jenisSinyal": "KERUGIAN_MIN",
+   "nilai": "10000000000",
+   "jenisRoom": "TIPIDEKSUS",
+   "peranRoom": "PENDUKUNG",
+   "bobot": 20,
+   "keterangan": "Kerugian ≥ Rp10 miliar"
+  },
+  {
+   "jenisSinyal": "TERSANGKA_KORPORASI",
+   "nilai": "",
+   "jenisRoom": "TIPIDEKSUS",
+   "peranRoom": "PENDUKUNG",
+   "bobot": 10,
+   "keterangan": "Tersangka korporasi"
+  },
+  {
+   "jenisSinyal": "KATA_KUNCI",
+   "nilai": "tambang|limbah|pembalakan|kehutanan|perikanan|pencemaran lingkungan|baku mutu",
+   "jenisRoom": "TIPIDTER",
+   "peranRoom": "UTAMA",
+   "bobot": 40,
+   "keterangan": "Modus tindak pidana tertentu"
+  },
+  {
+   "jenisSinyal": "KATA_KUNCI",
+   "nilai": "pencabulan|pemerkosaan|perdagangan orang|eksploitasi seksual|kekerasan seksual|kdrt",
+   "jenisRoom": "PPA_PPO",
+   "peranRoom": "UTAMA",
+   "bobot": 20,
+   "keterangan": "Modus PPA-PPO"
+  },
+  {
+   "jenisSinyal": "PIHAK_ANAK",
+   "nilai": "",
+   "jenisRoom": "PPA_PPO",
+   "peranRoom": "UTAMA",
+   "bobot": 80,
+   "keterangan": "Korban atau tersangka berusia anak (< 18 tahun saat tempus)"
+  },
+  {
+   "jenisSinyal": "KORBAN_KEKERASAN_SEKSUAL",
+   "nilai": "",
+   "jenisRoom": "PPA_PPO",
+   "peranRoom": "UTAMA",
+   "bobot": 60,
+   "keterangan": "Korban kekerasan seksual"
+  },
+  {
+   "jenisSinyal": "KATA_KUNCI",
+   "nilai": "pembunuhan|penganiayaan|pencurian|perampokan|begal|curanmor|pengeroyokan",
+   "jenisRoom": "TIPIDUM",
+   "peranRoom": "UTAMA",
+   "bobot": 20,
+   "keterangan": "Modus tindak pidana umum"
+  }
+ ]
+}

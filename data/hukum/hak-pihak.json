@@ -1,0 +1,32 @@
+{
+  "catatan": "Daftar hak sementara (KUHAP lama, UU SPPA, UU PSK, UU TPKS) — wajib dikonfirmasi tim hukum terhadap KUHAP baru.",
+  "TERSANGKA": [
+    { "kode": "SANGKAAN", "teks": "Diberitahu sangkaan dan dasar pemeriksaan dalam bahasa yang dimengerti" },
+    { "kode": "ADVOKAT", "teks": "Didampingi advokat / penasihat hukum (termasuk bantuan hukum cuma-cuma)" },
+    { "kode": "BEBAS_TEKANAN", "teks": "Memberikan keterangan secara bebas tanpa tekanan" },
+    { "kode": "JURU_BAHASA", "teks": "Mendapat juru bahasa / penerjemah bila diperlukan" },
+    { "kode": "KELUARGA", "teks": "Menghubungi dan diberitahukan kepada keluarga" },
+    { "kode": "SAKSI_MERINGANKAN", "teks": "Mengajukan saksi atau ahli yang meringankan" },
+    { "kode": "REKAMAN", "teks": "Diberitahu bahwa pemeriksaan direkam" }
+  ],
+  "SAKSI": [
+    { "kode": "BEBAS_TEKANAN", "teks": "Memberikan keterangan secara bebas tanpa tekanan" },
+    { "kode": "JURU_BAHASA", "teks": "Mendapat juru bahasa / penerjemah bila diperlukan" },
+    { "kode": "PERLINDUNGAN", "teks": "Mengajukan perlindungan kepada LPSK" },
+    { "kode": "BIAYA", "teks": "Mendapat penggantian biaya transportasi sesuai ketentuan" },
+    { "kode": "REKAMAN", "teks": "Diberitahu bahwa pemeriksaan direkam" }
+  ],
+  "KORBAN": [
+    { "kode": "BEBAS_TEKANAN", "teks": "Memberikan keterangan secara bebas tanpa tekanan" },
+    { "kode": "PENDAMPING", "teks": "Didampingi pendamping / pekerja sosial / keluarga" },
+    { "kode": "PERLINDUNGAN", "teks": "Mengajukan perlindungan kepada LPSK" },
+    { "kode": "RESTITUSI", "teks": "Mengajukan restitusi / ganti kerugian" },
+    { "kode": "INFORMASI", "teks": "Mendapat informasi perkembangan perkara (SP2HP)" },
+    { "kode": "REKAMAN", "teks": "Diberitahu bahwa pemeriksaan direkam" }
+  ],
+  "PELAPOR": [
+    { "kode": "BEBAS_TEKANAN", "teks": "Memberikan keterangan secara bebas tanpa tekanan" },
+    { "kode": "INFORMASI", "teks": "Mendapat informasi perkembangan perkara (SP2HP)" },
+    { "kode": "PERLINDUNGAN", "teks": "Mengajukan perlindungan kepada LPSK" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "catatan": "Panduan penanganan khusus sementara — konfirmasi tim hukum/Labfor (UU Narkotika, Perkap pengelolaan barang bukti).",
+  "kategori": [
+    { "kode": "UMUM", "nama": "Barang umum" },
+    { "kode": "ELEKTRONIK", "nama": "Bukti elektronik / perangkat", "elektronik": true, "panduan": "Akuisisi forensik dengan write-blocker; catat nilai hash (SHA-256) di berita acara akuisisi; simpan salinan forensik, bukan perangkat asli, untuk pemeriksaan." },
+    { "kode": "UANG", "nama": "Uang / surat berharga", "khusus": true, "panduan": "Hitung disaksikan dua orang, catat nomor seri, simpan di brankas atau rekening penampungan; jangan disimpan bersama barang lain." },
+    { "kode": "NARKOTIKA", "nama": "Narkotika / psikotropika / prekursor", "khusus": true, "batasHari": 7, "panduan": "Timbang dan segel disaksikan; sisihkan sampel untuk uji laboratorium; ajukan penetapan status dan pemusnahan sesuai UU Narkotika. Simpan di ruang khusus berpengamanan ganda." },
+    { "kode": "BAHAN_KIMIA", "nama": "Bahan kimia / B3", "khusus": true, "batasHari": 14, "panduan": "Gunakan APD; simpan di wadah tertutup berlabel bahaya di ruang berventilasi; koordinasikan dengan Labfor untuk sampling dan pemusnahan." },
+    { "kode": "SENJATA", "nama": "Senjata api / bahan peledak", "khusus": true, "panduan": "Pastikan senjata kosong dan aman; bahan peledak hanya ditangani Gegana/Jibom; simpan di gudang senjata." },
+    { "kode": "MUDAH_RUSAK", "nama": "Barang mudah rusak / busuk", "khusus": true, "batasHari": 3, "panduan": "Dokumentasikan (foto/sampel) segera; ajukan penjualan lelang atau pemusnahan dengan persetujuan sesuai ketentuan sebelum rusak." },
+    { "kode": "KENDARAAN", "nama": "Kendaraan bermotor", "panduan": "Catat nomor rangka, mesin, dan polisi; titipkan di Rupbasan bila tidak dapat disimpan di kantor." },
+    { "kode": "DOKUMEN", "nama": "Dokumen / surat" }
+  ]
+}

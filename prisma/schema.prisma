@@ -1,0 +1,1589 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Peran sesuai PRD (Pengguna + Matriks hak akses).
+enum Peran {
+  PENYIDIK
+  KANIT
+  KASUBDIT
+  DIREKTUR
+  WASSIDIK
+  AHLI
+  MINDIK
+  PENGELOLA_ATURAN
+}
+
+model Pengguna {
+  id             String         @id @default(cuid())
+  nrp            String         @unique /// NRP/NIP, dipakai untuk login
+  nama           String
+  pangkat        String?
+  jabatan        String?
+  roomId         String? /// Satuan tempat bertugas, diturunkan otomatis dari data personel
+  room           Room?          @relation(fields: [roomId], references: [id])
+  sumber         SumberPengguna @default(MANUAL)
+  email          String?        @unique
+  /// Nomor ponsel dinas untuk notifikasi pesan singkat
+  telepon        String?
+  peran          Peran
+  kataSandiHash  String
+  totpSecret     String? /// Rahasia TOTP; terisi setelah 2FA diaktifkan
+  totpAktif      Boolean        @default(false)
+  aktif          Boolean        @default(true)
+  gagalLogin     Int            @default(0)
+  terkunciSampai DateTime?
+  loginTerakhir  DateTime?
+  dibuatPada     DateTime       @default(now())
+  diubahPada     DateTime       @updatedAt
+
+  sesi                Sesi[]
+  auditLog            AuditLog[]
+  perkaraDibuat       Perkara[]      @relation("PembuatPerkara")
+  keputusanPenempatan Penempatan[]   @relation("PemutusPenempatan")
+  rtlsPj              TindakanRtls[] @relation("PjRtls")
+  profilAhli          Ahli?
+  notifikasi          Notifikasi[]
+
+  @@index([roomId])
+}
+
+/// PERSONEL = dari sinkronisasi data personel (dinonaktifkan otomatis bila hilang dari data).
+/// MANUAL = akun di luar data personel (Ahli eksternal, tim hukum).
+enum SumberPengguna {
+  PERSONEL
+  MANUAL
+}
+
+/// Tingkat room. KESATUAN (Bareskrim / Polda) hanya pengelompok; perkara dimiliki UNIT.
+enum TingkatRoom {
+  KESATUAN
+  DIREKTORAT
+  SUBDIT
+  UNIT
+}
+
+/// Room dibentuk otomatis dari data struktur organisasi (RM-01). Tidak ada menu pembuatan room.
+model Room {
+  id         String                @id @default(cuid())
+  kode       String                @unique /// Kode hierarkis bertitik, mis. BARESKRIM.SIBER.SUBDIT1.UNIT1
+  nama       String
+  tingkat    TingkatRoom
+  indukId    String?
+  induk      Room?                 @relation("IndukRoom", fields: [indukId], references: [id])
+  anak       Room[]                @relation("IndukRoom")
+  /// Jenis konfigurasi (mis. TIPIDSIBER). Room tanpa jenis mewarisi dari induk terdekat (RM-03).
+  jenisKode  String?
+  jenis      KonfigurasiJenisRoom? @relation(fields: [jenisKode], references: [kode])
+  aktif      Boolean               @default(true)
+  diubahPada DateTime              @updatedAt
+
+  anggota         Pengguna[]
+  perkara         Perkara[]
+  perkaraKesatuan Perkara[]          @relation("KesatuanPerkara")
+  formatNomor     FormatNomorSurat[]
+
+  @@index([indukId])
+}
+
+/// Konfigurasi per jenis direktorat/subdit (RM-03). Dikelola tim hukum (UI di fase 2).
+model KonfigurasiJenisRoom {
+  kode              String   @id /// mis. TIPIDSIBER
+  nama              String
+  lingkupPerkara    String
+  dasarHukumKhusus  String[]
+  ahliDefault       String[]
+  templateKhusus    String[]
+  checklistTambahan String[]
+  tenggatRtlsHari   Int      @default(14)
+  versi             Int      @default(1)
+  berlakuMulai      DateTime @default(now())
+
+  room Room[]
+}
+
+/// Perkara (fase 3). Room ditentukan otomatis oleh mesin penempatan — tidak ada input room.
+model Perkara {
+  id                   String                  @id @default(cuid())
+  nomorLp              String                  @unique
+  tanggalLp            DateTime
+  judul                String
+  uraian               String                  @db.Text
+  tempusMulai          DateTime
+  tempusSelesai        DateTime?
+  tempusPerkiraan      Boolean                 @default(false)
+  locusAlamat          String
+  locusKota            String
+  locusProvinsi        String
+  nilaiKerugian        BigInt?
+  buktiElektronikUtama Boolean                 @default(false) /// bukti elektronik sebagai sarana utama
+  indikasiAliranDana   Boolean                 @default(false)
+  rezimKuhp            RezimKuhp
+  /// Kesatuan penerima LP (Bareskrim / Polda) — diturunkan dari satuan pembuat
+  kesatuanId           String
+  kesatuan             Room                    @relation("KesatuanPerkara", fields: [kesatuanId], references: [id])
+  /// Unit pemilik (RM-01). Kosong selama perkara di antrean triase.
+  unitId               String?
+  unit                 Room?                   @relation(fields: [unitId], references: [id])
+  statusPenempatan     StatusPenempatanPerkara
+  /// Room kandidat saat TRIASE (denormalisasi untuk filter akses)
+  kandidatRoomIds      String[]
+  /// Room pendukung (RM-04) dari analisis terakhir
+  pendukungRoomIds     String[]
+  analisisTerakhir     Json?
+  /// PENYIDIKAN → BERKAS_DIKIRIM (Tahap I) → P19 (dikembalikan) / P21 (lengkap)
+  status               String                  @default("PENYIDIKAN")
+  /// Goal perkara (fase 7): target P-21
+  targetP21            DateTime?
+  /// K-03: tempus diturunkan dari kronologis (entri peristiwa yang tertaut unsur)
+  tempusDariKronologis Boolean                 @default(false)
+  /// Rezim KUHP berubah karena tempus baru → pasal wajib ditinjau ulang
+  pasalPerluDitinjau   Boolean                 @default(false)
+  catatanTinjau        String?
+  dibuatOlehId         String?
+  dibuatOleh           Pengguna?               @relation("PembuatPerkara", fields: [dibuatOlehId], references: [id])
+  dibuatPada           DateTime                @default(now())
+  diubahPada           DateTime                @updatedAt
+
+  pihak           Pihak[]
+  pasal           PerkaraPasal[]
+  penempatan      Penempatan[]
+  dokumen         Dokumen[]
+  kronologis      EntriKronologis[]
+  buktiUnsur      BuktiUnsur[]
+  checklist       ChecklistManual[]
+  pengiriman      PengirimanBerkas[]
+  rtls            TindakanRtls[]
+  p19             P19[]
+  tahanan         Tahanan[]
+  barangBukti     BarangBukti[]
+  permintaanAhli  PermintaanAhli[]
+  kontradiksi     Kontradiksi[]
+  drafResume      DrafResume[]
+  sesiPemeriksaan SesiPemeriksaan[]
+  diversi         Diversi[]
+  penutupan       Penutupan[]
+  praperadilan    Praperadilan[]
+  pesanIntegrasi  PesanIntegrasi[]
+
+  @@index([unitId])
+  @@index([statusPenempatan])
+}
+
+enum RezimKuhp {
+  BARU /// tempus delicti >= 2 Januari 2026
+  PERALIHAN /// tempus delicti sebelum 2 Januari 2026 (aturan peralihan, Pasal 3 KUHP baru)
+}
+
+enum StatusPenempatanPerkara {
+  DITEMPATKAN
+  TRIASE
+}
+
+enum PeranPihak {
+  TERSANGKA
+  KORBAN
+  SAKSI
+  PELAPOR
+}
+
+enum JenisPihak {
+  ORANG
+  KORPORASI
+}
+
+model Pihak {
+  id                     String              @id @default(cuid())
+  perkaraId              String
+  perkara                Perkara             @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  peran                  PeranPihak
+  jenis                  JenisPihak          @default(ORANG)
+  nama                   String
+  /// NIK dienkripsi AES-GCM; nikHash = HMAC untuk pencarian/deduplikasi (UU PDP)
+  nikTerenkripsi         String?
+  nikHash                String?
+  tanggalLahir           DateTime?
+  jenisKelamin           String? /// L / P
+  alamat                 String?
+  pekerjaan              String?
+  penyelenggaraNegara    Boolean             @default(false)
+  korbanKekerasanSeksual Boolean             @default(false)
+  disabilitas            Boolean             @default(false)
+  /// HK-04: bahasa yang dipakai bila bukan bahasa Indonesia (butuh juru bahasa)
+  bahasaDipakai          String?
+  /// HK-06: ditandai rentan oleh penyidik (mis. korban perempuan dalam perkara sensitif) → identitas disamarkan
+  rentanManual           Boolean             @default(false)
+  /// Syarat RJ: tersangka pernah dihukum (residivis)
+  residivis              Boolean             @default(false)
+  /// Verifikasi NIK ke Dukcapil (fase 15)
+  nikVerifikasiPada      DateTime?
+  nikVerifikasiHasil     String?
+  /// Korporasi sebagai subjek
+  nomorIndukBerusaha     String?
+  bentukBadan            String?
+  /// Orang yang menjadi pengurus/pengendali korporasi (relasi ke Pihak KORPORASI di perkara yang sama)
+  pengurusDariId         String?
+  pengurusDari           Pihak?              @relation("PengurusKorporasi", fields: [pengurusDariId], references: [id], onDelete: SetNull)
+  pengurus               Pihak[]             @relation("PengurusKorporasi")
+  urutan                 Int                 @default(0)
+  dokumen                Dokumen[]
+  entriKronologis        EntriPihak[]
+  tahanan                Tahanan[]
+  barangBukti            BarangBukti[]
+  sesiPemeriksaan        SesiPemeriksaan[]
+  perlindungan           PerlindunganKorban?
+
+  @@index([perkaraId])
+  @@index([nikHash])
+}
+
+enum RezimPasal {
+  LAMA
+  BARU
+}
+
+/// Pasal yang disangkakan (B-01). Pada perkara PERALIHAN, pasal KUHP lama & baru disimpan berdampingan (B-02).
+model PerkaraPasal {
+  id                String      @id @default(cuid())
+  perkaraId         String
+  perkara           Perkara     @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  urutan            Int
+  /// Versi pasal yang diterapkan
+  pasalVersiId      String
+  pasalVersi        PasalVersi  @relation("PasalDiterapkan", fields: [pasalVersiId], references: [id])
+  /// Pasangan pembanding (lama ↔ baru) untuk perkara peralihan
+  pembandingVersiId String?
+  pembandingVersi   PasalVersi? @relation("PasalPembanding", fields: [pembandingVersiId], references: [id])
+  diterapkan        RezimPasal?
+  alasanPeralihan   String?     @db.Text
+  juncto            String?
+
+  @@unique([perkaraId, pasalVersiId])
+}
+
+enum StatusPenempatan {
+  OTOMATIS /// ditempatkan otomatis (keyakinan cukup)
+  TRIASE /// menunggu konfirmasi Kasubdit/Direktur (RM-11)
+  DIKONFIRMASI /// triase diputuskan
+  USULAN_PELIMPAHAN /// hasil analisis berubah setelah perkara berjalan (RM-10)
+  PELIMPAHAN_DISETUJUI
+  PELIMPAHAN_DITOLAK
+  DIGANTIKAN /// usulan/triase tidak berlaku lagi karena analisis baru
+}
+
+/// Riwayat penempatan room (RM-09–RM-11). Setiap perubahan status = baris baru.
+model Penempatan {
+  id               String              @id @default(cuid())
+  perkaraId        String
+  perkara          Perkara             @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  dibuatPada       DateTime            @default(now())
+  setAturanId      String
+  setAturan        SetAturanPenempatan @relation(fields: [setAturanId], references: [id])
+  status           StatusPenempatan
+  pemicu           String /// mis. PERKARA_DIBUAT, PERKARA_DIUBAH, KONFIRMASI_TRIASE
+  jenisUtama       String?
+  roomUtamaId      String?
+  unitId           String?
+  unitAsalId       String? /// untuk usulan pelimpahan
+  pendukungRoomIds String[]
+  kandidatRoomIds  String[]
+  keyakinan        Float
+  skor             Json /// skor per jenis + sinyal yang cocok
+  alasan           String /// ringkasan alasan yang ditampilkan
+  diputuskanOlehId String?
+  diputuskanOleh   Pengguna?           @relation("PemutusPenempatan", fields: [diputuskanOlehId], references: [id])
+  diputuskanPada   DateTime?
+  catatanKeputusan String?
+
+  @@index([perkaraId, dibuatPada])
+  @@index([status])
+}
+
+// ───────────── Basis data hukum (fase 2) ─────────────
+
+enum StatusVersi {
+  DRAF
+  TERBIT
+}
+
+enum JenisUU {
+  KUHP
+  KHUSUS
+}
+
+model UndangUndang {
+  kode          String    @id /// mis. KUHP_BARU, KUHP_LAMA, UU_ITE
+  nama          String
+  singkatan     String
+  nomor         String /// mis. UU 1/2023
+  jenis         JenisUU
+  berlakuMulai  DateTime
+  berlakuSampai DateTime? /// tidak berlaku lagi sejak tanggal ini
+
+  pasal Pasal[]
+}
+
+model Pasal {
+  id     String       @id @default(cuid())
+  uuKode String
+  uu     UndangUndang @relation(fields: [uuKode], references: [kode])
+  nomor  String /// mis. 476, 27A jo. 45 ayat (4)
+  urutan Int /// angka utama untuk pengurutan
+
+  versi       PasalVersi[]
+  sebagaiLama PemetaanPasal[] @relation("PasalLama")
+  sebagaiBaru PemetaanPasal[] @relation("PasalBaru")
+
+  @@unique([uuKode, nomor])
+}
+
+/// Versi pasal. Versi TERBIT tidak dapat diubah; perubahan = versi baru dengan tanggal berlaku.
+model PasalVersi {
+  id                String      @id @default(cuid())
+  pasalId           String
+  pasal             Pasal       @relation(fields: [pasalId], references: [id])
+  versi             Int
+  status            StatusVersi @default(DRAF)
+  berlakuMulai      DateTime
+  judul             String /// nama tindak pidana
+  rumusan           String      @db.Text
+  pidanaMati        Boolean     @default(false)
+  seumurHidup       Boolean     @default(false)
+  penjaraMinBulan   Int?
+  penjaraMaksBulan  Int?
+  kategoriDendaMin  Int? /// 1–8 (kategori I–VIII KUHP baru)
+  kategoriDendaMaks Int?
+  dendaMinRupiah    BigInt?
+  dendaMaksRupiah   BigInt?
+  catatanAncaman    String?
+  ahliSaran         String[]
+  catatan           String?
+  dibuatOlehId      String?
+  diterbitkanOlehId String?
+  diterbitkanPada   DateTime?
+  dibuatPada        DateTime    @default(now())
+
+  unsur          UnsurPasal[]
+  diterapkanPada PerkaraPasal[] @relation("PasalDiterapkan")
+  pembandingPada PerkaraPasal[] @relation("PasalPembanding")
+
+  @@unique([pasalId, versi])
+}
+
+model UnsurPasal {
+  id             String            @id @default(cuid())
+  versiId        String
+  versi          PasalVersi        @relation(fields: [versiId], references: [id], onDelete: Cascade)
+  urutan         Int
+  teks           String
+  entri          EntriUnsur[]
+  bukti          BuktiUnsur[]
+  rtls           TindakanUnsur[]
+  pertanyaanAhli PertanyaanUnsur[]
+
+  @@unique([versiId, urutan])
+}
+
+/// Pemetaan pasal KUHP lama → KUHP baru (untuk peralihan). Tidak dihapus; dinonaktifkan.
+model PemetaanPasal {
+  id          String   @id @default(cuid())
+  pasalLamaId String
+  pasalLama   Pasal    @relation("PasalLama", fields: [pasalLamaId], references: [id])
+  pasalBaruId String
+  pasalBaru   Pasal    @relation("PasalBaru", fields: [pasalBaruId], references: [id])
+  catatan     String?
+  aktif       Boolean  @default(true)
+  dibuatPada  DateTime @default(now())
+
+  @@unique([pasalLamaId, pasalBaruId])
+}
+
+/// Nominal denda kategori I–VIII (Pasal 79 KUHP baru), berversi.
+model SetKategoriDenda {
+  id                String      @id @default(cuid())
+  versi             Int         @unique
+  status            StatusVersi @default(DRAF)
+  berlakuMulai      DateTime
+  dasarHukum        String
+  nominal           BigInt[] /// indeks 0 = kategori I … 7 = kategori VIII
+  dibuatOlehId      String?
+  diterbitkanOlehId String?
+  diterbitkanPada   DateTime?
+}
+
+enum JenisSinyal {
+  UU /// nilai = kode UU
+  PASAL /// nilai = KODE_UU:nomor
+  KATA_KUNCI /// nilai = daftar kata dipisah "|"
+  BUKTI_ELEKTRONIK
+  PIHAK_ANAK
+  KORBAN_KEKERASAN_SEKSUAL
+  PENYELENGGARA_NEGARA
+  TERSANGKA_KORPORASI
+  ALIRAN_DANA
+  KERUGIAN_MIN /// nilai = rupiah minimum
+}
+
+enum PeranRoomAturan {
+  UTAMA
+  PENDUKUNG
+}
+
+/// Satu versi lengkap aturan penempatan room (RM-12), beserta ambang skor.
+model SetAturanPenempatan {
+  id                String      @id @default(cuid())
+  versi             Int         @unique
+  status            StatusVersi @default(DRAF)
+  berlakuMulai      DateTime?
+  skorCukup         Int /// skor yang dianggap cukup kuat
+  ambangKeyakinan   Float /// di bawah ini → triase
+  skorPendukungMin  Int /// skor minimum untuk room pendukung
+  catatan           String?
+  dibuatOlehId      String?
+  diterbitkanOlehId String?
+  diterbitkanPada   DateTime?
+  dibuatPada        DateTime    @default(now())
+
+  aturan     AturanPenempatan[]
+  penempatan Penempatan[]
+}
+
+model AturanPenempatan {
+  id          String              @id @default(cuid())
+  setId       String
+  set         SetAturanPenempatan @relation(fields: [setId], references: [id], onDelete: Cascade)
+  jenisSinyal JenisSinyal
+  nilai       String              @default("")
+  jenisRoom   String /// kode KonfigurasiJenisRoom
+  peranRoom   PeranRoomAturan     @default(UTAMA)
+  bobot       Int
+  keterangan  String?
+
+  @@index([setId])
+}
+
+/// Format penomoran surat per direktorat (RM-08), dikelola Mindik.
+model FormatNomorSurat {
+  id           String   @id @default(cuid())
+  direktoratId String
+  direktorat   Room     @relation(fields: [direktoratId], references: [id])
+  jenisSurat   String /// mis. SPRINDIK
+  format       String /// token: {nomor} {bulanRomawi} {bulan} {tahun} {kode}
+  diubahPada   DateTime @updatedAt
+
+  penghitung PenghitungNomorSurat[]
+
+  @@unique([direktoratId, jenisSurat])
+}
+
+/// Nomor terakhir per format per tahun; dinaikkan secara atomik.
+model PenghitungNomorSurat {
+  formatId String
+  format   FormatNomorSurat @relation(fields: [formatId], references: [id], onDelete: Cascade)
+  tahun    Int
+  terakhir Int              @default(0)
+
+  @@id([formatId, tahun])
+}
+
+/// Sesi login. Status PERLU_2FA = sandi benar, kode 2FA belum diverifikasi.
+model Sesi {
+  id          String     @id /// SHA-256 dari token cookie; token mentah tidak disimpan
+  penggunaId  String
+  pengguna    Pengguna   @relation(fields: [penggunaId], references: [id], onDelete: Cascade)
+  status      StatusSesi
+  ip          String?
+  userAgent   String?
+  dibuatPada  DateTime   @default(now())
+  kedaluwarsa DateTime
+
+  @@index([penggunaId])
+}
+
+enum StatusSesi {
+  PERLU_2FA
+  PERLU_AKTIVASI_2FA
+  AKTIF
+}
+
+/// Log audit append-only. UPDATE/DELETE ditolak oleh trigger database (lihat migrasi).
+model AuditLog {
+  id         BigInt    @id @default(autoincrement())
+  waktu      DateTime  @default(now())
+  penggunaId String?
+  pengguna   Pengguna? @relation(fields: [penggunaId], references: [id], onDelete: Restrict)
+  aksi       String /// mis. LOGIN_BERHASIL, LIHAT_HALAMAN, UBAH, UNDUH, CETAK
+  objekJenis String? /// mis. Pengguna, Perkara, Dokumen
+  objekId    String?
+  detail     Json?
+  ip         String?
+  userAgent  String?
+
+  @@index([waktu])
+  @@index([penggunaId, waktu])
+  @@index([objekJenis, objekId])
+}
+
+// ───────────── Dokumen berkas (fase 4) ─────────────
+
+/// 10 bagian berkas perkara (PRD Fitur 1, struktur default)
+enum BagianBerkas {
+  SAMPUL
+  LAPORAN
+  SURAT_PERINTAH
+  KRONOLOGIS
+  BAP
+  UPAYA_PAKSA
+  BARANG_BUKTI
+  GELAR
+  RESUME
+  P19
+}
+
+/// Jenis dokumen dan bagian berkasnya. `ringkasanPenanganan` = templat entri kronologis penanganan otomatis (K-06).
+model JenisDokumen {
+  kode                String          @id
+  nama                String
+  bagian              BagianBerkas
+  urutan              Int
+  ringkasanPenanganan String?
+  perluPihak          Boolean         @default(false)
+  /// Jenis alat bukti yang diwakili dokumen ini (B-03); kosong = bukan alat bukti / dipilih manual
+  alatBukti           JenisAlatBukti?
+  /// Butir formil yang wajib (B-04): TTD, CAP, TANGGAL, NOMOR
+  formil              String[]
+  /// Wajib ada di berkas sebelum dikirim
+  wajibBerkas         Boolean         @default(false)
+  /// Jenis dokumen pasangan (mis. SP_KAP ↔ BA_KAP): bila salah satu ada, pasangannya wajib
+  pasangan            String?
+  aktif               Boolean         @default(true)
+
+  dokumen Dokumen[]
+}
+
+enum StatusDokumen {
+  AKTIF
+  DIHAPUS
+}
+
+enum SumberTanggal {
+  MANUAL
+  OCR
+}
+
+model Dokumen {
+  id             String         @id @default(cuid())
+  perkaraId      String
+  perkara        Perkara        @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  jenisKode      String
+  jenis          JenisDokumen   @relation(fields: [jenisKode], references: [kode])
+  judul          String
+  nomorSurat     String?
+  tanggalDokumen DateTime?
+  sumberTanggal  SumberTanggal?
+  sumberNomor    SumberTanggal?
+  /// Kelengkapan formil (B-04), diperiksa penyidik terhadap fisik dokumen; direset saat versi baru diunggah
+  ditandatangani Boolean        @default(false)
+  dicap          Boolean        @default(false)
+  formilOlehId   String?
+  formilPada     DateTime?
+  /// Tanda tangan elektronik tersertifikasi (BSrE, fase 15) atas versi terbaru
+  tteReferensi   String?
+  ttePada        DateTime?
+  tteOlehId      String?
+  tteSha256      String?
+  pihakId        String?
+  pihak          Pihak?         @relation(fields: [pihakId], references: [id], onDelete: SetNull)
+  status         StatusDokumen  @default(AKTIF)
+  alasanHapus    String?
+  dihapusOlehId  String?
+  dihapusPada    DateTime?
+  dibuatOlehId   String
+  dibuatPada     DateTime       @default(now())
+  diubahPada     DateTime       @updatedAt
+
+  versi         DokumenVersi[]
+  sumberEntri   SumberEntri[]
+  entriOtomatis EntriKronologis?
+  buktiUnsur    BuktiUnsur[]
+  buktiRtls     BuktiTindakan[]
+  dasarTahap    TahapTahanan[]
+
+  @@index([perkaraId, status])
+}
+
+enum StatusOcr {
+  MENUNGGU
+  DIPROSES
+  SELESAI
+  GAGAL
+  TIDAK_DIDUKUNG
+}
+
+/// Setiap unggahan = versi baru. File disimpan terenkripsi; sha256 dihitung atas isi asli dan diperiksa setiap kali dibaca.
+model DokumenVersi {
+  id               String    @id @default(cuid())
+  dokumenId        String
+  dokumen          Dokumen   @relation(fields: [dokumenId], references: [id], onDelete: Cascade)
+  versi            Int
+  kunciPenyimpanan String
+  namaFile         String
+  mime             String
+  ukuran           Int
+  sha256           String
+  statusOcr        StatusOcr @default(MENUNGGU)
+  teksOcr          String?   @db.Text
+  catatanOcr       String?
+  jumlahHalaman    Int?
+  ocrSelesaiPada   DateTime?
+  catatanPerubahan String?
+  diunggahOlehId   String
+  diunggahPada     DateTime  @default(now())
+
+  @@unique([dokumenId, versi])
+  @@index([statusOcr])
+  @@index([sha256])
+}
+
+// ───────────── Kronologis (fase 5) ─────────────
+
+enum JalurKronologis {
+  PERISTIWA /// apa yang terjadi
+  PENANGANAN /// apa yang dilakukan penyidik
+}
+
+enum KeyakinanKronologis {
+  BELUM_DIDUKUNG /// tanpa sumber (K-01)
+  SATU_SUMBER
+  DIKONFIRMASI /// ≥ 2 sumber dokumen berbeda
+  BERTENTANGAN
+}
+
+enum AsalEntri {
+  MANUAL
+  OTOMATIS /// dari dokumen yang diunggah (K-06)
+}
+
+model EntriKronologis {
+  id                   String              @id @default(cuid())
+  perkaraId            String
+  perkara              Perkara             @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  jalur                JalurKronologis
+  waktuMulai           DateTime
+  waktuSelesai         DateTime?
+  perkiraan            Boolean             @default(false)
+  tempat               String?
+  lintang              Float?
+  bujur                Float?
+  perbuatan            String              @db.Text
+  keyakinan            KeyakinanKronologis @default(BELUM_DIDUKUNG)
+  ditandaiBertentangan Boolean             @default(false)
+  catatanBertentangan  String?
+  asal                 AsalEntri           @default(MANUAL)
+  dokumenAsalId        String?             @unique
+  dokumenAsal          Dokumen?            @relation(fields: [dokumenAsalId], references: [id], onDelete: Cascade)
+  dibuatOlehId         String?
+  dibuatPada           DateTime            @default(now())
+  diubahPada           DateTime            @updatedAt
+
+  pihak  EntriPihak[]
+  unsur  EntriUnsur[]
+  sumber SumberEntri[]
+
+  @@index([perkaraId, waktuMulai])
+}
+
+model EntriPihak {
+  entriId String
+  entri   EntriKronologis @relation(fields: [entriId], references: [id], onDelete: Cascade)
+  pihakId String
+  pihak   Pihak           @relation(fields: [pihakId], references: [id], onDelete: Cascade)
+
+  @@id([entriId, pihakId])
+}
+
+model EntriUnsur {
+  entriId String
+  entri   EntriKronologis @relation(fields: [entriId], references: [id], onDelete: Cascade)
+  unsurId String
+  unsur   UnsurPasal      @relation(fields: [unsurId], references: [id], onDelete: Cascade)
+
+  @@id([entriId, unsurId])
+}
+
+/// Sumber yang mendukung entri: dokumen berkas (+ halaman). Bukti elektronik menyusul di fase 10.
+model SumberEntri {
+  id        String          @id @default(cuid())
+  entriId   String
+  entri     EntriKronologis @relation(fields: [entriId], references: [id], onDelete: Cascade)
+  dokumenId String
+  dokumen   Dokumen         @relation(fields: [dokumenId], references: [id])
+  halaman   String?
+  kutipan   String?
+
+  @@index([dokumenId])
+}
+
+// ───────────── Matriks unsur & kelengkapan (fase 6) ─────────────
+
+/// Jenis alat bukti (KUHAP baru; daftar menunggu konfirmasi tim hukum)
+enum JenisAlatBukti {
+  KETERANGAN_SAKSI
+  KETERANGAN_AHLI
+  SURAT
+  KETERANGAN_TERSANGKA
+  BUKTI_ELEKTRONIK
+  BARANG_BUKTI
+}
+
+/// B-03: tautan unsur pasal ↔ alat bukti (dokumen berkas). Unsur terbukti bila ≥ 2 alat bukti aktif.
+model BuktiUnsur {
+  id         String         @id @default(cuid())
+  perkaraId  String
+  perkara    Perkara        @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  unsurId    String
+  unsur      UnsurPasal     @relation(fields: [unsurId], references: [id], onDelete: Cascade)
+  dokumenId  String
+  dokumen    Dokumen        @relation(fields: [dokumenId], references: [id])
+  jenis      JenisAlatBukti
+  halaman    String?
+  keterangan String?
+  olehId     String
+  dibuatPada DateTime       @default(now())
+
+  @@unique([perkaraId, unsurId, dokumenId])
+  @@index([perkaraId])
+}
+
+/// Butir checklist tambahan per room (RM-03) yang tidak bisa diperiksa otomatis.
+model ChecklistManual {
+  id         String   @id @default(cuid())
+  perkaraId  String
+  perkara    Perkara  @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  butir      String
+  /// TERPENUHI | TIDAK_RELEVAN
+  status     String
+  catatan    String?
+  dokumenId  String?
+  olehId     String
+  diubahPada DateTime @updatedAt
+
+  @@unique([perkaraId, butir])
+}
+
+/// Pengiriman berkas ke Penuntut Umum (Tahap I). PDF yang dikirim disimpan utuh (terenkripsi + SHA-256).
+model PengirimanBerkas {
+  id               String    @id @default(cuid())
+  perkaraId        String
+  perkara          Perkara   @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  ke               Int
+  dikirimOlehId    String
+  dikirimPada      DateTime  @default(now())
+  kunciPenyimpanan String
+  sha256           String
+  ukuran           Int
+  halaman          Int
+  /// Potret matriks & checklist saat dikirim
+  ringkasan        Json
+  /// P19 | P21 (tanggapan Penuntut Umum)
+  hasil            String?
+  nomorHasil       String?
+  tanggalHasil     DateTime?
+  p19              P19?
+
+  @@unique([perkaraId, ke])
+}
+
+// ───────────── RTLS (fase 7) ─────────────
+
+enum SumberRtls {
+  MATRIKS_UNSUR
+  KONTRADIKSI_KRONOLOGIS
+  P19
+  GELAR
+  LAINNYA
+}
+
+enum StatusRtls {
+  BELUM_MULAI
+  BERJALAN
+  TERHAMBAT
+  SELESAI
+}
+
+enum PersetujuanRtls {
+  MENUNGGU
+  DISETUJUI
+  DITOLAK
+}
+
+/// Tindakan RTLS. Aktif setelah disetujui atasan (R-02); "Selesai" hanya dengan dokumen bukti (R-03).
+model TindakanRtls {
+  id                 String          @id @default(cuid())
+  perkaraId          String
+  perkara            Perkara         @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  nomor              Int
+  tindakan           String          @db.Text
+  sumber             SumberRtls
+  pjId               String
+  pj                 Pengguna        @relation("PjRtls", fields: [pjId], references: [id])
+  tenggat            DateTime
+  status             StatusRtls      @default(BELUM_MULAI)
+  catatanStatus      String?
+  persetujuan        PersetujuanRtls @default(MENUNGGU)
+  diputuskanOlehId   String?
+  diputuskanPada     DateTime?
+  catatanPersetujuan String?
+  selesaiPada        DateTime?
+  petunjukP19Id      String?         @unique
+  petunjukP19        PetunjukP19?    @relation(fields: [petunjukP19Id], references: [id])
+  dibuatOlehId       String
+  dibuatPada         DateTime        @default(now())
+  diubahPada         DateTime        @updatedAt
+
+  unsur          TindakanUnsur[]
+  bukti          BuktiTindakan[]
+  riwayatTenggat RiwayatTenggatRtls[]
+
+  @@unique([perkaraId, nomor])
+  @@index([persetujuan, status, tenggat])
+}
+
+model TindakanUnsur {
+  tindakanId String
+  tindakan   TindakanRtls @relation(fields: [tindakanId], references: [id], onDelete: Cascade)
+  unsurId    String
+  unsur      UnsurPasal   @relation(fields: [unsurId], references: [id], onDelete: Cascade)
+
+  @@id([tindakanId, unsurId])
+}
+
+model BuktiTindakan {
+  tindakanId String
+  tindakan   TindakanRtls @relation(fields: [tindakanId], references: [id], onDelete: Cascade)
+  dokumenId  String
+  dokumen    Dokumen      @relation(fields: [dokumenId], references: [id])
+  olehId     String
+  dibuatPada DateTime     @default(now())
+
+  @@id([tindakanId, dokumenId])
+}
+
+model RiwayatTenggatRtls {
+  id         String       @id @default(cuid())
+  tindakanId String
+  tindakan   TindakanRtls @relation(fields: [tindakanId], references: [id], onDelete: Cascade)
+  dari       DateTime
+  ke         DateTime
+  alasan     String
+  olehId     String
+  waktu      DateTime     @default(now())
+}
+
+/// P-19 (B-08): pengembalian berkas oleh Penuntut Umum; setiap petunjuk menjadi tindakan RTLS wajib.
+model P19 {
+  id            String           @id @default(cuid())
+  perkaraId     String
+  perkara       Perkara          @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  pengirimanId  String           @unique
+  pengiriman    PengirimanBerkas @relation(fields: [pengirimanId], references: [id])
+  nomorSurat    String
+  tanggal       DateTime
+  dokumenId     String?
+  dicatatOlehId String
+  dibuatPada    DateTime         @default(now())
+
+  petunjuk PetunjukP19[]
+}
+
+model PetunjukP19 {
+  id       String        @id @default(cuid())
+  p19Id    String
+  p19      P19           @relation(fields: [p19Id], references: [id], onDelete: Cascade)
+  nomor    Int
+  teks     String        @db.Text
+  tindakan TindakanRtls?
+
+  @@unique([p19Id, nomor])
+}
+
+/// Notifikasi dalam aplikasi (R-04). Isi tidak memuat identitas pihak.
+model Notifikasi {
+  id         String   @id @default(cuid())
+  penggunaId String
+  pengguna   Pengguna @relation(fields: [penggunaId], references: [id], onDelete: Cascade)
+  jenis      String
+  judul      String
+  isi        String
+  tautan     String?
+  /// Kunci deduplikasi (mis. rtls:<id>:H-3:<tenggat>)
+  kunci      String?  @unique
+  dibaca     Boolean  @default(false)
+  dibuatPada DateTime @default(now())
+
+  @@index([penggunaId, dibaca, dibuatPada])
+}
+
+// ───────────── Tahanan (fase 9) ─────────────
+
+/// Batas waktu penangkapan/penahanan per tahap (TH-02). Dapat dikonfigurasi (data/hukum/batas-penahanan.json);
+/// nilai "hari" disalin ke setiap tahap saat dicatat sehingga perubahan konfigurasi tidak berlaku surut.
+model BatasPenahanan {
+  kode          String   @id
+  nama          String
+  jenis         String /// PENANGKAPAN | PENAHANAN
+  hari          Int
+  /// Pejabat yang memberi: PENYIDIK | PENUNTUT_UMUM | PENGADILAN
+  pemberi       String
+  /// Kode tahap sebelumnya yang sah; "AWAL" = boleh menjadi tahap pertama
+  setelah       String[]
+  /// DEWASA | ANAK | SEMUA
+  kelompok      String   @default("SEMUA")
+  syaratKhusus  String?
+  /// Jenis dokumen yang sah sebagai dasar surat
+  dasarJenis    String[]
+  urutan        Int
+  versi         Int
+  berlakuMulai  DateTime
+  terverifikasi Boolean  @default(false)
+  catatan       String?
+}
+
+enum StatusTahanan {
+  AKTIF /// dalam penangkapan/penahanan
+  HARUS_DIBEBASKAN /// TH-04: masa habis tanpa perpanjangan
+  DIBEBASKAN
+  DISERAHKAN_TAHAP_II
+}
+
+enum JenisTahanan {
+  RUTAN
+  RUMAH
+  KOTA
+}
+
+/// TH-01: penangkapan/penahanan satu tersangka dalam satu perkara.
+model Tahanan {
+  id             String        @id @default(cuid())
+  perkaraId      String
+  perkara        Perkara       @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  nomor          Int
+  pihakId        String
+  pihak          Pihak         @relation(fields: [pihakId], references: [id])
+  anak           Boolean       @default(false)
+  status         StatusTahanan @default(AKTIF)
+  /// TH-04
+  demiHukumPada  DateTime?
+  /// Permintaan mengabaikan penanda demi hukum (perpanjangan diberikan tepat waktu tetapi terlambat dicatat) — wajib persetujuan atasan
+  abaikan        Json?
+  /// Pembebasan
+  dibebaskanPada DateTime?
+  alasanBebas    String?
+  catatanBebas   String?
+  dokumenBebasId String?
+  /// Jam terlambat dibebaskan setelah masa tahanan habis (pelanggaran batas waktu)
+  terlambatJam   Float?
+  dibuatOlehId   String
+  dibuatPada     DateTime      @default(now())
+  diubahPada     DateTime      @updatedAt
+
+  tahap         TahapTahanan[]
+  pengajuan     PengajuanPerpanjangan[]
+  pemberitahuan PemberitahuanKeluarga[]
+
+  @@unique([perkaraId, nomor])
+  @@index([status])
+}
+
+model TahapTahanan {
+  id           String        @id @default(cuid())
+  tahananId    String
+  tahanan      Tahanan       @relation(fields: [tahananId], references: [id], onDelete: Cascade)
+  urutan       Int
+  kode         String
+  nama         String
+  jenis        String /// PENANGKAPAN | PENAHANAN
+  hari         Int /// salinan batas saat dicatat
+  jenisTahanan JenisTahanan?
+  lokasi       String?
+  mulai        DateTime
+  berakhir     DateTime
+  dokumenId    String
+  dokumen      Dokumen       @relation(fields: [dokumenId], references: [id])
+  olehId       String
+  dibuatPada   DateTime      @default(now())
+
+  @@unique([tahananId, urutan])
+  @@index([berakhir])
+}
+
+enum StatusPengajuan {
+  DIAJUKAN
+  DIKABULKAN
+  DITOLAK
+}
+
+/// TH-03: permintaan perpanjangan ke Penuntut Umum / Pengadilan, dibuat dari templat dan dilacak.
+model PengajuanPerpanjangan {
+  id               String          @id @default(cuid())
+  tahananId        String
+  tahanan          Tahanan         @relation(fields: [tahananId], references: [id], onDelete: Cascade)
+  kode             String /// tahap yang dimintakan
+  ditujukan        String /// PENUNTUT_UMUM | PENGADILAN
+  nomorSurat       String
+  tanggal          DateTime
+  alasan           String          @db.Text
+  status           StatusPengajuan @default(DIAJUKAN)
+  nomorKeputusan   String?
+  tanggalKeputusan DateTime?
+  catatanKeputusan String?
+  olehId           String
+  dibuatPada       DateTime        @default(now())
+}
+
+// ───────────── Barang bukti (fase 10) ─────────────
+
+/// Kategori barang bukti & panduan penanganan khusus (BB-05), dimuat dari data/hukum/kategori-bb.json
+model KategoriBarangBukti {
+  kode       String  @id
+  nama       String
+  khusus     Boolean @default(false)
+  elektronik Boolean @default(false)
+  panduan    String?
+  /// Batas hari sejak sita untuk tindak lanjut (mis. barang mudah rusak); null = tanpa batas
+  batasHari  Int?
+  urutan     Int
+
+  barangBukti BarangBukti[]
+}
+
+enum StatusBarangBukti {
+  DISITA /// dalam penguasaan penyidik/gudang
+  DIPERIKSA /// di Labfor/Ahli
+  DITITIPKAN /// mis. Rupbasan
+  DIKEMBALIKAN
+  DIMUSNAHKAN
+  DISERAHKAN_TAHAP_II
+}
+
+/// BB-01: registrasi barang bukti. Label unik dicetak sebagai QR untuk serah terima (BB-02).
+model BarangBukti {
+  id                String              @id @default(cuid())
+  perkaraId         String
+  perkara           Perkara             @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  nomor             Int
+  label             String              @unique
+  nama              String
+  kategoriKode      String
+  kategori          KategoriBarangBukti @relation(fields: [kategoriKode], references: [kode])
+  jumlah            String
+  ciri              String              @db.Text
+  pihakAsalId       String?
+  pihakAsal         Pihak?              @relation(fields: [pihakAsalId], references: [id], onDelete: SetNull)
+  disitaPada        DateTime
+  dokumenSitaId     String
+  dokumenIzinId     String?
+  lokasiSimpan      String
+  status            StatusBarangBukti   @default(DISITA)
+  /// Pemegang saat ini: pengguna (internal) atau pihak luar (Labfor, Ahli, Rupbasan, Kejaksaan, pemilik)
+  pemegangId        String?
+  pemegangLuar      String?
+  penangananKhusus  String?             @db.Text
+  /// BB-03 bukti elektronik: nilai hash dari berita acara akuisisi & salinan forensik (bila disimpan di sistem)
+  hashAkuisisi      String?
+  algoritmaHash     String?
+  salinanKunci      String?
+  salinanSha256     String?
+  salinanNama       String?
+  salinanUkuran     Int?
+  hashDiperiksaPada DateTime?
+  hashHasil         String? /// COCOK | TIDAK_COCOK
+  dibuatOlehId      String
+  dibuatPada        DateTime            @default(now())
+  diubahPada        DateTime            @updatedAt
+
+  foto   FotoBarangBukti[]
+  mutasi MutasiBarangBukti[]
+
+  @@unique([perkaraId, nomor])
+}
+
+model FotoBarangBukti {
+  id               String      @id @default(cuid())
+  barangBuktiId    String
+  barangBukti      BarangBukti @relation(fields: [barangBuktiId], references: [id], onDelete: Cascade)
+  kunciPenyimpanan String
+  sha256           String
+  mime             String
+  ukuran           Int
+  olehId           String
+  dibuatPada       DateTime    @default(now())
+}
+
+enum StatusMutasi {
+  MENUNGGU_PENERIMA /// serah terima internal: penerima harus mengonfirmasi (pindai QR)
+  MENUNGGU_PERSETUJUAN /// pengembalian/pemusnahan: wajib persetujuan atasan
+  SELESAI
+  DIBATALKAN
+}
+
+/// BB-02 rantai penguasaan. Setiap baris berantai lewat hashRantai (SHA-256 baris sebelumnya + isi) → perubahan diam-diam terdeteksi.
+model MutasiBarangBukti {
+  id              String             @id @default(cuid())
+  barangBuktiId   String
+  barangBukti     BarangBukti        @relation(fields: [barangBuktiId], references: [id], onDelete: Cascade)
+  urutan          Int
+  tujuan          String /// SITA | PENYIDIK | GUDANG | LABFOR | AHLI | RUPBASAN | PEMILIK | PEMUSNAHAN | KEJAKSAAN
+  dariId          String?
+  dariLuar        String?
+  keId            String?
+  keLuar          String?
+  lokasi          String?
+  statusSebelum   StatusBarangBukti?
+  statusSesudah   StatusBarangBukti
+  dokumenId       String?
+  catatan         String?
+  status          StatusMutasi
+  labelDipindai   Boolean            @default(false)
+  hashDiperiksa   String? /// hasil verifikasi ulang hash saat dikirim ke Labfor/Ahli (BB-03)
+  disetujuiOlehId String?
+  selesaiPada     DateTime?
+  hashRantai      String?
+  dibuatOlehId    String
+  dibuatPada      DateTime           @default(now())
+
+  @@unique([barangBuktiId, urutan])
+  @@index([keId, status])
+}
+
+// ───────────── Ahli (fase 11) ─────────────
+
+/// Bidang keahlian + templat pertanyaan (A-02) + UU yang biasanya memerlukannya (saran per pasal). data/hukum/bidang-ahli.json
+model BidangAhli {
+  kode      String   @id
+  nama      String
+  dipakai   String
+  templat   String[]
+  uuTerkait String[]
+  urutan    Int
+}
+
+/// A-01 / RM-07: direktori Ahli lintas room.
+model Ahli {
+  id            String    @id @default(cuid())
+  nama          String
+  bidang        String[]
+  instansi      String
+  sertifikasi   String?
+  berlakuSampai DateTime?
+  kontak        String?
+  nikHash       String?
+  /// Pihak/instansi yang dinyatakan Ahli berpotensi konflik kepentingan
+  konflik       String[]
+  penggunaId    String?   @unique
+  pengguna      Pengguna? @relation(fields: [penggunaId], references: [id])
+  aktif         Boolean   @default(true)
+  dibuatOlehId  String
+  dibuatPada    DateTime  @default(now())
+  diubahPada    DateTime  @updatedAt
+
+  favorit    AhliFavorit[]
+  permintaan PermintaanAhli[]
+}
+
+model AhliFavorit {
+  roomId String
+  ahliId String
+  ahli   Ahli   @relation(fields: [ahliId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, ahliId])
+}
+
+enum StatusPermintaanAhli {
+  MENUNGGU_PERSETUJUAN
+  DISETUJUI /// menunggu surat dikirim (Mindik/penyidik)
+  DIMINTA /// surat terkirim, portal Ahli terbuka
+  DITERIMA_AHLI
+  PEMERIKSAAN_BAHAN
+  PEMERIKSAAN_AHLI
+  BAP_SELESAI
+  DITOLAK
+  DIBATALKAN
+}
+
+/// Alur 8 langkah permintaan keterangan Ahli (A-03), dengan tenggat per tahap.
+model PermintaanAhli {
+  id                 String               @id @default(cuid())
+  perkaraId          String
+  perkara            Perkara              @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  nomor              Int
+  ahliId             String
+  ahli               Ahli                 @relation(fields: [ahliId], references: [id])
+  bidangKode         String
+  alasan             String               @db.Text
+  biaya              BigInt?
+  status             StatusPermintaanAhli @default(MENUNGGU_PERSETUJUAN)
+  tindakanRtlsId     String?
+  nomorSurat         String?
+  dokumenSuratId     String?
+  jadwalPemeriksaan  DateTime?
+  bapDokumenId       String?
+  pernyataanAhli     String?
+  tenggatTerima      DateTime?
+  tenggatBahan       DateTime?
+  tenggatPemeriksaan DateTime?
+  tenggatBap         DateTime?
+  diputuskanOlehId   String?
+  catatanKeputusan   String?
+  dibuatOlehId       String
+  dibuatPada         DateTime             @default(now())
+  diubahPada         DateTime             @updatedAt
+
+  pertanyaan PertanyaanAhli[]
+  bahan      BahanAhli[]
+  riwayat    RiwayatPermintaanAhli[]
+
+  @@unique([perkaraId, nomor])
+  @@index([ahliId, status])
+}
+
+model PertanyaanAhli {
+  id           String            @id @default(cuid())
+  permintaanId String
+  permintaan   PermintaanAhli    @relation(fields: [permintaanId], references: [id], onDelete: Cascade)
+  nomor        Int
+  teks         String            @db.Text
+  jawaban      String?           @db.Text
+  entriId      String?
+  unsur        PertanyaanUnsur[]
+
+  @@unique([permintaanId, nomor])
+}
+
+model PertanyaanUnsur {
+  pertanyaanId String
+  pertanyaan   PertanyaanAhli @relation(fields: [pertanyaanId], references: [id], onDelete: Cascade)
+  unsurId      String
+  unsur        UnsurPasal     @relation(fields: [unsurId], references: [id], onDelete: Cascade)
+
+  @@id([pertanyaanId, unsurId])
+}
+
+/// Bahan yang dikirim ke Ahli — hanya ini yang dapat dilihat Ahli di portal (US-05).
+model BahanAhli {
+  id            String         @id @default(cuid())
+  permintaanId  String
+  permintaan    PermintaanAhli @relation(fields: [permintaanId], references: [id], onDelete: Cascade)
+  dokumenId     String?
+  barangBuktiId String?
+  hashDiperiksa String?
+  olehId        String
+  dibuatPada    DateTime       @default(now())
+}
+
+model RiwayatPermintaanAhli {
+  id           String               @id @default(cuid())
+  permintaanId String
+  permintaan   PermintaanAhli       @relation(fields: [permintaanId], references: [id], onDelete: Cascade)
+  status       StatusPermintaanAhli
+  olehId       String?
+  catatan      String?
+  waktu        DateTime             @default(now())
+}
+
+// ───────────── Otomasi (fase 12) ─────────────
+
+enum StatusKontradiksi {
+  TERBUKA
+  DISELESAIKAN
+  BUKAN_KONTRADIKSI
+}
+
+/// K-02: dua entri peristiwa yang tampak sama tetapi berbeda waktu/tempat menurut sumber berbeda.
+model Kontradiksi {
+  id               String            @id @default(cuid())
+  perkaraId        String
+  perkara          Perkara           @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  entriAId         String
+  entriBId         String
+  jenis            String /// WAKTU | TEMPAT
+  detail           String
+  status           StatusKontradiksi @default(TERBUKA)
+  tindakanRtlsId   String?
+  catatan          String?
+  diputuskanOlehId String?
+  dibuatPada       DateTime          @default(now())
+  diubahPada       DateTime          @updatedAt
+
+  @@unique([entriAId, entriBId, jenis])
+  @@index([perkaraId, status])
+}
+
+/// B-09: draf resume otomatis dari matriks unsur & kronologis; diedit penyidik sebelum final.
+model DrafResume {
+  id           String   @id @default(cuid())
+  perkaraId    String
+  perkara      Perkara  @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  versi        Int
+  isi          String   @db.Text
+  otomatis     Boolean  @default(true)
+  final        Boolean  @default(false)
+  dokumenId    String?
+  dibuatOlehId String
+  dibuatPada   DateTime @default(now())
+
+  @@unique([perkaraId, versi])
+}
+
+// ───────────── Hak para pihak (fase 13) ─────────────
+
+enum StatusSesiPemeriksaan {
+  DIJADWALKAN
+  SELESAI
+  BATAL
+}
+
+/// Sesi pemeriksaan satu pihak: pemberitahuan hak (HK-01), advokat (HK-02), rekaman (HK-03), pendamping (HK-04, HK-08).
+model SesiPemeriksaan {
+  id                 String                @id @default(cuid())
+  perkaraId          String
+  perkara            Perkara               @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  pihakId            String
+  pihak              Pihak                 @relation(fields: [pihakId], references: [id], onDelete: Cascade)
+  nomor              Int
+  jadwal             DateTime
+  lokasi             String
+  pemeriksaId        String
+  status             StatusSesiPemeriksaan @default(DIJADWALKAN)
+  /// HK-01: kode hak yang diberitahukan + dokumen pemberitahuan yang ditandatangani pihak
+  hakDiberitahukan   String[]
+  hakDokumenId       String?
+  /// HK-02
+  advokatNama        String?
+  advokatNomor       String?
+  advokatHadir       Boolean               @default(false)
+  penolakanDokumenId String?
+  /// HK-04/HK-08: [{ jenis, nama, instansi }]
+  pendamping         Json                  @default("[]")
+  /// HK-03: rekaman audio-video (di sistem, atau hash + lokasi bila di media terpisah)
+  rekamanKunci       String?
+  rekamanSha256      String?
+  rekamanNama        String?
+  rekamanMime        String?
+  rekamanUkuran      BigInt?
+  rekamanLokasi      String?
+  bapDokumenId       String?
+  selesaiPada        DateTime?
+  catatan            String?
+  dibuatOlehId       String
+  dibuatPada         DateTime              @default(now())
+  diubahPada         DateTime              @updatedAt
+
+  @@unique([perkaraId, nomor])
+  @@index([status, selesaiPada])
+}
+
+/// HK-05: pemberitahuan penangkapan/penahanan kepada keluarga.
+model PemberitahuanKeluarga {
+  id         String   @id @default(cuid())
+  tahananId  String
+  tahanan    Tahanan  @relation(fields: [tahananId], references: [id], onDelete: Cascade)
+  waktu      DateTime
+  cara       String /// LANGSUNG | TELEPON | PESAN | SURAT
+  penerima   String
+  hubungan   String
+  dokumenId  String?
+  olehId     String
+  dibuatPada DateTime @default(now())
+}
+
+/// HK-07: rujukan LPSK & restitusi korban/saksi.
+model PerlindunganKorban {
+  id                String    @id @default(cuid())
+  pihakId           String    @unique
+  pihak             Pihak     @relation(fields: [pihakId], references: [id], onDelete: Cascade)
+  rujukLpskPada     DateTime?
+  nomorSuratLpsk    String?
+  statusLpsk        String? /// DIAJUKAN | DITERIMA | DITOLAK
+  restitusiDiajukan Boolean   @default(false)
+  nilaiRestitusi    BigInt?
+  catatan           String?
+  olehId            String
+  diubahPada        DateTime  @updatedAt
+}
+
+/// HK-08: upaya diversi untuk anak berkonflik dengan hukum.
+model Diversi {
+  id               String    @id @default(cuid())
+  perkaraId        String
+  perkara          Perkara   @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  pihakId          String    @unique
+  wajib            Boolean
+  alasanTidakWajib String?
+  dimulaiPada      DateTime?
+  hasil            String? /// BERHASIL | GAGAL
+  selesaiPada      DateTime?
+  dokumenId        String?
+  catatan          String?
+  olehId           String
+  diubahPada       DateTime  @updatedAt
+}
+
+// ───────────── Penutupan perkara, praperadilan, kanal notifikasi, luring (fase 14) ─────────────
+
+enum JenisPenutupan {
+  RJ
+  SP3
+}
+
+enum StatusPenutupan {
+  USULAN /// diajukan penyidik
+  DISETUJUI_KANIT
+  FINAL /// disetujui Kasubdit/Direktur → perkara ditutup
+  DITOLAK
+}
+
+/// Fitur 7: keadilan restoratif (RJ) & SP3. Persetujuan bertingkat: Kanit (S) → Kasubdit/Direktur (S akhir).
+model Penutupan {
+  id                     String          @id @default(cuid())
+  perkaraId              String
+  perkara                Perkara         @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  jenis                  JenisPenutupan
+  status                 StatusPenutupan @default(USULAN)
+  /// SP3: TIDAK_CUKUP_BUKTI | BUKAN_TINDAK_PIDANA | DEMI_HUKUM; RJ: PERDAMAIAN
+  alasan                 String
+  rincian                String?         @db.Text
+  dasarHukum             String?
+  gelarDokumenId         String
+  pemohon                String?
+  pertemuan              Json            @default("[]")
+  kesepakatanDokumenId   String?
+  pemenuhanDokumenId     String?
+  pemenuhanTerverifikasi Boolean         @default(false)
+  diusulkanOlehId        String
+  kanitId                String?
+  kanitPada              DateTime?
+  finalOlehId            String?
+  finalPada              DateTime?
+  catatanKeputusan       String?
+  dibuatPada             DateTime        @default(now())
+
+  pemberitahuan PemberitahuanPenutupan[]
+
+  @@index([perkaraId, status])
+}
+
+/// Pemberitahuan SP3/RJ kepada Penuntut Umum, pelapor, tersangka — surat dibuat otomatis, pengiriman dilacak.
+model PemberitahuanPenutupan {
+  id             String    @id @default(cuid())
+  penutupanId    String
+  penutupan      Penutupan @relation(fields: [penutupanId], references: [id], onDelete: Cascade)
+  penerima       String /// PENUNTUT_UMUM | PELAPOR | TERSANGKA
+  pihakId        String?
+  namaTujuan     String
+  cara           String?
+  dikirimPada    DateTime?
+  diterimaPada   DateTime?
+  dokumenBuktiId String?
+  olehId         String?
+}
+
+enum ObjekPraperadilan {
+  PENANGKAPAN
+  PENAHANAN
+  PENYITAAN
+  PENETAPAN_TERSANGKA
+  SP3
+  LAINNYA
+}
+
+model Praperadilan {
+  id               String            @id @default(cuid())
+  perkaraId        String
+  perkara          Perkara           @relation(fields: [perkaraId], references: [id], onDelete: Cascade)
+  objek            ObjekPraperadilan
+  pemohon          String
+  nomorPerkaraPn   String
+  pengadilan       String
+  kuasaHukum       String
+  jadwalSidang     DateTime[]
+  putusan          String? /// DITOLAK | DIKABULKAN | GUGUR | TIDAK_DITERIMA
+  tanggalPutusan   DateTime?
+  amar             String?           @db.Text
+  dokumenPutusanId String?
+  dibuatOlehId     String
+  dibuatPada       DateTime          @default(now())
+}
+
+enum StatusKiriman {
+  MENUNGGU
+  TERKIRIM
+  GAGAL
+}
+
+/// Antrean notifikasi email dinas & pesan singkat (kanal selain dalam aplikasi).
+model KirimanNotifikasi {
+  id           String        @id @default(cuid())
+  notifikasiId String
+  kanal        String /// EMAIL | SMS
+  tujuan       String
+  status       StatusKiriman @default(MENUNGGU)
+  percobaan    Int           @default(0)
+  galat        String?
+  dikirimPada  DateTime?
+  dibuatPada   DateTime      @default(now())
+
+  @@unique([notifikasiId, kanal])
+  @@index([status])
+}
+
+/// Mode luring: kunci idempoten tiap draf yang sudah diterima server (agar sinkron ulang tidak menggandakan data).
+model DrafLuringDiterima {
+  kunci        String   @id
+  penggunaId   String
+  jenis        String /// KRONOLOGIS | BAP
+  objekId      String
+  diterimaPada DateTime @default(now())
+}
+
+// ───────────── Integrasi eksternal (fase 15) ─────────────
+
+enum StatusPesanIntegrasi {
+  MENUNGGU /// keluar: antre / dicoba ulang
+  TERKIRIM /// keluar: diterima instansi
+  GAGAL
+  DITERIMA /// masuk: tanda tangan sah, menunggu diterapkan petugas
+  DITERAPKAN
+  DIABAIKAN
+}
+
+/// Log pertukaran data dengan instansi luar (PRD: "semuanya lewat API ... dan log pertukaran data").
+model PesanIntegrasi {
+  id               String               @id @default(cuid())
+  instansi         String
+  arah             String /// KELUAR | MASUK
+  jenis            String
+  mode             String /// SIMULASI | HTTP
+  perkaraId        String?
+  perkara          Perkara?             @relation(fields: [perkaraId], references: [id], onDelete: SetNull)
+  objekId          String?
+  ringkasan        Json /// isi yang dicatat (tanpa data sensitif seperti NIK)
+  status           StatusPesanIntegrasi
+  referensiLuar    String?
+  balasan          Json?
+  percobaan        Int                  @default(0)
+  galat            String?
+  terkaitId        String? /// pesan keluar yang dibalas
+  olehId           String?
+  diterapkanOlehId String?
+  dibuatPada       DateTime             @default(now())
+  diubahPada       DateTime             @updatedAt
+
+  @@index([instansi, status])
+  @@index([perkaraId])
+}

@@ -1,0 +1,23 @@
+[
+  { "kode": "TIPIDSIBER", "nama": "Tindak Pidana Siber", "lingkupPerkara": "Akses ilegal, penipuan daring, pencemaran nama baik daring, judi daring",
+    "dasarHukumKhusus": ["UU ITE (UU 11/2008 jo. UU 1/2024)"], "ahliDefault": ["Forensik digital", "ITE", "Bahasa"],
+    "templateKhusus": ["Bukti elektronik: hash, log, akuisisi perangkat"], "checklistTambahan": ["Nilai hash setiap bukti elektronik", "Berita acara akuisisi perangkat"], "tenggatRtlsHari": 14 },
+  { "kode": "TIPIDKOR", "nama": "Tindak Pidana Korupsi", "lingkupPerkara": "Korupsi, suap, gratifikasi",
+    "dasarHukumKhusus": ["UU Tipikor (UU 31/1999 jo. UU 20/2001)", "Pasal korupsi di KUHP baru"], "ahliDefault": ["Auditor / akuntan forensik (BPK, BPKP)", "Hukum administrasi negara"],
+    "templateKhusus": ["Perhitungan kerugian negara", "Koordinasi dengan KPK dan Kejaksaan"], "checklistTambahan": ["Laporan hasil perhitungan kerugian negara"], "tenggatRtlsHari": 21 },
+  { "kode": "TIPIDUM", "nama": "Tindak Pidana Umum", "lingkupPerkara": "Pembunuhan, penganiayaan, pencurian, penipuan konvensional",
+    "dasarHukumKhusus": [], "ahliDefault": ["Kedokteran forensik", "Laboratorium forensik"],
+    "templateKhusus": ["Visum", "Olah TKP"], "checklistTambahan": ["Visum et repertum (bila ada korban luka/meninggal)", "Berita acara olah TKP"], "tenggatRtlsHari": 14 },
+  { "kode": "TIPIDEKSUS", "nama": "Tindak Pidana Ekonomi Khusus", "lingkupPerkara": "Perbankan, pasar modal, TPPU, perlindungan konsumen",
+    "dasarHukumKhusus": ["UU TPPU (UU 8/2010)", "UU Perbankan", "UU P2SK"], "ahliDefault": ["Akuntan forensik", "Perbankan", "PPATK"],
+    "templateKhusus": ["Penelusuran aset", "Pemblokiran rekening"], "checklistTambahan": ["Surat pemblokiran rekening"], "tenggatRtlsHari": 21 },
+  { "kode": "TIPIDNARKOBA", "nama": "Tindak Pidana Narkoba", "lingkupPerkara": "Narkotika, psikotropika",
+    "dasarHukumKhusus": ["UU Narkotika (UU 35/2009)"], "ahliDefault": ["Labfor kimia", "Dokter / psikiater"],
+    "templateKhusus": ["Uji laboratorium", "Asesmen terpadu"], "checklistTambahan": ["Berita acara uji laboratorium"], "tenggatRtlsHari": 10 },
+  { "kode": "TIPIDTER", "nama": "Tindak Pidana Tertentu", "lingkupPerkara": "Lingkungan, kehutanan, pertambangan, perikanan",
+    "dasarHukumKhusus": ["UU PPLH (UU 32/2009)", "UU Minerba", "UU Kehutanan"], "ahliDefault": ["Ahli lingkungan", "Kehutanan", "Pertambangan"],
+    "templateKhusus": ["Pengambilan sampel", "Pengukuran lokasi"], "checklistTambahan": ["Berita acara pengambilan sampel"], "tenggatRtlsHari": 21 },
+  { "kode": "PPA_PPO", "nama": "Tindak Pidana PPA-PPO", "lingkupPerkara": "Kekerasan seksual, perdagangan orang, perkara anak",
+    "dasarHukumKhusus": ["UU TPKS (UU 12/2022)", "UU PTPPO (UU 21/2007)", "UU SPPA (UU 11/2012)"], "ahliDefault": ["Psikolog", "Psikiater", "Dokter forensik"],
+    "templateKhusus": ["Pendampingan korban", "Perlindungan identitas", "Batas waktu SPPA"], "checklistTambahan": ["Bukti pendampingan korban", "Penelitian kemasyarakatan Bapas (perkara anak)"], "tenggatRtlsHari": 7 }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "kode": "BARESKRIM",
+    "nama": "Bareskrim Polri",
+    "tingkat": "KESATUAN"
+  },
+  {
+    "kode": "BARESKRIM.SIBER",
+    "nama": "Dit Tipidsiber",
+    "tingkat": "DIREKTORAT",
+    "jenis": "TIPIDSIBER"
+  },
+  {
+    "kode": "BARESKRIM.SIBER.S1",
+    "nama": "Subdit I",
+    "tingkat": "SUBDIT"
+  },
+  {
+    "kode": "BARESKRIM.SIBER.S1.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "BARESKRIM.SIBER.S1.U2",
+    "nama": "Unit 2",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "BARESKRIM.SIBER.S2",
+    "nama": "Subdit II",
+    "tingkat": "SUBDIT"
+  },
+  {
+    "kode": "BARESKRIM.SIBER.S2.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "BARESKRIM.KOR",
+    "nama": "Dit Tipidkor",
+    "tingkat": "DIREKTORAT",
+    "jenis": "TIPIDKOR"
+  },
+  {
+    "kode": "BARESKRIM.KOR.S1",
+    "nama": "Subdit I",
+    "tingkat": "SUBDIT"
+  },
+  {
+    "kode": "BARESKRIM.KOR.S1.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "BARESKRIM.UM",
+    "nama": "Dit Tipidum",
+    "tingkat": "DIREKTORAT",
+    "jenis": "TIPIDUM"
+  },
+  {
+    "kode": "BARESKRIM.UM.S1",
+    "nama": "Subdit I",
+    "tingkat": "SUBDIT"
+  },
+  {
+    "kode": "BARESKRIM.UM.S1.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "PMJ",
+    "nama": "Polda Metro Jaya",
+    "tingkat": "KESATUAN"
+  },
+  {
+    "kode": "PMJ.KRIMSUS",
+    "nama": "Ditreskrimsus",
+    "tingkat": "DIREKTORAT"
+  },
+  {
+    "kode": "PMJ.KRIMSUS.SIBER",
+    "nama": "Subdit Siber",
+    "tingkat": "SUBDIT",
+    "jenis": "TIPIDSIBER"
+  },
+  {
+    "kode": "PMJ.KRIMSUS.SIBER.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "PMJ.KRIMSUS.TIPIKOR",
+    "nama": "Subdit Tipikor",
+    "tingkat": "SUBDIT",
+    "jenis": "TIPIDKOR"
+  },
+  {
+    "kode": "PMJ.KRIMSUS.TIPIKOR.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "BARESKRIM.PPA",
+    "nama": "Dit Tipid PPA-PPO",
+    "tingkat": "DIREKTORAT",
+    "jenis": "PPA_PPO"
+  },
+  {
+    "kode": "BARESKRIM.PPA.S1",
+    "nama": "Subdit I",
+    "tingkat": "SUBDIT"
+  },
+  {
+    "kode": "BARESKRIM.PPA.S1.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "BARESKRIM.EKSUS",
+    "nama": "Dit Tipideksus",
+    "tingkat": "DIREKTORAT",
+    "jenis": "TIPIDEKSUS"
+  },
+  {
+    "kode": "BARESKRIM.EKSUS.S1",
+    "nama": "Subdit I",
+    "tingkat": "SUBDIT"
+  },
+  {
+    "kode": "BARESKRIM.EKSUS.S1.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "BARESKRIM.NARKOBA",
+    "nama": "Dit Tipidnarkoba",
+    "tingkat": "DIREKTORAT",
+    "jenis": "TIPIDNARKOBA"
+  },
+  {
+    "kode": "BARESKRIM.NARKOBA.S1",
+    "nama": "Subdit I",
+    "tingkat": "SUBDIT"
+  },
+  {
+    "kode": "BARESKRIM.NARKOBA.S1.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "PMJ.KRIMUM",
+    "nama": "Ditreskrimum",
+    "tingkat": "DIREKTORAT"
+  },
+  {
+    "kode": "PMJ.KRIMUM.JATANRAS",
+    "nama": "Subdit Jatanras",
+    "tingkat": "SUBDIT",
+    "jenis": "TIPIDUM"
+  },
+  {
+    "kode": "PMJ.KRIMUM.JATANRAS.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  },
+  {
+    "kode": "PMJ.KRIMUM.RENAKTA",
+    "nama": "Subdit Renakta",
+    "tingkat": "SUBDIT",
+    "jenis": "PPA_PPO"
+  },
+  {
+    "kode": "PMJ.KRIMUM.RENAKTA.U1",
+    "nama": "Unit 1",
+    "tingkat": "UNIT"
+  }
+]

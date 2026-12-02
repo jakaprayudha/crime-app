@@ -1,0 +1,591 @@
+[
+ {
+  "uu": "KUHP_LAMA",
+  "nomor": "338",
+  "judul": "Pembunuhan",
+  "rumusan": "Barang siapa dengan sengaja merampas nyawa orang lain, diancam karena pembunuhan dengan pidana penjara paling lama lima belas tahun.",
+  "unsur": [
+   "Barang siapa",
+   "Dengan sengaja",
+   "Merampas nyawa orang lain"
+  ],
+  "penjaraMaksBulan": 180,
+  "ahliSaran": [
+   "Kedokteran forensik"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_LAMA",
+  "nomor": "340",
+  "judul": "Pembunuhan berencana",
+  "rumusan": "Barang siapa dengan sengaja dan dengan rencana terlebih dahulu merampas nyawa orang lain ...",
+  "unsur": [
+   "Barang siapa",
+   "Dengan sengaja",
+   "Dengan rencana terlebih dahulu",
+   "Merampas nyawa orang lain"
+  ],
+  "pidanaMati": true,
+  "seumurHidup": true,
+  "penjaraMaksBulan": 240,
+  "ahliSaran": [
+   "Kedokteran forensik"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_LAMA",
+  "nomor": "351 ayat (1)",
+  "judul": "Penganiayaan",
+  "rumusan": "Penganiayaan diancam dengan pidana penjara paling lama dua tahun delapan bulan atau pidana denda paling banyak empat ribu lima ratus rupiah.",
+  "unsur": [
+   "Barang siapa",
+   "Melakukan penganiayaan"
+  ],
+  "penjaraMaksBulan": 32,
+  "dendaMaksRupiah": 4500000,
+  "catatanAncaman": "Denda Rp4.500 disesuaikan Perma 2/2012 (×1.000)",
+  "ahliSaran": [
+   "Kedokteran forensik"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_LAMA",
+  "nomor": "362",
+  "judul": "Pencurian",
+  "rumusan": "Barang siapa mengambil barang sesuatu, yang seluruhnya atau sebagian kepunyaan orang lain, dengan maksud untuk dimiliki secara melawan hukum ...",
+  "unsur": [
+   "Barang siapa",
+   "Mengambil barang sesuatu",
+   "Yang seluruhnya atau sebagian kepunyaan orang lain",
+   "Dengan maksud untuk dimiliki secara melawan hukum"
+  ],
+  "penjaraMaksBulan": 60,
+  "dendaMaksRupiah": 900000,
+  "catatanAncaman": "Denda Rp900 disesuaikan Perma 2/2012",
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_LAMA",
+  "nomor": "363",
+  "judul": "Pencurian dengan pemberatan",
+  "rumusan": "Diancam dengan pidana penjara paling lama tujuh tahun: pencurian ternak; pencurian pada waktu kebakaran ...; pencurian di waktu malam ...; oleh dua orang atau lebih bersekutu; dengan merusak/memanjat/kunci palsu.",
+  "unsur": [
+   "Unsur pencurian (Pasal 362)",
+   "Keadaan pemberat (ayat 1 angka 1–5)"
+  ],
+  "penjaraMaksBulan": 84,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_LAMA",
+  "nomor": "368",
+  "judul": "Pemerasan",
+  "rumusan": "Barang siapa dengan maksud untuk menguntungkan diri sendiri atau orang lain secara melawan hukum, memaksa seorang dengan kekerasan atau ancaman kekerasan ...",
+  "unsur": [
+   "Barang siapa",
+   "Dengan maksud menguntungkan diri sendiri atau orang lain secara melawan hukum",
+   "Memaksa dengan kekerasan atau ancaman kekerasan",
+   "Untuk memberikan barang, membuat utang, atau menghapuskan piutang"
+  ],
+  "penjaraMaksBulan": 108,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_LAMA",
+  "nomor": "372",
+  "judul": "Penggelapan",
+  "rumusan": "Barang siapa dengan sengaja dan melawan hukum memiliki barang sesuatu yang seluruhnya atau sebagian adalah kepunyaan orang lain, tetapi yang ada dalam kekuasaannya bukan karena kejahatan ...",
+  "unsur": [
+   "Barang siapa",
+   "Dengan sengaja dan melawan hukum",
+   "Memiliki barang yang seluruhnya atau sebagian milik orang lain",
+   "Barang berada dalam kekuasaannya bukan karena kejahatan"
+  ],
+  "penjaraMaksBulan": 48,
+  "dendaMaksRupiah": 900000,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_LAMA",
+  "nomor": "378",
+  "judul": "Penipuan",
+  "rumusan": "Barang siapa dengan maksud untuk menguntungkan diri sendiri atau orang lain secara melawan hukum, dengan memakai nama palsu atau martabat palsu, dengan tipu muslihat, ataupun rangkaian kebohongan, menggerakkan orang lain untuk menyerahkan barang sesuatu kepadanya ...",
+  "unsur": [
+   "Barang siapa",
+   "Dengan maksud menguntungkan diri sendiri atau orang lain secara melawan hukum",
+   "Memakai nama palsu/martabat palsu, tipu muslihat, atau rangkaian kebohongan",
+   "Menggerakkan orang lain menyerahkan barang, memberi utang, atau menghapus piutang"
+  ],
+  "penjaraMaksBulan": 48,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_LAMA",
+  "nomor": "480",
+  "judul": "Penadahan",
+  "rumusan": "Diancam ... karena penadahan: barang siapa membeli, menyewa, menukar, menerima gadai, menerima hadiah ... sesuatu barang yang diketahui atau sepatutnya harus diduga diperoleh dari kejahatan.",
+  "unsur": [
+   "Barang siapa",
+   "Membeli, menyewa, menukar, menerima gadai, menerima hadiah, menjual, dsb.",
+   "Barang yang diketahui atau patut diduga diperoleh dari kejahatan"
+  ],
+  "penjaraMaksBulan": 48,
+  "dendaMaksRupiah": 900000,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "458 ayat (1)",
+  "judul": "Pembunuhan",
+  "rumusan": "Setiap Orang yang merampas nyawa orang lain, dipidana karena pembunuhan, dengan pidana penjara paling lama 15 (lima belas) tahun.",
+  "unsur": [
+   "Setiap Orang",
+   "Merampas nyawa orang lain"
+  ],
+  "penjaraMaksBulan": 180,
+  "ahliSaran": [
+   "Kedokteran forensik"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "459",
+  "judul": "Pembunuhan berencana",
+  "rumusan": "Setiap Orang yang dengan rencana lebih dahulu merampas nyawa orang lain, dipidana karena pembunuhan berencana, dengan pidana mati atau pidana penjara seumur hidup atau pidana penjara paling lama 20 (dua puluh) tahun.",
+  "unsur": [
+   "Setiap Orang",
+   "Dengan rencana lebih dahulu",
+   "Merampas nyawa orang lain"
+  ],
+  "pidanaMati": true,
+  "seumurHidup": true,
+  "penjaraMaksBulan": 240,
+  "ahliSaran": [
+   "Kedokteran forensik"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "466 ayat (1)",
+  "judul": "Penganiayaan",
+  "rumusan": "Setiap Orang yang melakukan penganiayaan, dipidana dengan pidana penjara paling lama 2 (dua) tahun 6 (enam) bulan atau pidana denda paling banyak kategori III.",
+  "unsur": [
+   "Setiap Orang",
+   "Melakukan penganiayaan"
+  ],
+  "penjaraMaksBulan": 30,
+  "kategoriDendaMaks": 3,
+  "ahliSaran": [
+   "Kedokteran forensik"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "476",
+  "judul": "Pencurian",
+  "rumusan": "Setiap Orang yang mengambil suatu Barang yang sebagian atau seluruhnya milik orang lain, dengan maksud untuk dimiliki secara melawan hukum, dipidana karena pencurian, dengan pidana penjara paling lama 5 (lima) tahun atau pidana denda paling banyak kategori V.",
+  "unsur": [
+   "Setiap Orang",
+   "Mengambil suatu Barang",
+   "Yang sebagian atau seluruhnya milik orang lain",
+   "Dengan maksud untuk dimiliki secara melawan hukum"
+  ],
+  "penjaraMaksBulan": 60,
+  "kategoriDendaMaks": 5,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "477 ayat (1)",
+  "judul": "Pencurian dengan pemberatan",
+  "rumusan": "Dipidana dengan pidana penjara paling lama 7 (tujuh) tahun atau pidana denda paling banyak kategori V, Setiap Orang yang melakukan pencurian dalam keadaan pemberat ...",
+  "unsur": [
+   "Unsur pencurian (Pasal 476)",
+   "Keadaan pemberat (huruf a–g)"
+  ],
+  "penjaraMaksBulan": 84,
+  "kategoriDendaMaks": 5,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "482 ayat (1)",
+  "judul": "Pemerasan",
+  "rumusan": "Setiap Orang yang dengan maksud menguntungkan diri sendiri atau orang lain secara melawan hukum, memaksa orang dengan Kekerasan atau Ancaman Kekerasan ... dipidana dengan pidana penjara paling lama 9 (sembilan) tahun.",
+  "unsur": [
+   "Setiap Orang",
+   "Dengan maksud menguntungkan diri sendiri atau orang lain secara melawan hukum",
+   "Memaksa dengan Kekerasan atau Ancaman Kekerasan",
+   "Untuk memberikan Barang, memberi utang, membuat pengakuan utang, atau menghapus piutang"
+  ],
+  "penjaraMaksBulan": 108,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "486",
+  "judul": "Penggelapan",
+  "rumusan": "Setiap Orang yang secara melawan hukum memiliki suatu Barang yang sebagian atau seluruhnya milik orang lain, yang ada dalam kekuasaannya bukan karena Tindak Pidana, dipidana karena penggelapan, dengan pidana penjara paling lama 4 (empat) tahun atau pidana denda paling banyak kategori IV.",
+  "unsur": [
+   "Setiap Orang",
+   "Secara melawan hukum",
+   "Memiliki Barang yang sebagian atau seluruhnya milik orang lain",
+   "Barang ada dalam kekuasaannya bukan karena Tindak Pidana"
+  ],
+  "penjaraMaksBulan": 48,
+  "kategoriDendaMaks": 4,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "492",
+  "judul": "Penipuan",
+  "rumusan": "Setiap Orang yang dengan maksud menguntungkan diri sendiri atau orang lain secara melawan hukum dengan memakai nama palsu atau kedudukan palsu, menggunakan tipu muslihat atau rangkaian kata bohong, menggerakkan orang supaya menyerahkan suatu Barang, memberi utang, membuat pengakuan utang, atau menghapus piutang, dipidana karena penipuan, dengan pidana penjara paling lama 4 (empat) tahun atau pidana denda paling banyak kategori V.",
+  "unsur": [
+   "Setiap Orang",
+   "Dengan maksud menguntungkan diri sendiri atau orang lain secara melawan hukum",
+   "Memakai nama palsu/kedudukan palsu, tipu muslihat, atau rangkaian kata bohong",
+   "Menggerakkan orang menyerahkan Barang, memberi utang, membuat pengakuan utang, atau menghapus piutang"
+  ],
+  "penjaraMaksBulan": 48,
+  "kategoriDendaMaks": 5,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "591",
+  "judul": "Penadahan",
+  "rumusan": "Dipidana karena penadahan dengan pidana penjara paling lama 4 (empat) tahun atau pidana denda paling banyak kategori V, Setiap Orang yang membeli, menawarkan, menyewa, menukarkan, menerima jaminan atau gadai ... suatu benda yang diketahui atau patut diduga berasal dari Tindak Pidana.",
+  "unsur": [
+   "Setiap Orang",
+   "Membeli, menawarkan, menyewa, menukarkan, menerima gadai, dsb.",
+   "Benda yang diketahui atau patut diduga berasal dari Tindak Pidana"
+  ],
+  "penjaraMaksBulan": 48,
+  "kategoriDendaMaks": 5,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "603",
+  "judul": "Korupsi (memperkaya diri merugikan keuangan negara)",
+  "rumusan": "Setiap Orang yang secara melawan hukum melakukan perbuatan memperkaya diri sendiri, orang lain, atau Korporasi yang merugikan keuangan negara atau perekonomian negara ...",
+  "unsur": [
+   "Setiap Orang",
+   "Secara melawan hukum",
+   "Memperkaya diri sendiri, orang lain, atau Korporasi",
+   "Merugikan keuangan negara atau perekonomian negara"
+  ],
+  "seumurHidup": true,
+  "penjaraMinBulan": 24,
+  "penjaraMaksBulan": 240,
+  "kategoriDendaMin": 2,
+  "kategoriDendaMaks": 6,
+  "ahliSaran": [
+   "Auditor / akuntan forensik (BPK, BPKP)"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "KUHP_BARU",
+  "nomor": "604",
+  "judul": "Korupsi (penyalahgunaan kewenangan)",
+  "rumusan": "Setiap Orang yang dengan tujuan menguntungkan diri sendiri, orang lain, atau Korporasi menyalahgunakan kewenangan, kesempatan, atau sarana yang ada padanya karena jabatan atau kedudukan yang merugikan keuangan negara ...",
+  "unsur": [
+   "Setiap Orang",
+   "Dengan tujuan menguntungkan diri sendiri, orang lain, atau Korporasi",
+   "Menyalahgunakan kewenangan, kesempatan, atau sarana karena jabatan/kedudukan",
+   "Merugikan keuangan negara atau perekonomian negara"
+  ],
+  "seumurHidup": true,
+  "penjaraMinBulan": 24,
+  "penjaraMaksBulan": 240,
+  "kategoriDendaMin": 2,
+  "kategoriDendaMaks": 6,
+  "ahliSaran": [
+   "Auditor / akuntan forensik (BPK, BPKP)",
+   "Hukum administrasi negara"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_ITE",
+  "nomor": "28 ayat (1) jo. 45A ayat (1)",
+  "judul": "Berita bohong yang merugikan konsumen dalam transaksi elektronik",
+  "rumusan": "Setiap Orang dengan sengaja mendistribusikan dan/atau mentransmisikan Informasi Elektronik yang berisi pemberitahuan bohong atau informasi menyesatkan yang mengakibatkan kerugian materiel bagi konsumen dalam Transaksi Elektronik.",
+  "unsur": [
+   "Setiap Orang",
+   "Dengan sengaja",
+   "Mendistribusikan dan/atau mentransmisikan Informasi/Dokumen Elektronik",
+   "Berisi pemberitahuan bohong atau informasi menyesatkan",
+   "Mengakibatkan kerugian materiel bagi konsumen dalam Transaksi Elektronik"
+  ],
+  "penjaraMaksBulan": 72,
+  "dendaMaksRupiah": 1000000000,
+  "ahliSaran": [
+   "Forensik digital",
+   "ITE"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_ITE",
+  "nomor": "30 jo. 46",
+  "judul": "Akses ilegal",
+  "rumusan": "Setiap Orang dengan sengaja dan tanpa hak atau melawan hukum mengakses Komputer dan/atau Sistem Elektronik milik Orang lain dengan cara apa pun.",
+  "unsur": [
+   "Setiap Orang",
+   "Dengan sengaja dan tanpa hak atau melawan hukum",
+   "Mengakses Komputer dan/atau Sistem Elektronik milik Orang lain"
+  ],
+  "penjaraMaksBulan": 72,
+  "dendaMaksRupiah": 600000000,
+  "ahliSaran": [
+   "Forensik digital",
+   "ITE"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_ITE",
+  "nomor": "27A jo. 45 ayat (4)",
+  "judul": "Penyerangan kehormatan/nama baik melalui sistem elektronik",
+  "rumusan": "Setiap Orang dengan sengaja menyerang kehormatan atau nama baik orang lain dengan cara menuduhkan suatu hal, dengan maksud supaya hal tersebut diketahui umum dalam bentuk Informasi Elektronik ...",
+  "unsur": [
+   "Setiap Orang",
+   "Dengan sengaja",
+   "Menyerang kehormatan atau nama baik orang lain dengan menuduhkan suatu hal",
+   "Dengan maksud diketahui umum",
+   "Dilakukan melalui Sistem Elektronik"
+  ],
+  "penjaraMaksBulan": 24,
+  "dendaMaksRupiah": 400000000,
+  "ahliSaran": [
+   "Bahasa",
+   "ITE"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_ITE",
+  "nomor": "27 ayat (2) jo. 45 ayat (3)",
+  "judul": "Perjudian daring",
+  "rumusan": "Setiap Orang dengan sengaja dan tanpa hak menyiarkan, mempertunjukkan, mendistribusikan, mentransmisikan, dan/atau membuat dapat diaksesnya Informasi Elektronik yang memiliki muatan perjudian.",
+  "unsur": [
+   "Setiap Orang",
+   "Dengan sengaja dan tanpa hak",
+   "Menyiarkan, mendistribusikan, mentransmisikan, atau membuat dapat diakses",
+   "Informasi Elektronik bermuatan perjudian"
+  ],
+  "penjaraMaksBulan": 120,
+  "dendaMaksRupiah": 10000000000,
+  "ahliSaran": [
+   "Forensik digital"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_TIPIKOR",
+  "nomor": "2 ayat (1)",
+  "judul": "Korupsi (memperkaya diri merugikan keuangan negara)",
+  "rumusan": "Setiap orang yang secara melawan hukum melakukan perbuatan memperkaya diri sendiri atau orang lain atau suatu korporasi yang dapat merugikan keuangan negara atau perekonomian negara ...",
+  "unsur": [
+   "Setiap orang",
+   "Secara melawan hukum",
+   "Memperkaya diri sendiri, orang lain, atau korporasi",
+   "Dapat merugikan keuangan negara atau perekonomian negara"
+  ],
+  "seumurHidup": true,
+  "penjaraMinBulan": 48,
+  "penjaraMaksBulan": 240,
+  "dendaMinRupiah": 200000000,
+  "dendaMaksRupiah": 1000000000,
+  "ahliSaran": [
+   "Auditor / akuntan forensik (BPK, BPKP)"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_TIPIKOR",
+  "nomor": "3",
+  "judul": "Korupsi (penyalahgunaan kewenangan)",
+  "rumusan": "Setiap orang yang dengan tujuan menguntungkan diri sendiri atau orang lain atau suatu korporasi, menyalahgunakan kewenangan, kesempatan atau sarana yang ada padanya karena jabatan atau kedudukan ...",
+  "unsur": [
+   "Setiap orang",
+   "Dengan tujuan menguntungkan diri sendiri, orang lain, atau korporasi",
+   "Menyalahgunakan kewenangan, kesempatan, atau sarana karena jabatan/kedudukan",
+   "Dapat merugikan keuangan negara atau perekonomian negara"
+  ],
+  "seumurHidup": true,
+  "penjaraMinBulan": 12,
+  "penjaraMaksBulan": 240,
+  "dendaMinRupiah": 50000000,
+  "dendaMaksRupiah": 1000000000,
+  "ahliSaran": [
+   "Auditor / akuntan forensik (BPK, BPKP)",
+   "Hukum administrasi negara"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_TIPIKOR",
+  "nomor": "5 ayat (1)",
+  "judul": "Suap kepada penyelenggara negara",
+  "rumusan": "Memberi atau menjanjikan sesuatu kepada pegawai negeri atau penyelenggara negara dengan maksud supaya berbuat atau tidak berbuat sesuatu dalam jabatannya ...",
+  "unsur": [
+   "Setiap orang",
+   "Memberi atau menjanjikan sesuatu",
+   "Kepada pegawai negeri atau penyelenggara negara",
+   "Dengan maksud supaya berbuat/tidak berbuat sesuatu dalam jabatannya yang bertentangan dengan kewajibannya"
+  ],
+  "penjaraMinBulan": 12,
+  "penjaraMaksBulan": 60,
+  "dendaMinRupiah": 50000000,
+  "dendaMaksRupiah": 250000000,
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_TPPU",
+  "nomor": "3",
+  "judul": "Pencucian uang aktif",
+  "rumusan": "Setiap Orang yang menempatkan, mentransfer, mengalihkan, membelanjakan, membayarkan ... Harta Kekayaan yang diketahuinya atau patut diduganya merupakan hasil tindak pidana dengan tujuan menyembunyikan atau menyamarkan asal usul Harta Kekayaan.",
+  "unsur": [
+   "Setiap Orang",
+   "Menempatkan, mentransfer, mengalihkan, membelanjakan, dsb.",
+   "Harta Kekayaan yang diketahui/patut diduga hasil tindak pidana",
+   "Dengan tujuan menyembunyikan atau menyamarkan asal usul"
+  ],
+  "penjaraMaksBulan": 240,
+  "dendaMaksRupiah": 10000000000,
+  "ahliSaran": [
+   "Akuntan forensik",
+   "PPATK"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_NARKOTIKA",
+  "nomor": "112 ayat (1)",
+  "judul": "Memiliki/menguasai narkotika golongan I bukan tanaman",
+  "rumusan": "Setiap orang yang tanpa hak atau melawan hukum memiliki, menyimpan, menguasai, atau menyediakan Narkotika Golongan I bukan tanaman ...",
+  "unsur": [
+   "Setiap orang",
+   "Tanpa hak atau melawan hukum",
+   "Memiliki, menyimpan, menguasai, atau menyediakan",
+   "Narkotika Golongan I bukan tanaman"
+  ],
+  "penjaraMinBulan": 48,
+  "penjaraMaksBulan": 144,
+  "dendaMinRupiah": 800000000,
+  "dendaMaksRupiah": 8000000000,
+  "ahliSaran": [
+   "Labfor kimia"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_NARKOTIKA",
+  "nomor": "114 ayat (1)",
+  "judul": "Peredaran narkotika golongan I",
+  "rumusan": "Setiap orang yang tanpa hak atau melawan hukum menawarkan untuk dijual, menjual, membeli, menerima, menjadi perantara dalam jual beli, menukar, atau menyerahkan Narkotika Golongan I ...",
+  "unsur": [
+   "Setiap orang",
+   "Tanpa hak atau melawan hukum",
+   "Menawarkan untuk dijual, menjual, membeli, menjadi perantara, menukar, atau menyerahkan",
+   "Narkotika Golongan I"
+  ],
+  "pidanaMati": false,
+  "seumurHidup": true,
+  "penjaraMinBulan": 60,
+  "penjaraMaksBulan": 240,
+  "dendaMinRupiah": 1000000000,
+  "dendaMaksRupiah": 10000000000,
+  "ahliSaran": [
+   "Labfor kimia"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_TPKS",
+  "nomor": "6 huruf b",
+  "judul": "Pelecehan seksual fisik",
+  "rumusan": "Setiap Orang yang melakukan perbuatan seksual secara fisik yang ditujukan terhadap tubuh, keinginan seksual, dan/atau organ reproduksi dengan maksud menempatkan seseorang di bawah kekuasaannya secara melawan hukum ...",
+  "unsur": [
+   "Setiap Orang",
+   "Melakukan perbuatan seksual secara fisik terhadap tubuh, keinginan seksual, dan/atau organ reproduksi",
+   "Dengan maksud menempatkan seseorang di bawah kekuasaannya secara melawan hukum"
+  ],
+  "penjaraMaksBulan": 144,
+  "dendaMaksRupiah": 300000000,
+  "ahliSaran": [
+   "Psikolog",
+   "Dokter forensik"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_PA",
+  "nomor": "76E jo. 82 ayat (1)",
+  "judul": "Pencabulan terhadap anak",
+  "rumusan": "Setiap Orang dilarang melakukan Kekerasan atau ancaman Kekerasan, memaksa, melakukan tipu muslihat, melakukan serangkaian kebohongan, atau membujuk Anak untuk melakukan atau membiarkan dilakukan perbuatan cabul.",
+  "unsur": [
+   "Setiap Orang",
+   "Melakukan kekerasan/ancaman kekerasan, memaksa, tipu muslihat, kebohongan, atau membujuk",
+   "Terhadap Anak",
+   "Untuk melakukan atau membiarkan dilakukan perbuatan cabul"
+  ],
+  "penjaraMinBulan": 60,
+  "penjaraMaksBulan": 180,
+  "dendaMaksRupiah": 5000000000,
+  "ahliSaran": [
+   "Psikolog",
+   "Dokter forensik"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_PTPPO",
+  "nomor": "2 ayat (1)",
+  "judul": "Perdagangan orang",
+  "rumusan": "Setiap orang yang melakukan perekrutan, pengangkutan, penampungan, pengiriman, pemindahan, atau penerimaan seseorang dengan ancaman kekerasan ... untuk tujuan mengeksploitasi orang tersebut ...",
+  "unsur": [
+   "Setiap orang",
+   "Melakukan perekrutan, pengangkutan, penampungan, pengiriman, pemindahan, atau penerimaan seseorang",
+   "Dengan ancaman kekerasan, penggunaan kekerasan, penculikan, penipuan, penyalahgunaan kekuasaan, dsb.",
+   "Untuk tujuan eksploitasi"
+  ],
+  "penjaraMinBulan": 36,
+  "penjaraMaksBulan": 180,
+  "dendaMinRupiah": 120000000,
+  "dendaMaksRupiah": 600000000,
+  "ahliSaran": [
+   "Psikolog"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ },
+ {
+  "uu": "UU_PPLH",
+  "nomor": "98 ayat (1)",
+  "judul": "Pencemaran lingkungan melampaui baku mutu",
+  "rumusan": "Setiap orang yang dengan sengaja melakukan perbuatan yang mengakibatkan dilampauinya baku mutu udara ambien, baku mutu air, baku mutu air laut, atau kriteria baku kerusakan lingkungan hidup ...",
+  "unsur": [
+   "Setiap orang",
+   "Dengan sengaja",
+   "Melakukan perbuatan yang mengakibatkan dilampauinya baku mutu atau kriteria baku kerusakan lingkungan hidup"
+  ],
+  "penjaraMinBulan": 36,
+  "penjaraMaksBulan": 120,
+  "dendaMinRupiah": 3000000000,
+  "dendaMaksRupiah": 10000000000,
+  "ahliSaran": [
+   "Ahli lingkungan"
+  ],
+  "catatan": "Data contoh dari PRD — wajib diverifikasi tim hukum sebelum dipakai produksi."
+ }
+]
