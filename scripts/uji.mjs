@@ -40,7 +40,8 @@ for (const f of readdirSync(path.join(akar, "tests")).filter((f) => f.endsWith("
 if (process.argv.includes("--http")) {
   // Build produksi menonaktifkan integrasi secara bawaan; uji memakai mode SIMULASI untuk semua instansi
   const simulasi = Object.fromEntries(["INTERNAL", "DUKCAPIL", "BSRE", "LABFOR", "PPATK", "KEJAKSAAN", "PENGADILAN", "LPSK", "BAPAS"].map((i) => [`INTEGRASI_${i}_MODE`, "SIMULASI"]));
-  const envHttp = { ...envUji, ...simulasi, NODE_ENV: "production", NEXT_DIST_DIR: ".next-uji" };
+  // Screening BAP: lapis AI dalam mode SIMULASI (tidak ada pemanggilan Claude API sungguhan saat uji)
+  const envHttp = { ...envUji, ...simulasi, AI_SCREENING_MODE: "SIMULASI", NODE_ENV: "production", NEXT_DIST_DIR: ".next-uji" };
   console.log("\n▶ Build produksi uji (.next-uji)");
   execFileSync("npx", ["next", "build"], { cwd: akar, env: envHttp, stdio: "ignore" });
   const server = spawn("npx", ["next", "start", "-p", "3100"], { cwd: akar, env: envHttp, stdio: "ignore", detached: true });

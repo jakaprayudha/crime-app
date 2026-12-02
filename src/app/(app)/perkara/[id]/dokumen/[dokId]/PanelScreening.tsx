@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, FileSearch, Goal, ListChecks, ScanText, Sparkles, UserCheck } from "lucide-react";
+import { ArrowRight, Bot, FileSearch, Goal, ListChecks, MessageCircleQuestion, ScanText, ShieldAlert, Sparkles, UserCheck } from "lucide-react";
 import type { ringkasanScreening, Kutipan } from "@/lib/otomasi/screening";
 import { fmtTanggal } from "@/lib/hukum/tanggal";
 import { namaTampil } from "@/lib/perkara/tampil";
@@ -78,8 +78,10 @@ export function PanelScreening({ r, ubah, statusOcr, tempus }: { r: Ringkasan; u
   }
 
   const { scr, goal, butir } = r;
-  const saran = butir.filter((b) => b.status === "SARAN" && b.tingkat !== "RENDAH");
-  const lemah = butir.filter((b) => b.status === "SARAN" && b.tingkat === "RENDAH");
+  const saran = butir.filter((b) => b.status === "SARAN" && b.arah === "MENDUKUNG" && b.tingkat !== "RENDAH");
+  const lemah = butir.filter((b) => b.status === "SARAN" && b.arah === "MENDUKUNG" && b.tingkat === "RENDAH");
+  const bantah = butir.filter((b) => b.status === "SARAN" && b.arah === "MEMBANTAH");
+  const sumberAi = scr.statusAi === "SELESAI";
   const putus = butir.filter((b) => b.status !== "SARAN");
   const persen = (n: number) => (goal.total ? Math.round((n / goal.total) * 100) : 0);
   const jenisBeda = scr.jenisTerdeteksi && scr.jenisTerdeteksi !== dok.jenisKode;
@@ -87,7 +89,7 @@ export function PanelScreening({ r, ubah, statusOcr, tempus }: { r: Ringkasan; u
 
   return (
     <Bingkai
-      ket={<>Dari teks OCR v{scr.versi.versi} · {waktu(scr.dibuatPada)} · wajib dikonfirmasi penyidik</>}
+      ket={<>Dari teks OCR v{scr.versi.versi} · {waktu(scr.dibuatPada)} · {sumberAi ? (scr.modeAi === "SIMULASI" ? "AI mode simulasi" : `dianalisis ${scr.modelAi ?? "Claude"}${scr.disamarkan ? ", data pribadi disamarkan" : ""}`) : "kamus indikator"} · wajib dikonfirmasi penyidik</>}
       aksi={ubah && (
         <FormAksi aksi={screeningUlangAksi} tombol="Screening ulang" varian="sekunder" className="flex items-center gap-2">
           <Tersembunyi perkaraId={perkaraId} dokumenId={dokumenId} />
@@ -95,6 +97,22 @@ export function PanelScreening({ r, ubah, statusOcr, tempus }: { r: Ringkasan; u
       )}
     >
       {r.usang && <Peringatan>Hasil ini dari versi lama dokumen. Jalankan screening ulang untuk versi terbaru.</Peringatan>}
+      {scr.statusAi === "PROSES" && (
+        <div className="flex items-center gap-2.5 rounded-xl bg-brand-50 px-3.5 py-2.5 text-sm text-brand-900 ring-1 ring-inset ring-brand-200/80" data-ai="proses">
+          <MuatUlang />
+          <Bot aria-hidden className="h-4 w-4 shrink-0 animate-pulse" />
+          <span>AI (Claude) sedang menganalisis BAP{scr.disamarkan ? " — data pribadi disamarkan sebelum dikirim" : ""}. Sementara ini ditampilkan hasil kamus indikator; panel diperbarui otomatis.</span>
+        </div>
+      )}
+      {scr.statusAi === "GAGAL" && <Peringatan warna="merah">Analisis AI gagal: {scr.catatanAi}. Ditampilkan hasil kamus indikator.{ubah && " Coba “Screening ulang” beberapa saat lagi."}</Peringatan>}
+      {scr.modeAi === "AKTIF" && scr.disamarkan === false && <Peringatan warna="merah">Penyamaran data pribadi NONAKTIF (AI_PENYAMARAN=false): teks BAP dikirim apa adanya ke layanan AI.</Peringatan>}
+      {scr.modeAi === "SIMULASI" && <Peringatan warna="biru">Mode simulasi AI: tidak ada data yang dikirim ke luar; hasil meniru format analisis AI. Atur <code>AI_SCREENING_MODE=AKTIF</code> untuk analisis Claude sungguhan.</Peringatan>}
+      {sumberAi && scr.ringkasanAi && (
+        <div className="flex gap-3 rounded-xl bg-slate-50 p-3.5" data-ai="ringkasan">
+          <Bot aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
+          <div className="text-sm"><p className="text-xs font-medium text-slate-500">Ringkasan keterangan (AI)</p><p className="mt-0.5 text-slate-700">{scr.ringkasanAi}</p></div>
+        </div>
+      )}
 
       {/* Identitas BAP */}
       <div className="grid gap-3 sm:grid-cols-2">
@@ -166,10 +184,12 @@ export function PanelScreening({ r, ubah, statusOcr, tempus }: { r: Ringkasan; u
                   <p className="font-medium">{b.unsurTeks}</p>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
+                  {b.sumber !== "KAMUS" && <Lencana warna="biru">{b.sumber === "AI" ? "AI" : "simulasi"}</Lencana>}
                   <Lencana warna={WARNA_TINGKAT[b.tingkat as keyof typeof WARNA_TINGKAT]}>{LABEL_TINGKAT[b.tingkat as keyof typeof LABEL_TINGKAT]}</Lencana>
                   <Lencana warna={b.jadiTerbukti ? "hijau" : "abu"}>alat bukti {b.sebelum} → {b.sesudah}{b.jadiTerbukti ? " · jadi terbukti" : b.sebelum >= 2 ? " · sudah terbukti" : ""}</Lencana>
                 </div>
               </div>
+              {b.alasan && <p className="mt-2 text-sm text-slate-600"><span className="font-medium text-slate-700">Alasan: </span>{b.alasan}</p>}
               <div className="mt-3 space-y-2">
                 {b.kutipan.map((k, i) => (
                   <blockquote key={i} className="border-l-2 border-brand-300 pl-3 text-sm text-slate-700">
@@ -190,6 +210,28 @@ export function PanelScreening({ r, ubah, statusOcr, tempus }: { r: Ringkasan; u
             </li>
           ))}
         </ul>
+
+        {bantah.length > 0 && (
+          <div className="space-y-2 rounded-xl bg-red-50/60 p-4 ring-1 ring-inset ring-red-200/80" data-bantah>
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-red-800"><ShieldAlert aria-hidden className="h-4 w-4" />Keterangan yang membantah unsur ({bantah.length})</h3>
+            <p className="text-xs text-red-800/80">Perlu diklarifikasi atau dibandingkan dengan alat bukti lain. Tidak bisa ditautkan sebagai alat bukti pendukung.</p>
+            <ul className="space-y-3">
+              {bantah.map((b) => (
+                <li key={b.id} className="text-sm">
+                  <p className="font-medium">{b.unsurTeks} <span className="text-xs font-normal text-slate-500">· {b.pasal}</span></p>
+                  {b.alasan && <p className="text-slate-700">{b.alasan}</p>}
+                  {b.kutipan.map((k, i) => <blockquote key={i} className="mt-1 border-l-2 border-red-300 pl-3 text-slate-700">“{k.teks}”{k.halaman && <span className="ml-1.5 text-xs text-slate-400">hlm {k.halaman}</span>}</blockquote>)}
+                  {ubah && (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <Link href={`/perkara/${perkaraId}/rtls?unsur=${b.unsurId}`} className="tombol tombol-sekunder px-3 py-1.5 text-sm">Buat tindakan klarifikasi</Link>
+                      <FormAksi aksi={tolakSaranAksi} tombol="Tandai sudah ditinjau" varian="sekunder" className="flex items-center gap-2"><Tersembunyi perkaraId={perkaraId} dokumenId={dokumenId} saranId={b.id} /></FormAksi>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {lemah.length > 0 && (
           <details className="rounded-xl bg-slate-50 px-4 py-3 text-sm">
@@ -219,7 +261,14 @@ export function PanelScreening({ r, ubah, statusOcr, tempus }: { r: Ringkasan; u
           <ul className="divide-y divide-slate-100 rounded-xl ring-1 ring-slate-200">
             {r.kurang.map((u) => (
               <li key={u.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-sm">
-                <span className="min-w-0"><span className="font-medium">{u.teks}</span> <span className="text-xs text-slate-500">· {u.pasal}</span></span>
+                <span className="min-w-0">
+                  <span className="font-medium">{u.teks}</span> <span className="text-xs text-slate-500">· {u.pasal}</span>
+                  {u.pertanyaan.length > 0 && (
+                    <span className="mt-1.5 block space-y-1">
+                      {u.pertanyaan.map((q, i) => <span key={i} className="flex gap-1.5 text-xs text-slate-600"><MessageCircleQuestion aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />{q}</span>)}
+                    </span>
+                  )}
+                </span>
                 <span className="flex items-center gap-2">
                   <Lencana warna="merah">perlu {u.kurang} alat bukti lagi</Lencana>
                   {ubah && <Link href={`/perkara/${perkaraId}/rtls?unsur=${u.id}`} className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 hover:text-brand-900">Buat tindakan RTLS <ArrowRight aria-hidden className="h-3 w-3" /></Link>}

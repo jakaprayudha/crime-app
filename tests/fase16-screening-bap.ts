@@ -5,7 +5,9 @@
 import assert from "node:assert/strict";
 import { db } from "../src/lib/db";
 import { prosesOcrVersi, unggahDokumen, unggahVersiBaru } from "../src/lib/dokumen/layanan";
-import { analisisBap, cocokkanPihak, deteksiJenis, deteksiNama, ringkasanScreening, screeningUlang, terimaSaran, terimaSemua, tolakSaran } from "../src/lib/otomasi/screening";
+import { analisisAiVersi, analisisBap, cocokkanPihak, deteksiJenis, deteksiNama, ringkasanScreening, screeningUlang, terimaSaran, terimaSemua, tolakSaran } from "../src/lib/otomasi/screening";
+import { analisisAi, GalatAi, type HasilAiMentah, type PemanggilAi } from "../src/lib/otomasi/ai";
+import { pulihkan, samarkan } from "../src/lib/otomasi/samaran";
 import { hitungMatriks } from "../src/lib/berkas/matriks";
 
 let lulus = 0;
@@ -157,6 +159,129 @@ async function main() {
     await prosesOcrVersi(d.versiId);
     assert.equal(await db.screeningBap.count({ where: { dokumenId: d.dokumenId } }), 0);
     await tolak(() => screeningUlang(penyidik, d.dokumenId), /tidak dikenali sebagai BAP/);
+  });
+
+  // ───────────── Lapis AI (Claude API) — tanpa memanggil layanan sungguhan ─────────────
+
+  await uji("penyamaran: nama, NIK, telepon, email, rekening, alamat, TTL diganti token; nominal & tanggal kejadian tetap", async () => {
+    const teks = `Nama : Wahyu Hidayat\nTempat/tgl lahir : Bandung, 4 Mei 1985\nNIK : 3273010405850001\nAlamat : Jl. Merdeka No. 10, Bandung\nJawaban: Saya (Wahyu) dihubungi Rudi Hartono lewat 0812-3456-7890 / rudi.h@mail.com, lalu mentransfer Rp 750.000.000 ke rekening 1234567890 pada 2 Desember 2026.`;
+    const h = samarkan(teks, ["Rudi Hartono", "Wahyu Hidayat"]);
+    for (const rahasia of ["Wahyu", "Hidayat", "Rudi", "3273010405850001", "0812-3456-7890", "rudi.h@mail.com", "1234567890", "Merdeka", "1985"]) assert.ok(!h.teks.includes(rahasia), `bocor: ${rahasia}\n${h.teks}`);
+    for (const tetap of ["Rp 750.000.000", "2 Desember 2026", "mentransfer"]) assert.ok(h.teks.includes(tetap), `hilang: ${tetap}`);
+    assert.match(h.teks, /Saya \(\[PIHAK_\d+\]\)/, "nama panggilan ikut disamarkan dengan token yang sama");
+    const pulih = pulihkan(h.teks, h.peta);
+    for (const asli of ["Nama : Wahyu Hidayat", "NIK : 3273010405850001", "Rudi Hartono", "rekening 1234567890", "Saya (Wahyu Hidayat)"]) assert.ok(pulih.includes(asli), `tidak pulih: ${asli}\n${pulih}`);
+    const kata = samarkan("Jawaban: Saya dijanjikan keuntungan palsu oleh Budi.", ["Saksi NIK palsu", "Budi Santoso"]).teks;
+    assert.ok(kata.includes("keuntungan palsu") && !kata.includes("Budi"), `kata biasa dalam nama pihak tidak boleh ikut disamarkan: ${kata}`);
+  });
+
+  const unsurAi = UNSUR_101.map((u) => ({ ...u, pasal: "Pasal 28 ayat (1) UU ITE" }));
+  let promptTerkirim = "";
+  // Stub Claude: jawaban memakai token terperiksa yang benar-benar ada di prompt (nomor token bergantung daftar pihak)
+  const jawabanPalsu = (h: Partial<HasilAiMentah> = {}): PemanggilAi => async ({ pengguna }) => {
+    promptTerkirim = pengguna;
+    const tok = pengguna.match(/Nama : (\[PIHAK_\d+\])/)?.[1] ?? "[PIHAK_1]";
+    return JSON.parse(JSON.stringify(jawaban(h)).replaceAll("[PIHAK_1]", tok));
+  };
+  const jawaban = (h: Partial<HasilAiMentah>) => {
+    return {
+      model: "claude-opus-5-5", pemakaian: { masuk: 1200, keluar: 300, cacheBaca: 0 },
+      hasil: {
+        jenis_bap: "BAP_SAKSI",
+        ringkasan: "[PIHAK_1] mengaku tertipu investasi dan mentransfer Rp 750.000.000.",
+        unsur: [
+          { kode: "U5", penilaian: "MENDUKUNG", kekuatan: "KUAT", alasan: "[PIHAK_1] menerangkan kerugian akibat transaksi di aplikasi.", kutipan: ["Jawaban: Saya mentransfer Rp 750.000.000 melalui mobile banking ke rekening yang ditunjuk"] },
+          { kode: "U4", penilaian: "MENDUKUNG", kekuatan: "KUAT", alasan: "Ada janji keuntungan pasti yang ternyata fiktif.", kutipan: ["kutipan rekaan yang tidak ada di BAP sama sekali"] },
+          { kode: "U2", penilaian: "MEMBANTAH", kekuatan: "SEDANG", alasan: "Terperiksa menyatakan pelaku tidak sengaja.", kutipan: [] },
+          { kode: "U3", penilaian: "TIDAK_DIBAHAS", kekuatan: "LEMAH", alasan: "", kutipan: [] },
+          { kode: "U99", penilaian: "MENDUKUNG", kekuatan: "KUAT", alasan: "kode tidak dikenal", kutipan: [] },
+        ],
+        pertanyaan_lanjutan: [{ kode: "U3", pertanyaan: "Dari mana [PIHAK_1] menerima tautan aplikasi?" }],
+        ...h,
+      } as HasilAiMentah,
+    };
+  };
+
+  await uji("AI: prompt yang dikirim tersamar & dibungkus <bap>; kutipan diverifikasi, rekaan dibuang; halaman dihitung server", async () => {
+    const h = await analisisAi(BAP, unsurAi, ["Wahyu Hidayat", "Rudi Hartono"], { pemanggil: jawabanPalsu(), mode: "AKTIF" });
+    assert.ok(!/Wahyu|Hidayat|3273010405850001/.test(promptTerkirim), "data pribadi tidak boleh terkirim");
+    assert.match(promptTerkirim, /<bap>[\s\S]*\[PIHAK_1\][\s\S]*<\/bap>/);
+    assert.match(promptTerkirim, /U5\. Mengakibatkan kerugian materiel/);
+    const u = (id: string) => h.unsur.find((x) => x.unsurId === id);
+    assert.equal(u("u5")?.tingkat, "TINGGI");
+    assert.equal(u("u5")?.kutipan[0].halaman, 2, "halaman dari penanda OCR, bukan dari AI");
+    assert.equal(u("u4")?.tingkat, "RENDAH", "tanpa kutipan yang terbukti ada → diturunkan jadi indikasi lemah");
+    assert.equal(u("u4")?.kutipanDibuang, 1);
+    assert.equal(u("u2")?.arah, "MEMBANTAH");
+    assert.equal(u("u3"), undefined, "TIDAK_DIBAHAS tidak menjadi saran");
+    assert.equal(h.unsur.length, 3, "kode unsur tak dikenal diabaikan");
+    assert.match(h.ringkasan, /^Wahyu Hidayat mengaku/, "token dipulihkan di hasil yang disimpan");
+    assert.equal(h.pertanyaan[0].unsurId, "u3");
+    assert.ok(h.disamarkan && (h.jumlahSamaran.PIHAK ?? 0) >= 1 && (h.jumlahSamaran.NIK ?? 0) === 1);
+  });
+
+  const d2 = await unggahDokumen(penyidik, p101.id, { jenisKode: "BAP_SAKSI", judul: "BAP Saksi Wahyu (AI)", tanggalDokumen: "2026-12-03", pihakId: pelapor.id }, { nama: "bap-ai.txt", isi: Buffer.from(BAP) });
+  await prosesOcrVersi(d2.versiId); // AI_SCREENING_MODE belum diset → hanya kamus
+  const denganMode = async <T,>(mode: string | undefined, fn: () => Promise<T>) => {
+    const lama = process.env.AI_SCREENING_MODE;
+    if (mode) process.env.AI_SCREENING_MODE = mode; else delete process.env.AI_SCREENING_MODE;
+    try { return await fn(); } finally { if (lama === undefined) delete process.env.AI_SCREENING_MODE; else process.env.AI_SCREENING_MODE = lama; }
+  };
+
+  await uji("AI nonaktif (bawaan): tidak ada pemanggilan; status TIDAK_AKTIF", async () => {
+    let dipanggil = false;
+    const h = await denganMode(undefined, () => analisisAiVersi(d2.versiId, { pemanggil: async () => { dipanggil = true; throw new Error("x"); } }));
+    assert.equal(h, null);
+    assert.equal(dipanggil, false);
+    assert.equal((await db.screeningBap.findUniqueOrThrow({ where: { versiId: d2.versiId } })).statusAi, "TIDAK_AKTIF");
+  });
+
+  await uji("AI aktif: saran kamus diganti saran AI (alasan, arah); jejak audit tanpa isi BAP", async () => {
+    await denganMode("AKTIF", () => analisisAiVersi(d2.versiId, { pemanggil: jawabanPalsu() }));
+    const scr = await db.screeningBap.findUniqueOrThrow({ where: { versiId: d2.versiId }, include: { saran: true } });
+    assert.equal(scr.statusAi, "SELESAI");
+    assert.equal(scr.modelAi, "claude-opus-5-5");
+    assert.equal(scr.disamarkan, true);
+    assert.ok(scr.saran.every((x) => x.sumber === "AI"), "saran kamus yang belum diputuskan diganti");
+    assert.ok(scr.saran.some((x) => x.arah === "MEMBANTAH"));
+    assert.match(scr.ringkasanAi ?? "", /Wahyu Hidayat/);
+    const log = await db.auditLog.findFirstOrThrow({ where: { aksi: "AI_SCREENING", objekId: d2.dokumenId }, orderBy: { id: "desc" } });
+    const isi = JSON.stringify(log.detail);
+    assert.ok(!/Wahyu|mentransfer|750/.test(isi), `audit tidak boleh memuat isi BAP: ${isi}`);
+    assert.match(isi, /"disamarkan":true/);
+    const r = await ringkasanScreening(d2.dokumenId);
+    assert.ok(r && r.scr && r.butir.find((b) => b.arah === "MEMBANTAH" && b.sesudah === b.sebelum), "keterangan membantah tidak menambah alat bukti");
+  });
+
+  await uji("keterangan yang membantah tidak bisa diterima sebagai alat bukti", async () => {
+    const s = await db.saranScreening.findFirstOrThrow({ where: { dokumenId: d2.dokumenId, arah: "MEMBANTAH", status: "SARAN" } });
+    await tolak(() => terimaSaran(penyidik, s.id), /membantah unsur/);
+    const kuat = await db.saranScreening.findFirstOrThrow({ where: { dokumenId: d2.dokumenId, arah: "MENDUKUNG", tingkat: "TINGGI" } });
+    await terimaSaran(penyidik, kuat.id);
+    const b = await db.buktiUnsur.findFirstOrThrow({ where: { dokumenId: d2.dokumenId, unsurId: kuat.unsurId } });
+    assert.match(b.keterangan ?? "", /^Screening BAP \(AI\): “/);
+  });
+
+  await uji("AI gagal (mis. kunci API salah): status GAGAL + alasan, saran kamus tetap tersedia", async () => {
+    const d3 = await unggahDokumen(penyidik, p101.id, { jenisKode: "BAP_SAKSI", judul: "BAP Saksi Wahyu (AI gagal)", tanggalDokumen: "2026-12-03", pihakId: pelapor.id }, { nama: "bap-ai2.txt", isi: Buffer.from(BAP) });
+    await prosesOcrVersi(d3.versiId);
+    const sebelum = await db.saranScreening.count({ where: { dokumenId: d3.dokumenId, sumber: "KAMUS" } });
+    await denganMode("AKTIF", () => analisisAiVersi(d3.versiId, { pemanggil: async () => { throw new GalatAi("Kunci API Claude tidak valid atau belum diatur (ANTHROPIC_API_KEY)"); } }));
+    const scr = await db.screeningBap.findUniqueOrThrow({ where: { versiId: d3.versiId } });
+    assert.equal(scr.statusAi, "GAGAL");
+    assert.match(scr.catatanAi ?? "", /Kunci API/);
+    assert.ok(sebelum > 0 && (await db.saranScreening.count({ where: { dokumenId: d3.dokumenId, sumber: "KAMUS" } })) === sebelum);
+    assert.ok(await db.auditLog.findFirst({ where: { aksi: "AI_SCREENING_GAGAL", objekId: d3.dokumenId } }));
+  });
+
+  await uji("mode SIMULASI: alur AI berjalan tanpa layanan eksternal, hasil ditandai simulasi", async () => {
+    const d4 = await unggahDokumen(penyidik, p101.id, { jenisKode: "BAP_SAKSI", judul: "BAP Saksi Wahyu (simulasi)", tanggalDokumen: "2026-12-03", pihakId: pelapor.id }, { nama: "bap-sim.txt", isi: Buffer.from(BAP) });
+    await denganMode("SIMULASI", () => prosesOcrVersi(d4.versiId));
+    const scr = await db.screeningBap.findUniqueOrThrow({ where: { versiId: d4.versiId }, include: { saran: true } });
+    assert.equal(scr.statusAi, "SELESAI");
+    assert.equal(scr.modeAi, "SIMULASI");
+    assert.ok(scr.saran.length > 0 && scr.saran.every((x) => x.sumber === "SIMULASI"));
+    assert.match(scr.ringkasanAi ?? "", /SIMULASI/);
   });
 
   console.log(`\n${lulus} uji lulus`);

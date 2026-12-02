@@ -268,6 +268,24 @@ Semua hasil berlabel **saran**:
 - **Tolak** membuat unsur itu tidak diusulkan ulang.
 - Mengunggah versi baru menjalankan screening ulang.
 
+**Lapis AI (Claude API).** Lapis ini membaca BAP seperti manusia. Hasilnya:
+- penilaian per unsur (mendukung, membantah, atau tidak dibahas) beserta alasan dan kutipan;
+- ringkasan keterangan;
+- saran pertanyaan pemeriksaan lanjutan untuk unsur yang masih lemah.
+
+Pengaturannya lewat `AI_SCREENING_MODE`:
+- `NONAKTIF` (bawaan): tidak ada data yang dikirim ke luar.
+- `SIMULASI`: untuk demo dan uji, tanpa memanggil layanan eksternal.
+- `AKTIF`: memakai `ANTHROPIC_API_KEY`.
+
+Pengaman yang berlaku:
+- **Penyamaran** (`src/lib/otomasi/samaran.ts`): nama pihak, NIK, telepon, email, rekening, alamat, dan TTL diganti token sebelum dikirim, lalu dipulihkan di server. Nominal dan tanggal kejadian tidak disamarkan.
+- Teks BAP dikirim sebagai *data*, bukan instruksi.
+- **Setiap kutipan AI diverifikasi** harus benar-benar ada di BAP. Kutipan rekaan dibuang dan penilaiannya diturunkan. Nomor halaman dihitung oleh server.
+- Log audit `AI_SCREENING` hanya mencatat metadata (model, token, durasi, jumlah data yang disamarkan), tanpa isi BAP.
+- Kalau AI gagal, hasil kamus tetap dipakai.
+- Keterangan yang *membantah* unsur tidak bisa ditautkan sebagai alat bukti.
+
 Kamus indikator ada di `data/hukum/indikator-unsur.json`. Statusnya data sementara dan perlu ditinjau tim hukum. Kamus ini bisa diubah tanpa mengubah kode. Mesinnya ada di `src/lib/otomasi/screening.ts`.
 
 ## Tampilan & tema

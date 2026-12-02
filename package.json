@@ -23,6 +23,7 @@
     "muat:ahli": "tsx scripts/muat-bidang-ahli.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@napi-rs/canvas": "^1.2.1",
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",

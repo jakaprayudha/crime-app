@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { wajibLogin } from "@/lib/sesi";
 import { pesanGalat, type HasilAksi } from "@/lib/form";
-import { GalatScreening, screeningUlang, terimaSaran, terimaSemua, tolakSaran } from "@/lib/otomasi/screening";
+import { analisisAiVersi, GalatScreening, screeningUlang, terimaSaran, terimaSemua, tolakSaran } from "@/lib/otomasi/screening";
+import { modeAi } from "@/lib/otomasi/ai";
 import { GalatBerkas } from "@/lib/berkas/matriks";
 
 async function jalankan(f: FormData, fn: (p: Awaited<ReturnType<typeof wajibLogin>>) => Promise<string>): Promise<HasilAksi> {
@@ -31,4 +33,12 @@ export const terimaSemuaAksi = async (_: HasilAksi, f: FormData) =>
   jalankan(f, async (p) => `${await terimaSemua(p, String(f.get("dokumenId")))} saran diterima dan ditautkan ke matriks unsur.`);
 
 export const screeningUlangAksi = async (_: HasilAksi, f: FormData) =>
-  jalankan(f, async (p) => { const h = await screeningUlang(p, String(f.get("dokumenId"))); return `Screening selesai: ${h.kuat} saran kuat, ${h.saran - h.kuat} indikasi lemah.`; });
+  jalankan(f, async (p) => {
+    const dokumenId = String(f.get("dokumenId"));
+    const h = await screeningUlang(p, dokumenId);
+    if (modeAi() === "NONAKTIF") return `Screening selesai: ${h.kuat} saran kuat, ${h.saran - h.kuat} indikasi lemah.`;
+    // Analisis AI bisa makan waktu → jalankan setelah respons; panel memuat ulang sendiri sampai selesai
+    const versiId = h.versiId;
+    after(() => analisisAiVersi(versiId, { olehId: p.id }).catch((e) => console.error("analisis AI", e)));
+    return `Screening kamus selesai (${h.kuat} saran kuat). Analisis AI berjalan — hasilnya muncul otomatis di panel.`;
+  });

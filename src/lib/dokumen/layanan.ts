@@ -212,7 +212,9 @@ export async function prosesOcrVersi(versiId: string) {
     await catatAudit({ aksi: "OCR_SELESAI", objekJenis: "Dokumen", objekId: v.dokumenId, detail: { versi: v.versi, halaman: hasil.halaman, karakter: hasil.teks.length } });
     // Screening BAP otomatis: kontribusi BAP ke unsur pasal & goal perkara (saran, tidak fatal bila gagal)
     if (dok.versi[0]?.id === versiId)
-      await import("../otomasi/screening").then((m) => m.screeningVersi(versiId)).catch((e) => console.error("screening BAP", versiId, e));
+      await import("../otomasi/screening")
+        .then(async (m) => { if (await m.screeningVersi(versiId)) await m.analisisAiVersi(versiId); })
+        .catch((e) => console.error("screening BAP", versiId, e));
     return "SELESAI" as const;
   } catch (e) {
     await db.dokumenVersi.update({ where: { id: versiId }, data: { statusOcr: "GAGAL", catatanOcr: (e as Error).message.slice(0, 500), ocrSelesaiPada: new Date() } });

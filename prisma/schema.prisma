@@ -1607,17 +1607,29 @@ enum StatusSaranScreening {
 
 /// Hasil screening teks OCR satu versi BAP: jenis & terperiksa terdeteksi + ringkasan dampak ke goal saat screening.
 model ScreeningBap {
-  id              String       @id @default(cuid())
-  dokumenId       String
-  dokumen         Dokumen      @relation(fields: [dokumenId], references: [id], onDelete: Cascade)
-  versiId         String       @unique
-  versi           DokumenVersi @relation(fields: [versiId], references: [id], onDelete: Cascade)
+  id                 String       @id @default(cuid())
+  dokumenId          String
+  dokumen            Dokumen      @relation(fields: [dokumenId], references: [id], onDelete: Cascade)
+  versiId            String       @unique
+  versi              DokumenVersi @relation(fields: [versiId], references: [id], onDelete: Cascade)
   /// Kode jenis dokumen yang terdeteksi dari teks (mis. BAP_SAKSI), null bila tidak terbaca
-  jenisTerdeteksi String?
+  jenisTerdeteksi    String?
   /// Nama terperiksa sebagaimana tertulis di BAP & pihak perkara yang cocok
-  namaTerperiksa  String?
-  pihakId         String?
-  dibuatPada      DateTime     @default(now())
+  namaTerperiksa     String?
+  pihakId            String?
+  dibuatPada         DateTime     @default(now())
+  /// Analisis AI (Claude API): TIDAK_AKTIF | PROSES | SELESAI | GAGAL
+  statusAi           String       @default("TIDAK_AKTIF")
+  modelAi            String?
+  /// Mode saat analisis: AKTIF (Claude API) | SIMULASI (tanpa memanggil layanan eksternal)
+  modeAi             String?
+  /// Data pribadi disamarkan sebelum dikirim ke AI
+  disamarkan         Boolean?
+  ringkasanAi        String?      @db.Text
+  /// [{ unsurId, pertanyaan }] — saran pertanyaan pemeriksaan lanjutan untuk unsur yang belum didukung
+  pertanyaanLanjutan Json?
+  catatanAi          String?
+  aiSelesaiPada      DateTime?
 
   saran SaranScreening[]
 
@@ -1640,6 +1652,12 @@ model SaranScreening {
   tingkat          String
   /// [{ teks, halaman, kata[] }] — kalimat BAP yang mendukung
   kutipan          Json
+  /// KAMUS (kamus indikator) | AI (Claude API) | SIMULASI
+  sumber           String               @default("KAMUS")
+  /// MENDUKUNG (bisa diterima ke matriks) | MEMBANTAH (peringatan: keterangan bertentangan dengan unsur)
+  arah             String               @default("MENDUKUNG")
+  /// Alasan penilaian dari AI
+  alasan           String?              @db.Text
   status           StatusSaranScreening @default(SARAN)
   diputuskanOlehId String?
   diputuskanPada   DateTime?

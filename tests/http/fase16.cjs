@@ -25,11 +25,14 @@ Jawaban: Saya mentransfer Rp 50.000.000 lewat mobile banking dan mengalami kerug
   const hal = `/perkara/${p.id}/dokumen/${dok.id}`;
 
   // OCR + screening berjalan di latar belakang (after) → tunggu panel terisi
-  for (let i = 0; i < 30; i++) { r = await k.penyidik.req(hal); if (r.mentah.includes("data-saran=")) break; await tidur(1000); }
+  for (let i = 0; i < 40; i++) { r = await k.penyidik.req(hal); if (r.mentah.includes("data-saran=") && !r.mentah.includes('data-ai="proses"')) break; await tidur(1000); }
   cek(r.status === 200 && r.html.includes("Screening BAP otomatis") && r.mentah.includes("data-saran="), "halaman dokumen: panel screening berisi saran unsur");
   cek(/data-goal-sekarang="\d+" data-goal-sesudah="\d+"/.test(r.mentah) && r.html.includes("Dampak ke goal perkara"), "panel menampilkan dampak ke goal (unsur terbukti sekarang → sesudah)");
   cek(r.html.includes("Jenis terdeteksi") && r.html.includes("BAP Saksi") && r.html.includes("cocok: pelapor perkara"), "jenis BAP & terperiksa terdeteksi, cocok dengan pihak");
   cek(/<mark[^>]*>/.test(r.mentah), "kata pendukung disorot di kutipan");
+  cek(r.mentah.includes('data-ai="ringkasan"') && r.html.includes("Mode simulasi AI") && r.html.includes("AI mode simulasi"), "lapis AI (simulasi): ringkasan keterangan + label sumber analisis");
+  const scr = await db.screeningBap.findFirst({ where: { dokumenId: (await db.dokumen.findFirst({ where: { perkaraId: p.id, judul } })).id } });
+  cek(scr && scr.statusAi === "SELESAI" && scr.modeAi === "SIMULASI", "status analisis AI tersimpan (SELESAI, SIMULASI)");
 
   const berkas = await k.penyidik.req(`/perkara/${p.id}/berkas`);
   cek(/\d+ saran unsur/.test(berkas.html), "daftar berkas: penanda jumlah saran screening");
