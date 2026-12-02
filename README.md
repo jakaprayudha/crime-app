@@ -1,6 +1,6 @@
 # Sistem Berkas Perkara — aplikasi web
 
-Implementasi [PRD](../PRD%20Sistem%20Berkas%20Perkara.md) sesuai [ROADMAP](../ROADMAP.md).
+Implementasi [PRD](docs/PRD.md) sesuai [ROADMAP](docs/ROADMAP.md).
 Stack: Next.js 15 (App Router) + TypeScript, PostgreSQL, Prisma 6, Tailwind CSS 4.
 
 ## Menjalankan
