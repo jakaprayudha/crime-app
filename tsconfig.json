@@ -31,12 +31,9 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    ".next-cekdev/types/**/*.ts",
-    ".next-dbg/types/**/*.ts",
     ".next-uji/types/**/*.ts",
     ".next/types/**/*.ts",
-    "next-env.d.ts",
-    ".next-vercel/types/**/*.ts"
+    "next-env.d.ts"
   ],
   "exclude": [
     "node_modules"
