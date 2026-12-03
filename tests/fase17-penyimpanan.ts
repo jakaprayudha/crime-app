@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
+import { env, envBool } from "../src/lib/env";
 import { aturOperasiUji, bacaBerkas, driverPenyimpanan, GalatIntegritas, simpanBerkas, type OperasiMentah } from "../src/lib/penyimpanan";
 
 let lulus = 0;
@@ -66,6 +67,18 @@ async function main() {
     try {
       process.env.VERCEL = "1"; delete process.env.BLOB_READ_WRITE_TOKEN; delete process.env.PENYIMPANAN_DIR; delete process.env.PENYIMPANAN_DRIVER;
       await assert.rejects(() => simpanBerkas(Buffer.from("x")), /hubungkan Vercel Blob/);
+    } finally { process.env = simpan; }
+  });
+
+  await uji("env toleran: nilai berkutip dari panel hosting terbaca benar", async () => {
+    const simpan = { ...process.env };
+    try {
+      process.env.X_UJI = '"true"'; assert.equal(env("X_UJI"), "true"); assert.equal(envBool("X_UJI", false), true);
+      process.env.X_UJI = " 'false' "; assert.equal(envBool("X_UJI", true), false);
+      process.env.X_UJI = "1"; assert.equal(envBool("X_UJI", false), true);
+      process.env.X_UJI = "ngawur"; assert.equal(envBool("X_UJI", true), true, "nilai tak dikenal → bawaan");
+      delete process.env.X_UJI; assert.equal(envBool("X_UJI", false), false);
+      process.env.X_UJI = '"abc=="'; assert.equal(env("X_UJI"), "abc==", "kunci base64 berkutip");
     } finally { process.env = simpan; }
   });
 

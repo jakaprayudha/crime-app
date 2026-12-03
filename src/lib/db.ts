@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { env } from "./env";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
@@ -6,7 +7,7 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
  * URL database untuk runtime. Koneksi lewat pooler PgBouncer (mis. Neon "-pooler." di Vercel) wajib memakai
  * pgbouncer=true (tanpa prepared statement); di serverless cukup 1 koneksi per instans.
  */
-export function urlDatabase(url = process.env.DATABASE_URL): string | undefined {
+export function urlDatabase(url = env("DATABASE_URL")): string | undefined {
   if (!url || !/-pooler\./.test(url)) return url;
   const u = new URL(url);
   if (!u.searchParams.has("pgbouncer")) u.searchParams.set("pgbouncer", "true");

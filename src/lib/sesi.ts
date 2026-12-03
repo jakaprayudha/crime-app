@@ -4,6 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 import type { Peran, Pengguna, StatusSesi } from "@prisma/client";
 import { db } from "./db";
 import { catatAudit, infoKlien } from "./audit";
+import { envBool } from "./env";
 
 export const NAMA_COOKIE = "bp_sesi";
 const JAM_SESI = Number(process.env.SESSION_HOURS ?? 8);
@@ -12,7 +13,7 @@ const MENIT_SESI_SEMENTARA = 10; // sesi tahap 2FA
 const hash = (token: string) => createHash("sha256").update(token).digest("hex");
 
 export function wajib2fa() {
-  return process.env.WAJIB_2FA !== "false";
+  return envBool("WAJIB_2FA", true);
 }
 
 /** Membuat sesi baru dan memasang cookie. Hanya bisa dipanggil dari Server Action / Route Handler. */

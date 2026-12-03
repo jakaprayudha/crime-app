@@ -12,6 +12,7 @@
 import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from "node:crypto";
 import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { env } from "./env";
 
 const MAGIC = Buffer.from("BPF1");
 
@@ -21,7 +22,7 @@ export const direktoriPenyimpanan = () => process.env.PENYIMPANAN_DIR ?? path.jo
 
 export type DriverPenyimpanan = "disk" | "vercel-blob";
 export function driverPenyimpanan(): DriverPenyimpanan {
-  const d = process.env.PENYIMPANAN_DRIVER;
+  const d = env("PENYIMPANAN_DRIVER");
   if (d === "disk" || d === "vercel-blob") return d;
   return process.env.VERCEL && process.env.BLOB_READ_WRITE_TOKEN ? "vercel-blob" : "disk";
 }
@@ -78,7 +79,7 @@ function operasi(): OperasiMentah {
 export const ukuranMaksByte = () => Number(process.env.UKURAN_MAKS_MB ?? (process.env.VERCEL ? 4 : 25)) * 1024 * 1024;
 
 function kunciBerkas(): Buffer {
-  const k = Buffer.from(process.env.KUNCI_ENKRIPSI ?? "", "base64");
+  const k = Buffer.from(env("KUNCI_ENKRIPSI") ?? "", "base64");
   if (k.length !== 32) throw new Error("KUNCI_ENKRIPSI harus 32 byte (base64)");
   return Buffer.from(hkdfSync("sha256", k, Buffer.alloc(0), "berkas-perkara:file", 32));
 }

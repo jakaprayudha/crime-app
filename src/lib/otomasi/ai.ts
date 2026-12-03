@@ -14,15 +14,16 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import * as z from "zod/v4";
 import { pulihkan, samarkan } from "./samaran";
+import { env, envBool } from "../env";
 
 export class GalatAi extends Error {}
 
 export type ModeAi = "NONAKTIF" | "SIMULASI" | "AKTIF";
 export function modeAi(): ModeAi {
-  const m = (process.env.AI_SCREENING_MODE ?? "NONAKTIF").toUpperCase();
+  const m = (env("AI_SCREENING_MODE") ?? "NONAKTIF").toUpperCase();
   return m === "AKTIF" || m === "SIMULASI" ? m : "NONAKTIF";
 }
-export const penyamaranAktif = () => process.env.AI_PENYAMARAN !== "false";
+export const penyamaranAktif = () => envBool("AI_PENYAMARAN", true);
 export const modelAi = () => process.env.AI_MODEL || "claude-opus-5-5";
 const effortAi = () => (["low", "medium", "high", "xhigh", "max"].includes(process.env.AI_EFFORT ?? "") ? process.env.AI_EFFORT : "medium") as "low" | "medium" | "high" | "xhigh" | "max";
 

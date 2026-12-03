@@ -1,7 +1,8 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+import { env } from "./env";
 
 function kunci(): Buffer {
-  const k = process.env.KUNCI_ENKRIPSI;
+  const k = env("KUNCI_ENKRIPSI");
   if (!k) throw new Error("KUNCI_ENKRIPSI belum diatur");
   const buf = Buffer.from(k, "base64");
   if (buf.length !== 32) throw new Error("KUNCI_ENKRIPSI harus 32 byte (base64)");

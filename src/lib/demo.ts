@@ -4,10 +4,10 @@
  */
 import { db } from "@/lib/db";
 import { LABEL_PERAN } from "@/lib/peran";
+import { envBool } from "@/lib/env";
 
 export function modeDemo() {
-  if (process.env.MODE_DEMO === "false") return false;
-  return process.env.MODE_DEMO === "true" || process.env.NODE_ENV === "development";
+  return envBool("MODE_DEMO", process.env.NODE_ENV === "development");
 }
 
 /** Akun contoh dari seed, urut sesuai alur kerja; hanya akun ini yang bisa dipakai masuk cepat. */
