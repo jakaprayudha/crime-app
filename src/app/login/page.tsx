@@ -23,6 +23,11 @@ export default async function HalamanLogin() {
         <Isian label="Kata sandi" name="kataSandi" type="password" autoComplete="current-password" required />
       </FormAksi>
       {akun.length > 0 && <AkunDemo akun={akun} sandi={SANDI_DEMO} />}
+      {demo && akun.length === 0 && (
+        <p className="mt-8 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-inset ring-amber-200" data-demo-kosong>
+          Mode demo aktif, tetapi akun demo belum ada di database. Jalankan <code className="font-mono text-xs">npx prisma db seed</code> ke database server ini.
+        </p>
+      )}
     </>
   );
 }
