@@ -3,7 +3,7 @@
  * mode demo, driver penyimpanan, dan validitas kunci enkripsi. Galat database hanya ditampilkan kodenya.
  */
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { db, sumberUrlDatabase } from "@/lib/db";
 import { env } from "@/lib/env";
 import { AKUN_DEMO, modeDemo } from "@/lib/demo";
 import { driverPenyimpanan } from "@/lib/penyimpanan";
@@ -24,7 +24,7 @@ export async function GET() {
   return NextResponse.json({
     ok: database === "ok" && kunci,
     versi: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
-    database, migrasi, akunDemo,
+    database, sumberDatabase: sumberUrlDatabase() ?? "TIDAK ADA — hubungkan Neon (Storage) ke environment ini", migrasi, akunDemo,
     modeDemo: modeDemo(),
     kunciEnkripsi: kunci ? "valid" : "tidak valid / belum diatur",
     penyimpanan: driverPenyimpanan(),
