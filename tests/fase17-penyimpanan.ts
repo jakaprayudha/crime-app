@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { env, envBool } from "../src/lib/env";
+import { modeDemo } from "../src/lib/demo";
 import { aturOperasiUji, bacaBerkas, driverPenyimpanan, GalatIntegritas, simpanBerkas, type OperasiMentah } from "../src/lib/penyimpanan";
 
 let lulus = 0;
@@ -79,6 +80,16 @@ async function main() {
       process.env.X_UJI = "ngawur"; assert.equal(envBool("X_UJI", true), true, "nilai tak dikenal → bawaan");
       delete process.env.X_UJI; assert.equal(envBool("X_UJI", false), false);
       process.env.X_UJI = '"abc=="'; assert.equal(env("X_UJI"), "abc==", "kunci base64 berkutip");
+    } finally { process.env = simpan; }
+  });
+
+  await uji("mode demo: otomatis di Vercel, mati di server lain, MODE_DEMO=false selalu menang", async () => {
+    const simpan = { ...process.env };
+    try {
+      delete process.env.MODE_DEMO; delete process.env.VERCEL; (process.env as Record<string, string>).NODE_ENV = "production";
+      assert.equal(modeDemo(), false, "server biasa tanpa MODE_DEMO → mati");
+      process.env.VERCEL = "1"; assert.equal(modeDemo(), true, "Vercel → aktif");
+      process.env.MODE_DEMO = '"false"'; assert.equal(modeDemo(), false, "MODE_DEMO=false mematikan walau di Vercel");
     } finally { process.env = simpan; }
   });
 

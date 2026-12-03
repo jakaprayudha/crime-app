@@ -30,7 +30,7 @@ node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"      # 
 |---|---|
 | `KUNCI_ENKRIPSI` | dari langkah 1 |
 | `CRON_SECRET` | dari langkah 1 |
-| `MODE_DEMO` | `true` (masuk cepat akun demo — hanya server demo) |
+| `MODE_DEMO` | opsional — di Vercel **otomatis aktif** (masuk cepat akun demo); isi `false` untuk mematikan |
 | `AI_SCREENING_MODE` | `SIMULASI` (atau `AKTIF` + `ANTHROPIC_API_KEY` bila sudah disetujui) |
 | `WAJIB_2FA` | `true` |
 

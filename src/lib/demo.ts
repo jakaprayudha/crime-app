@@ -1,13 +1,14 @@
 /**
  * Mode demo (MVP): halaman login menampilkan akun contoh dan bisa masuk sekali klik tanpa sandi & 2FA.
- * Aktif otomatis saat `next dev`; di produksi HANYA jika MODE_DEMO="true". MODE_DEMO="false" mematikannya di mana pun.
+ * Aktif otomatis saat `next dev` dan di Vercel (deploy demo dengan data contoh); di server lain HANYA jika
+ * MODE_DEMO="true". MODE_DEMO="false" mematikannya di mana pun — WAJIB untuk server berisi data perkara sungguhan.
  */
 import { db } from "@/lib/db";
 import { LABEL_PERAN } from "@/lib/peran";
 import { envBool } from "@/lib/env";
 
 export function modeDemo() {
-  return envBool("MODE_DEMO", process.env.NODE_ENV === "development");
+  return envBool("MODE_DEMO", process.env.NODE_ENV === "development" || !!process.env.VERCEL);
 }
 
 /** Akun contoh dari seed, urut sesuai alur kerja; hanya akun ini yang bisa dipakai masuk cepat. */
