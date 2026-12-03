@@ -1,6 +1,6 @@
 # Sistem Berkas Perkara — aplikasi web
 
-Implementasi [PRD](docs/PRD.md) sesuai [ROADMAP](docs/ROADMAP.md). Panduan deploy: [Hostinger (paket Business)](docs/DEPLOY-HOSTINGER.md).
+Implementasi [PRD](docs/PRD.md) sesuai [ROADMAP](docs/ROADMAP.md). Panduan deploy: [Vercel](docs/DEPLOY-VERCEL.md) · [Hostinger (paket Business)](docs/DEPLOY-HOSTINGER.md).
 Stack: Next.js 15 (App Router) + TypeScript, PostgreSQL, Prisma 6, Tailwind CSS 4.
 
 ## Menjalankan

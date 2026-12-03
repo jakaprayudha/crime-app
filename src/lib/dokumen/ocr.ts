@@ -10,7 +10,8 @@ import type { JenisFile } from "./deteksi";
 
 const MAKS_HALAMAN = Number(process.env.OCR_MAKS_HALAMAN ?? 50);
 const MIN_KARAKTER_TEKS = 20; // di bawah ini halaman dianggap hasil pindaian
-const dirData = () => process.env.OCR_DATA_DIR ?? path.join(process.cwd(), "data/ocr");
+// Di Vercel hanya /tmp yang bisa ditulis (diunduh ulang otomatis saat instans baru)
+const dirData = () => process.env.OCR_DATA_DIR ?? (process.env.VERCEL ? "/tmp/ocr-bahasa" : path.join(process.cwd(), "data/ocr"));
 
 let pekerja: Promise<Worker> | null = null;
 /** Unduh data bahasa OCR (tessdata_fast ind+eng, ±6 MB) bila belum ada — penting di hosting tanpa akses skrip manual. */

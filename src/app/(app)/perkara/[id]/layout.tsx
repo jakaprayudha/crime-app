@@ -24,3 +24,6 @@ export default async function LayoutPerkara({ children, params }: { children: Re
     </div>
   );
 }
+
+// OCR & screening BAP berjalan setelah respons (after()) dalam batas durasi fungsi (Vercel: maks. 300 detik)
+export const maxDuration = 300;

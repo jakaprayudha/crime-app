@@ -34,3 +34,6 @@ export default async function PortalAhli() {
     </div>
   );
 }
+
+// OCR BAP Ahli berjalan setelah respons (after()) dalam batas durasi fungsi (Vercel: maks. 300 detik)
+export const maxDuration = 300;

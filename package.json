@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
+    "vercel-build": "node scripts/vercel-build.mjs",
     "postinstall": "prisma generate || echo \"prisma generate dilewati (dijalankan saat build)\"",
     "start": "next start",
     "lint": "eslint",
@@ -27,6 +28,7 @@
     "@anthropic-ai/sdk": "^1.16.0",
     "@napi-rs/canvas": "^1.2.1",
     "@prisma/client": "^6.19.3",
+    "@vercel/blob": "^2.9.0",
     "bcryptjs": "^3.0.3",
     "exceljs": "^4.4.0",
     "geist": "^1.9.2",

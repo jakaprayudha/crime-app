@@ -9,7 +9,7 @@ import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import nodemailer from "nodemailer";
 import { db } from "../db";
-import { direktoriPenyimpanan } from "../penyimpanan";
+import { direktoriPenyimpanan, driverPenyimpanan } from "../penyimpanan";
 
 /** Jenis yang juga dikirim lewat pesan singkat (mendesak). */
 export const JENIS_SMS = new Set(["TAHANAN_DEMI_HUKUM", "TAHANAN_BATAS", "PELANGGARAN_BATAS_TAHANAN", "RTLS_TENGGAT_DEKAT", "P19_MASUK", "PRAPERADILAN", "PRAPERADILAN_PUTUSAN", "BB_INTEGRITAS"]);
@@ -36,6 +36,8 @@ async function kirimSms(ke: string, isi: string) {
   if (!r.ok) throw new Error(`Gateway SMS ${r.status}`);
 }
 async function tulisBerkas(kanal: string, baris: string) {
+  // Tanpa disk permanen (Vercel): tulis ke log fungsi agar tetap bisa diperiksa di dasbor Vercel
+  if (driverPenyimpanan() !== "disk" || process.env.VERCEL) { console.info(`[outbox:${kanal}] ${baris.replace(/\n/g, " ")}`); return; }
   const dir = path.join(direktoriPenyimpanan(), "outbox");
   await mkdir(dir, { recursive: true });
   await appendFile(path.join(dir, `${kanal}.log`), `${new Date().toISOString()}\t${baris.replace(/\n/g, " ")}\n`);
